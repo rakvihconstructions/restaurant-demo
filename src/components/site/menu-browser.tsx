@@ -12,9 +12,7 @@ import {
   Plus,
   RotateCcw,
   Search,
-  SlidersHorizontal,
   Sparkles,
-  Star,
   Users,
   Utensils,
   Wine,
@@ -25,10 +23,8 @@ import { cartTotals, useHydrated, useStore } from "@/lib/store";
 import { cn, inr } from "@/lib/utils";
 import { ItemSheet } from "./item-sheet";
 
-type PriceBand = "all" | "under350" | "350to600" | "over600";
-type SortBy = "recommended" | "price-asc" | "price-desc" | "popular" | "fastest";
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 
-/** Derives rich culinary details (ingredients, nutrition, allergens, pairing, serving) for any menu item. */
 function getRichDishDetails(m: MenuItem) {
   const text = `${m.name} ${m.description}`.toLowerCase();
 
@@ -109,7 +105,6 @@ function getRichDishDetails(m: MenuItem) {
     serving,
     pairing,
     craftNote,
-    rating: m.tags?.includes("bestseller") ? "4.9 (1.2K+)" : m.tags?.includes("chef") ? "4.9 (860+)" : "4.8 (540+)",
   };
 }
 
@@ -123,13 +118,11 @@ export function MenuBrowser({
   onOpenCart: () => void;
 }) {
   const [q, setQ] = useState(initialQuery);
+  const [selectedCat, setSelectedCat] = useState<string>("all");
   const [dietFilter, setDietFilter] = useState<"all" | Diet>("all");
-  const [tagFilter, setTagFilter] = useState<"all" | "bestseller" | "chef" | "spicy" | "quick">("all");
-  const [priceBand, setPriceBand] = useState<PriceBand>("all");
-  const [sortBy, setSortBy] = useState<SortBy>("recommended");
-  const [active, setActive] = useState(categories[0].id);
+  const [chefOnly, setChefOnly] = useState(false);
+  const [activeQrCat, setActiveQrCat] = useState(categories[0].id);
   const [item, setItem] = useState<MenuItem | null>(null);
-  const [filterOpen, setFilterOpen] = useState(false);
 
   const hydrated = useHydrated();
   const cart = useStore((s) => s.cart);
@@ -137,296 +130,418 @@ export function MenuBrowser({
   const catBar = useRef<HTMLDivElement>(null);
   const qr = variant === "qr";
 
-  const activeFilterCount =
-    (dietFilter !== "all" ? 1 : 0) +
-    (tagFilter !== "all" ? 1 : 0) +
-    (priceBand !== "all" ? 1 : 0) +
-    (sortBy !== "recommended" ? 1 : 0);
-  const hasActiveFilters = !!q || activeFilterCount > 0;
+  const hasActiveFilters = !!q || selectedCat !== "all" || dietFilter !== "all" || chefOnly;
 
   const resetFilters = () => {
     setQ("");
+    setSelectedCat("all");
     setDietFilter("all");
-    setTagFilter("all");
-    setPriceBand("all");
-    setSortBy("recommended");
+    setChefOnly(false);
   };
 
-  const filtered = useMemo(() => {
-    const base = menu.filter((m) => {
+  const baseFiltered = useMemo(() => {
+    return menu.filter((m) => {
       if (dietFilter !== "all" && m.diet !== dietFilter) return false;
-      if (tagFilter === "quick" && m.prep > 12) return false;
-      if (tagFilter !== "all" && tagFilter !== "quick" && !m.tags?.includes(tagFilter)) return false;
-      if (priceBand === "under350" && m.price >= 350) return false;
-      if (priceBand === "350to600" && (m.price < 350 || m.price > 600)) return false;
-      if (priceBand === "over600" && m.price <= 600) return false;
+      if (chefOnly && !m.tags?.includes("chef") && !m.tags?.includes("bestseller")) return false;
       if (q && !(m.name + " " + m.description + " " + m.station).toLowerCase().includes(q.toLowerCase())) return false;
       return true;
     });
+  }, [q, dietFilter, chefOnly]);
 
-    const sorted = [...base];
-    if (sortBy === "price-asc") sorted.sort((a, b) => a.price - b.price);
-    else if (sortBy === "price-desc") sorted.sort((a, b) => b.price - a.price);
-    else if (sortBy === "popular") sorted.sort((a, b) => (b.sold ?? 0) - (a.sold ?? 0));
-    else if (sortBy === "fastest") sorted.sort((a, b) => a.prep - b.prep);
-    return sorted;
-  }, [q, dietFilter, tagFilter, priceBand, sortBy]);
+  const chefSignatures = useMemo(
+    () => menu.filter((m) => m.tags?.includes("chef")).slice(0, 3),
+    [],
+  );
+
+  const visibleCategories = useMemo(() => {
+    if (qr || selectedCat === "all") return categories;
+    return categories.filter((c) => c.id === selectedCat);
+  }, [qr, selectedCat]);
+
+  const totalVisibleCount = useMemo(
+    () => (qr || selectedCat === "all" ? baseFiltered.length : baseFiltered.filter((m) => m.category === selectedCat).length),
+    [qr, selectedCat, baseFiltered],
+  );
 
   useEffect(() => {
+    if (!qr) return;
     const obs = new IntersectionObserver(
       (entries) => {
         const vis = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (vis) setActive(vis.target.id.replace("cat-", ""));
+        if (vis) setActiveQrCat(vis.target.id.replace("cat-", ""));
       },
       { rootMargin: "-160px 0px -60% 0px" },
     );
     document.querySelectorAll("[data-cat]").forEach((el) => obs.observe(el));
     return () => obs.disconnect();
-  }, [filtered]);
+  }, [qr, baseFiltered]);
 
   useEffect(() => {
+    if (!qr) return;
     const bar = catBar.current;
-    const btn = bar?.querySelector<HTMLElement>(`[data-chip="${active}"]`);
+    const btn = bar?.querySelector<HTMLElement>(`[data-chip="${activeQrCat}"]`);
     if (bar && btn) bar.scrollTo({ left: btn.offsetLeft - 16, behavior: "smooth" });
-  }, [active]);
+  }, [qr, activeQrCat]);
 
-  const jump = (id: string) => {
+  const jumpQr = (id: string) => {
     const el = document.getElementById(`cat-${id}`);
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (qr ? 130 : 185), behavior: "smooth" });
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 130, behavior: "smooth" });
   };
 
   const qtyOf = (id: string) => (hydrated ? cart.filter((c) => c.itemId === id).reduce((s, c) => s + c.qty, 0) : 0);
   const dishMeta = item ? getRichDishDetails(item) : null;
 
   return (
-    <div className={cn(!qr && "grid grid-cols-1 gap-8 lg:grid-cols-12")}>
-      {/* Desktop Category Sidebar (Web mode) */}
-      {!qr && (
-        <aside className="hidden lg:col-span-3 lg:block">
-          <nav className="sticky top-24 space-y-1 rounded-[24px] border border-[#4e1d84]/10 bg-white p-4 shadow-xs">
-            <p className="mb-2.5 px-3 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#64748b]">
-              Menu Categories
-            </p>
-            {categories.map((c) => {
-              const cnt = filtered.filter((m) => m.category === c.id).length;
+    <div className="min-w-0">
+      {/* Understated Sticky Chapter Navigation & Quiet Filter Strip */}
+      <div
+        className={cn(
+          "sticky z-30 border-b border-white/[0.08] bg-[#0d0a08]/95 backdrop-blur-xl",
+          qr ? "top-[60px] -mx-4 px-4 pb-3 pt-2.5" : "top-[72px] pb-3.5 pt-2 lg:top-[76px]",
+        )}
+      >
+        {/* Editorial Chapter Tabs (thin golden underline — like printed menu courses) */}
+        <div ref={catBar} className="no-scrollbar flex items-center gap-6 overflow-x-auto border-b border-white/[0.06] sm:justify-center">
+          {!qr && (
+            <button
+              type="button"
+              onClick={() => setSelectedCat("all")}
+              className={cn(
+                "relative shrink-0 pb-3 text-[13.5px] font-semibold tracking-wide transition",
+                selectedCat === "all" ? "text-[#f5a623]" : "text-[#a69b90] hover:text-[#faf3ea]",
+              )}
+            >
+              Full Menu
+              {selectedCat === "all" && (
+                <span className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#f5a623]" />
+              )}
+            </button>
+          )}
+          {categories.map((c) => {
+            const cnt = baseFiltered.filter((m) => m.category === c.id).length;
+            const isActive = qr ? activeQrCat === c.id : selectedCat === c.id;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                data-chip={c.id}
+                onClick={() => (qr ? jumpQr(c.id) : setSelectedCat(c.id))}
+                className={cn(
+                  "relative shrink-0 pb-3 text-[13.5px] font-semibold tracking-wide transition",
+                  isActive ? "text-[#f5a623]" : "text-[#a69b90] hover:text-[#faf3ea]",
+                  cnt === 0 && !isActive && "opacity-40",
+                )}
+              >
+                {c.name}
+                {isActive && (
+                  <span className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#f5a623]" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Quiet Search + Minimal Dietary Toggles */}
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <label className="flex h-9 min-w-[200px] flex-1 items-center gap-2 border-b border-white/[0.12] px-1 transition focus-within:border-[#f5a623] sm:max-w-xs">
+            <Search className="size-3.5 shrink-0 text-[#8d8277]" />
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Find a dish or ingredient…"
+              className="min-w-0 flex-1 bg-transparent text-[13px] text-[#faf3ea] outline-none placeholder:text-[#7c7268]"
+            />
+          </label>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {([
+              ["all", "All", null],
+              ["veg", "Veg", "#34d399"],
+              ["nonveg", "Non-Veg", "#f87171"],
+              ["egg", "Egg", "#f5a623"],
+            ] as const).map(([val, lbl, dot]) => {
+              const on = dietFilter === val;
               return (
                 <button
-                  key={c.id}
-                  onClick={() => jump(c.id)}
+                  key={val}
+                  type="button"
+                  onClick={() => setDietFilter(val)}
                   className={cn(
-                    "flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-[14px] font-bold transition",
-                    active === c.id
-                      ? "bg-[#4e1d84] text-white shadow-sm"
-                      : "text-[#3f3152] hover:bg-[#f3e8ff] hover:text-[#4e1d84]",
-                    cnt === 0 && "opacity-45",
+                    "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12px] font-semibold transition",
+                    on
+                      ? val === "veg"
+                        ? "border-[#34d399]/60 bg-[#0f2920] text-[#34d399]"
+                        : val === "nonveg"
+                          ? "border-[#f87171]/60 bg-[#2c1414] text-[#f87171]"
+                          : "border-[#f5a623]/60 bg-[#291e12] text-[#f5a623]"
+                      : "border-white/[0.08] bg-transparent text-[#a69b90] hover:border-white/20 hover:text-[#faf3ea]",
                   )}
                 >
-                  <span className="truncate">{c.name}</span>
-                  <span className={cn("text-[12px] tnum", active === c.id ? "text-[#f5a623]" : "text-[#9080a4]")}>
-                    {cnt}
-                  </span>
+                  {dot && <span className="size-1.5 rounded-full" style={{ backgroundColor: dot }} />}
+                  {lbl}
                 </button>
               );
             })}
-          </nav>
-        </aside>
-      )}
 
-      <div className={cn(!qr && "min-w-0 lg:col-span-9")}>
-        {/* Sticky Search + Comprehensive Filter Bar */}
-        <div
-          className={cn(
-            "sticky z-30 border-b border-[#4e1d84]/8 bg-white/95 pb-3.5 pt-2 backdrop-blur-xl",
-            qr ? "top-[60px] -mx-4 px-4" : "top-[72px] lg:top-[76px]",
-          )}
-        >
-          {/* Clean Single-Row Search + Filter Drawer Trigger */}
-          <div className="flex items-center gap-2.5">
-            <label className="flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-[#4e1d84]/14 bg-white px-4 shadow-2xs focus-within:border-[#4e1d84]">
-              <Search className="size-4 shrink-0 text-[#64748b]" />
-              <input
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="Search prawns, moilee, biryani, tandoor…"
-                className="min-w-0 flex-1 bg-transparent text-[14px] text-[#0f172a] outline-none placeholder:text-[#9080a4]"
-              />
-            </label>
-
-            <button
-              type="button"
-              onClick={() => setFilterOpen(true)}
-              className={cn(
-                "inline-flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-[13px] font-bold shadow-2xs transition",
-                activeFilterCount > 0
-                  ? "border-[#4e1d84] bg-[#4e1d84] text-white"
-                  : "border-[#4e1d84]/14 bg-white text-[#0f172a] hover:border-[#4e1d84]/45 hover:text-[#4e1d84]",
-              )}
-            >
-              <SlidersHorizontal className="size-4" />
-              <span>Filters</span>
-              {activeFilterCount > 0 && (
-                <span className="grid size-5 place-items-center rounded-full bg-[#f5a623] text-[11px] font-extrabold text-[#2a0a4f]">
-                  {activeFilterCount}
-                </span>
-              )}
-            </button>
+            {!qr && (
+              <button
+                type="button"
+                onClick={() => setChefOnly((v) => !v)}
+                className={cn(
+                  "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12px] font-semibold transition",
+                  chefOnly
+                    ? "border-[#c084fc]/60 bg-[#241536] text-[#e9d5ff]"
+                    : "border-white/[0.08] bg-transparent text-[#a69b90] hover:border-white/20 hover:text-[#faf3ea]",
+                )}
+              >
+                <Sparkles className="size-3 text-[#f5a623]" />
+                Chef&apos;s Signatures
+              </button>
+            )}
 
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={resetFilters}
                 aria-label="Reset filters"
-                className="grid size-11 shrink-0 place-items-center rounded-full bg-[#fef2f2] text-[#dc2626] transition hover:bg-[#fee2e2]"
+                className="inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold text-[#f87171] hover:bg-[#2c1414]"
               >
-                <RotateCcw className="size-4" />
+                <RotateCcw className="size-3" /> Reset
               </button>
             )}
           </div>
-
-          {/* Mobile Category Strip */}
-          <div
-            ref={catBar}
-            className={cn("no-scrollbar mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5", !qr && "lg:hidden")}
-          >
-            {categories.map((c) => (
-              <button
-                key={c.id}
-                data-chip={c.id}
-                onClick={() => jump(c.id)}
-                className={cn(
-                  "shrink-0 rounded-full px-4 py-1.5 text-[12.5px] font-bold transition",
-                  active === c.id ? "bg-[#4e1d84] text-white" : "border border-[#4e1d84]/12 bg-white text-[#475569]",
-                )}
-              >
-                {c.name}
-              </button>
-            ))}
-          </div>
-
-          {!qr && (
-            <p className="mt-2 text-[12px] font-semibold text-[#64748b]">
-              Showing <span className="font-bold text-[#4e1d84]">{filtered.length}</span> of {menu.length} dishes · Click any dish for full ingredients, nutrition, allergens &amp; chef pairings
-            </p>
-          )}
         </div>
+      </div>
 
-        {/* Dish Sections */}
-        <div className={cn(qr ? "pb-32" : "pb-16")}>
-          {categories.map((c) => {
-            const items = filtered.filter((m) => m.category === c.id);
+      {/* QR Table Ordering View (keeps compact add-to-order rows) */}
+      {qr ? (
+        <div className="pb-32">
+          {visibleCategories.map((c) => {
+            const items = baseFiltered.filter((m) => m.category === c.id);
             if (!items.length) return null;
             return (
-              <section key={c.id} id={`cat-${c.id}`} data-cat className="pt-8">
-                <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h2 className="text-[24px] font-extrabold tracking-[-0.03em] text-[#0f172a] sm:text-[28px]">
-                    {c.name}
-                  </h2>
-                  <p className="text-[13px] font-medium text-[#64748b]">{c.note}</p>
+              <section key={c.id} id={`cat-${c.id}`} data-cat className="pt-8 first:pt-6">
+                <div className="mb-4 border-b border-white/[0.08] pb-3">
+                  <h2 className="font-display text-[26px] italic text-[#faf3ea]">{c.name}</h2>
+                  <p className="text-[12.5px] text-[#9a8f85]">{c.note}</p>
                 </div>
-
-                {qr ? (
-                  <ul className="space-y-3">
-                    {items.map((m) => (
-                      <QrDishRow key={m.id} m={m} qty={qtyOf(m.id)} onOpen={() => setItem(m)} />
-                    ))}
-                  </ul>
-                ) : (
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                    {items.map((m, idx) => (
-                      <article
-                        key={m.id}
-                        onClick={() => setItem(m)}
-                        className="group flex cursor-pointer flex-col overflow-hidden rounded-[24px] border border-[#4e1d84]/10 bg-white p-4 shadow-[0_10px_28px_-18px_rgba(78,29,132,0.16)] transition hover:-translate-y-0.5 hover:border-[#4e1d84]/30 hover:shadow-[0_18px_38px_-18px_rgba(78,29,132,0.24)]"
-                      >
-                        <div className="mb-2.5 flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-1.5">
-                            {m.tags?.includes("bestseller") && (
-                              <span className="rounded-full bg-[#4e1d84] px-2.5 py-0.5 text-[10px] font-extrabold text-white">
-                                BESTSELLER
-                              </span>
-                            )}
-                            {m.tags?.includes("chef") && (
-                              <span className="rounded-full bg-[#f5a623] px-2.5 py-0.5 text-[10px] font-extrabold text-[#2a0a4f]">
-                                CHEF&apos;S PICK
-                              </span>
-                            )}
-                            {m.tags?.includes("new") && (
-                              <span className="rounded-full bg-[#f3e8ff] px-2.5 py-0.5 text-[10px] font-extrabold text-[#4e1d84]">
-                                NEW
-                              </span>
-                            )}
-                            {m.tags?.includes("spicy") && <Flame className="size-3.5 text-[#dc2626]" />}
-                          </div>
-                          <DietMark diet={m.diet} />
-                        </div>
-
-                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-[#f8fafc]">
-                          {m.image ? (
-                            <Image
-                              src={m.image}
-                              alt={m.name}
-                              fill
-                              sizes="(max-width: 768px) 100vw, 33vw"
-                              className="object-cover transition duration-500 group-hover:scale-105"
-                            />
-                          ) : (
-                            <span className="grid h-full place-items-center bg-[#f3e8ff] text-3xl font-extrabold text-[#4e1d84]">
-                              {m.name[0]}
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="mt-3 flex flex-1 flex-col">
-                          <h3 className="text-[16px] font-extrabold tracking-[-0.02em] text-[#0f172a] group-hover:text-[#4e1d84]">
-                            {m.name}
-                          </h3>
-                          <p className="mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-[#64748b]">
-                            {m.description}
-                          </p>
-                          <p className="mt-2 flex items-center gap-1 text-[11.5px] font-semibold text-[#64748b]">
-                            <Star className="size-3.5 fill-[#f5a623] text-[#f5a623]" />
-                            <span>{idx % 2 === 0 ? "4.9 (1.1K+)" : "4.8 (840+)"}</span>
-                            <span className="mx-1 text-[#cbd5e1]">·</span>
-                            <span>{m.prep} min</span>
-                          </p>
-                          <div className="mt-auto flex items-center justify-between pt-3">
-                            <span className="text-[17px] font-extrabold text-[#0f172a] tnum">{inr(m.price)}</span>
-                            <span className="rounded-full bg-[#f3e8ff] px-3.5 py-1.5 text-[12px] font-bold text-[#4e1d84] transition group-hover:bg-[#4e1d84] group-hover:text-white">
-                              Full Details
-                            </span>
-                          </div>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                )}
+                <ul className="space-y-3">
+                  {items.map((m) => (
+                    <QrDishRow key={m.id} m={m} qty={qtyOf(m.id)} onOpen={() => setItem(m)} />
+                  ))}
+                </ul>
               </section>
             );
           })}
-          {filtered.length === 0 && (
-            <div className="rounded-3xl border border-dashed border-[#4e1d84]/20 py-16 text-center">
-              <p className="text-[20px] font-bold text-[#0f172a]">No dishes match your active filters.</p>
-              <p className="mt-1 text-[14px] text-[#64748b]">Try resetting filters or clearing your search.</p>
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="mt-4 rounded-full bg-[#4e1d84] px-5 py-2 text-[13px] font-bold text-white"
-              >
-                Reset all filters
-              </button>
-            </div>
-          )}
         </div>
-      </div>
+      ) : (
+        /* Fine-Dining Printed Menu Folio (Web) */
+        <div className="mt-7 pb-12">
+          {/* Chef's Signatures Inset Box (only on unfiltered Full Menu view) */}
+          {!hasActiveFilters && chefSignatures.length > 0 && (
+            <section className="mb-8 rounded-[24px] border border-[#f5a623]/25 bg-gradient-to-br from-[#211429]/80 via-[#181214] to-[#1e1510] p-5 sm:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f5a623]/15 pb-3.5">
+                <div className="flex items-center gap-2.5">
+                  <ChefHat className="size-4.5 text-[#f5a623]" />
+                  <h2 className="font-display text-[24px] italic leading-none text-[#faf3ea]">
+                    Chef Vikram&apos;s Signatures
+                  </h2>
+                </div>
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#f5a623]">
+                  Tonight&apos;s Recommendations
+                </span>
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
+                {chefSignatures.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setItem(m)}
+                    className="group flex items-start gap-3.5 text-left transition"
+                  >
+                    <div className="relative size-16 shrink-0 overflow-hidden rounded-full border border-[#f5a623]/30 bg-[#1f1a16]">
+                      {m.image ? (
+                        <Image src={m.image} alt={m.name} fill sizes="64px" className="object-cover transition duration-500 group-hover:scale-110" />
+                      ) : (
+                        <span className="grid h-full place-items-center text-lg font-bold text-[#f5a623]">{m.name[0]}</span>
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="truncate text-[14.5px] font-bold text-[#faf3ea] group-hover:text-[#f5a623]">
+                          {m.name}
+                        </span>
+                        <span className="shrink-0 text-[14px] font-extrabold text-[#f5a623] tnum">
+                          {inr(m.price)}
+                        </span>
+                      </div>
+                      <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-[#a69b90]">
+                        {m.description}
+                      </p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Main Dark-Linen & Gold-Hairline Menu Folio */}
+          <div className="rounded-[28px] border border-[#f5a623]/15 bg-gradient-to-b from-[#161210] via-[#130f0d] to-[#110d0b] px-5 py-7 shadow-[0_32px_80px_-28px_rgba(0,0,0,0.9)] sm:px-10 sm:py-12">
+            {visibleCategories.map((c, catIdx) => {
+              const items = baseFiltered.filter((m) => m.category === c.id);
+              if (!items.length) return null;
+              const roman = ROMAN[categories.findIndex((x) => x.id === c.id)] ?? `${catIdx + 1}`;
+              return (
+                <section
+                  key={c.id}
+                  id={`cat-${c.id}`}
+                  data-cat
+                  className="border-b border-white/[0.07] py-9 first:pt-1 last:border-b-0 last:pb-2"
+                >
+                  {/* Classic Fine-Dining Course Header */}
+                  <div className="mb-7 text-center sm:mb-8">
+                    <span className="font-display text-[13px] italic tracking-[0.25em] text-[#f5a623]">
+                      Course {roman}
+                    </span>
+                    <h2 className="mt-1 font-display text-[30px] italic leading-tight text-[#faf3ea] sm:text-[38px]">
+                      {c.name}
+                    </h2>
+                    <p className="mx-auto mt-1.5 max-w-lg text-[13.5px] italic text-[#9a8f85]">
+                      {c.note}
+                    </p>
+                    <div className="mx-auto mt-4 flex max-w-[180px] items-center justify-center gap-2">
+                      <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#f5a623]/45" />
+                      <span className="size-1.5 rotate-45 bg-[#f5a623]/70" />
+                      <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#f5a623]/45" />
+                    </div>
+                  </div>
+
+                  {/* Authentic 2-Column Fine-Dining Menu Dish Rows with Dotted Price Leaders */}
+                  <ul className="grid grid-cols-1 gap-x-12 gap-y-6 lg:grid-cols-2">
+                    {items.map((m) => (
+                      <li key={m.id}>
+                        <button
+                          type="button"
+                          onClick={() => setItem(m)}
+                          className="group flex w-full items-start gap-4 rounded-2xl p-2 -mx-2 text-left transition hover:bg-white/[0.025]"
+                        >
+                          {/* Tasteful Small Circular Dish Thumbnail */}
+                          <div className="relative mt-0.5 size-15 shrink-0 overflow-hidden rounded-full border border-white/[0.1] bg-[#1e1815] transition group-hover:border-[#f5a623]/50 sm:size-17">
+                            {m.image ? (
+                              <Image
+                                src={m.image}
+                                alt={m.name}
+                                fill
+                                sizes="68px"
+                                className="object-cover transition duration-500 group-hover:scale-110"
+                              />
+                            ) : (
+                              <span className="grid h-full place-items-center bg-[#241536] font-display text-xl italic text-[#f5a623]">
+                                {m.name[0]}
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Dish Name ······· Price + Tasting Notes */}
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-baseline gap-2">
+                              <DietMark diet={m.diet} className="relative top-[1px]" />
+                              <h3 className="text-[16px] font-bold tracking-[-0.015em] text-[#faf3ea] transition group-hover:text-[#f5a623] sm:text-[17px]">
+                                {m.name}
+                              </h3>
+                              <span
+                                aria-hidden="true"
+                                className="mb-1 hidden flex-1 border-b border-dotted border-white/[0.16] sm:block"
+                              />
+                              <span className="ml-auto shrink-0 text-[16px] font-extrabold text-[#f5a623] tnum sm:ml-0 sm:text-[17px]">
+                                {inr(m.price)}
+                              </span>
+                            </div>
+
+                            <p className="mt-1.5 text-[13px] leading-relaxed text-[#a69b90]">
+                              {m.description}
+                            </p>
+
+                            {/* Quiet Menu Metadata (Chef's Pick, Signature, Spiced, Prep) */}
+                            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold tracking-wide">
+                              {m.tags?.includes("chef") && (
+                                <span className="uppercase tracking-[0.12em] text-[#f5a623]">
+                                  ★ Chef&apos;s Pick
+                                </span>
+                              )}
+                              {m.tags?.includes("bestseller") && (
+                                <span className="uppercase tracking-[0.12em] text-[#c084fc]">
+                                  House Signature
+                                </span>
+                              )}
+                              {m.tags?.includes("new") && (
+                                <span className="uppercase tracking-[0.12em] text-[#34d399]">
+                                  New Season
+                                </span>
+                              )}
+                              {m.tags?.includes("spicy") && (
+                                <span className="inline-flex items-center gap-1 text-[#f87171]">
+                                  <Flame className="size-3" /> Spiced
+                                </span>
+                              )}
+                              <span className="text-[#7c7268]">{m.prep} min · {m.station}</span>
+                            </div>
+                          </div>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+
+            {totalVisibleCount === 0 && (
+              <div className="py-16 text-center">
+                <p className="font-display text-[26px] italic text-[#faf3ea]">
+                  No dishes match your selection.
+                </p>
+                <p className="mt-1.5 text-[13.5px] text-[#9a8f85]">
+                  Clear your search or dietary filter to view the complete menu.
+                </p>
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="mt-5 rounded-full bg-[#f5a623] px-6 py-2.5 text-[13px] font-extrabold text-[#140e0a]"
+                >
+                  View Full Menu
+                </button>
+              </div>
+            )}
+
+            {/* Classic Fine-Dining Menu Footer Note */}
+            {totalVisibleCount > 0 && (
+              <footer className="mt-10 border-t border-white/[0.08] pt-6 text-center">
+                <p className="text-[12px] italic text-[#8d8277]">
+                  All prices are in Indian Rupees. Applicable GST extra. Please inform your server of any allergies or spice preferences.
+                </p>
+                <div className="mt-4 flex justify-center">
+                  <Link
+                    href="/visit"
+                    className="inline-flex h-10 items-center gap-2 rounded-full border border-[#f5a623]/35 bg-[#291e12] px-5 text-[12.5px] font-bold text-[#f5a623] transition hover:bg-[#f5a623] hover:text-[#140e0a]"
+                  >
+                    <MapPin className="size-3.5" /> Visit Indiranagar Dining Room
+                  </Link>
+                </div>
+              </footer>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* QR In-Restaurant Floating Bag Bar ONLY */}
       {qr && hydrated && totals.count > 0 && (
         <div className="fixed inset-x-4 bottom-[calc(72px+env(safe-area-inset-bottom))] z-40 mx-auto max-w-[456px]">
           <button
             onClick={onOpenCart}
-            className="flex h-15 w-full items-center justify-between rounded-full bg-[#2a0a4f] pl-5 pr-2 text-white shadow-[0_20px_44px_-12px_rgba(42,10,79,0.65)]"
+            className="flex h-15 w-full items-center justify-between rounded-full border border-[#f5a623]/30 bg-[#241536] pl-5 pr-2 text-white shadow-[0_20px_44px_-12px_rgba(0,0,0,0.75)]"
           >
             <span className="text-left">
               <span className="block text-[11px] font-bold uppercase tracking-wider text-[#f5a623]">
@@ -434,14 +549,14 @@ export function MenuBrowser({
               </span>
               <span className="text-[16px] font-extrabold tnum">{inr(totals.subtotal)}</span>
             </span>
-            <span className="inline-flex h-11 items-center rounded-full bg-[#f5a623] px-5 text-[13.5px] font-extrabold text-[#2a0a4f]">
+            <span className="inline-flex h-11 items-center rounded-full bg-[#f5a623] px-5 text-[13.5px] font-extrabold text-[#140e0a]">
               Review order
             </span>
           </button>
         </div>
       )}
 
-      {/* QR uses ItemSheet with Add-to-Table-Order; Public Website uses Rich Dish Details Popup */}
+      {/* QR uses ItemSheet; Public Website uses Tasting Notes Popup */}
       {qr ? (
         <ItemSheet item={item} onClose={() => setItem(null)} />
       ) : (
@@ -450,6 +565,7 @@ export function MenuBrowser({
           onClose={() => setItem(null)}
           side="center"
           width="max-w-xl"
+          dark
           title={item?.name}
           subtitle={
             item
@@ -462,15 +578,15 @@ export function MenuBrowser({
                 <Link
                   href="/visit"
                   onClick={() => setItem(null)}
-                  className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#4e1d84] px-5 text-[14px] font-extrabold text-white shadow-md transition hover:bg-[#3d116d]"
+                  className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#f5a623] to-[#f7941d] px-5 text-[14px] font-extrabold text-[#140e0a] shadow-md transition hover:brightness-105"
                 >
-                  <MapPin className="size-4 text-[#f5a623]" />
+                  <MapPin className="size-4" />
                   Visit &amp; Directions
                 </Link>
                 <button
                   type="button"
                   onClick={() => setItem(null)}
-                  className="inline-flex h-11 items-center justify-center rounded-full border border-[#4e1d84]/20 bg-white px-5 text-[13px] font-bold text-[#4e1d84] hover:bg-[#f3e8ff]"
+                  className="inline-flex h-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] px-5 text-[13px] font-bold text-[#faf3ea] hover:border-[#f5a623]/40"
                 >
                   Close
                 </button>
@@ -480,45 +596,30 @@ export function MenuBrowser({
         >
           {item && dishMeta && (
             <div className="space-y-5 p-5 sm:p-6">
-              {/* Hero Photo + Badges */}
               {item.image && (
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#f8fafc]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#1f1a16]">
                   <Image src={item.image} alt={item.name} fill sizes="560px" className="object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-                  <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                    {item.tags?.includes("bestseller") && (
-                      <span className="rounded-full bg-[#4e1d84] px-3 py-1 text-[10.5px] font-extrabold text-white shadow">
-                        BESTSELLER
-                      </span>
-                    )}
-                    {item.tags?.includes("chef") && (
-                      <span className="rounded-full bg-[#f5a623] px-3 py-1 text-[10.5px] font-extrabold text-[#2a0a4f] shadow">
-                        CHEF&apos;S PICK
-                      </span>
-                    )}
-                    {item.tags?.includes("spicy") && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#dc2626] px-3 py-1 text-[10.5px] font-extrabold text-white shadow">
-                        <Flame className="size-3" /> SPICY
-                      </span>
-                    )}
-                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1 text-[12px] font-bold backdrop-blur-md">
-                      <Star className="size-3.5 fill-[#f5a623] text-[#f5a623]" /> {dishMeta.rating}
-                    </span>
-                    <span className="rounded-full bg-white px-3.5 py-1 text-[16px] font-extrabold text-[#4e1d84] shadow tnum">
-                      {inr(item.price)}
-                      {item.compareAt && (
-                        <span className="ml-1.5 text-[12px] font-medium text-[#94a3b8] line-through">
-                          {inr(item.compareAt)}
+                    <div className="flex flex-wrap gap-1.5">
+                      {item.tags?.includes("chef") && (
+                        <span className="rounded-full bg-[#f5a623] px-3 py-1 text-[10.5px] font-extrabold text-[#140e0a]">
+                          CHEF&apos;S PICK
                         </span>
                       )}
+                      {item.tags?.includes("bestseller") && (
+                        <span className="rounded-full bg-[#5b2699] px-3 py-1 text-[10.5px] font-extrabold text-white">
+                          HOUSE SIGNATURE
+                        </span>
+                      )}
+                    </div>
+                    <span className="rounded-full bg-[#161210]/90 px-3.5 py-1 text-[16px] font-extrabold text-[#f5a623] ring-1 ring-[#f5a623]/30 tnum">
+                      {inr(item.price)}
                     </span>
                   </div>
                 </div>
               )}
 
-              {/* 4 Quick Info Tiles */}
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 {[
                   { icon: Clock, label: "Prep Time", val: `${item.prep} min` },
@@ -526,40 +627,38 @@ export function MenuBrowser({
                   { icon: Flame, label: "Spice", val: dishMeta.spiceLevel },
                   { icon: Utensils, label: "Energy", val: dishMeta.calories },
                 ].map((stat) => (
-                  <div key={stat.label} className="rounded-2xl border border-[#4e1d84]/10 bg-[#faf8ff] p-3">
-                    <p className="flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider text-[#64748b]">
-                      <stat.icon className="size-3 text-[#4e1d84]" /> {stat.label}
+                  <div key={stat.label} className="rounded-2xl border border-white/[0.08] bg-[#120e0c] p-3">
+                    <p className="flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider text-[#8d8277]">
+                      <stat.icon className="size-3 text-[#f5a623]" /> {stat.label}
                     </p>
-                    <p className="mt-1 text-[13px] font-extrabold text-[#0f172a]">{stat.val}</p>
+                    <p className="mt-1 text-[13px] font-extrabold text-[#faf3ea]">{stat.val}</p>
                   </div>
                 ))}
               </div>
 
-              {/* Description & Chef Craft Note */}
               <div>
                 <div className="flex items-center gap-2">
                   <DietMark diet={item.diet} />
-                  <p className="text-[12px] font-extrabold uppercase tracking-wider text-[#4e1d84]">
-                    About This Dish
+                  <p className="text-[12px] font-extrabold uppercase tracking-wider text-[#f5a623]">
+                    Tasting Notes
                   </p>
                 </div>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-[#1e293b]">{item.description}</p>
-                <p className="mt-2.5 flex items-start gap-2 rounded-xl bg-[#f3e8ff]/55 p-3 text-[12.5px] leading-relaxed text-[#3f3152]">
-                  <ChefHat className="mt-0.5 size-4 shrink-0 text-[#4e1d84]" />
+                <p className="mt-2 text-[14.5px] leading-relaxed text-[#d6cbc0]">{item.description}</p>
+                <p className="mt-2.5 flex items-start gap-2 rounded-xl border border-[#9333ea]/25 bg-[#241536]/60 p-3 text-[12.5px] leading-relaxed text-[#e9d5ff]">
+                  <ChefHat className="mt-0.5 size-4 shrink-0 text-[#c084fc]" />
                   <span>{dishMeta.craftNote}</span>
                 </p>
               </div>
 
-              {/* Key Ingredients */}
               <div>
-                <p className="text-[11.5px] font-extrabold uppercase tracking-wider text-[#64748b]">
-                  Key Ingredients &amp; Notes
+                <p className="text-[11.5px] font-extrabold uppercase tracking-wider text-[#8d8277]">
+                  Key Ingredients
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {dishMeta.ingredients.map((ing) => (
                     <span
                       key={ing}
-                      className="rounded-full border border-[#4e1d84]/12 bg-white px-3 py-1 text-[12px] font-semibold capitalize text-[#334155]"
+                      className="rounded-full border border-white/[0.1] bg-[#120e0c] px-3 py-1 text-[12px] font-semibold capitalize text-[#d6cbc0]"
                     >
                       {ing}
                     </span>
@@ -567,235 +666,71 @@ export function MenuBrowser({
                 </div>
               </div>
 
-              {/* Available Portions & Table Customisations (if any) */}
-              {(item.variants || item.addons) && (
-                <div className="rounded-2xl border border-[#4e1d84]/10 bg-[#f8fafc] p-4">
-                  <p className="flex items-center gap-1.5 text-[11.5px] font-extrabold uppercase tracking-wider text-[#4e1d84]">
-                    <Sparkles className="size-3.5" /> Available Portions &amp; Customisations at Table
-                  </p>
-                  {item.variants && (
-                    <div className="mt-2.5 flex flex-wrap gap-2">
-                      {item.variants.map((v) => (
-                        <span
-                          key={v.id}
-                          className="rounded-xl border border-[#4e1d84]/15 bg-white px-3 py-1.5 text-[12.5px] font-bold text-[#0f172a]"
-                        >
-                          {v.label} · <span className="text-[#4e1d84]">{inr(item.price + v.price)}</span>
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                  {item.addons && (
-                    <div className="mt-2.5 space-y-1.5 text-[12.5px] text-[#475569]">
-                      {item.addons.map((g) => (
-                        <p key={g.id}>
-                          <span className="font-bold text-[#0f172a]">{g.label}:</span>{" "}
-                          {g.options.map((o) => `${o.label}${o.price ? ` (+${inr(o.price)})` : ""}`).join(", ")}
-                        </p>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Chef Pairing + Allergens */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border border-[#f5a623]/30 bg-[#fffbeb] p-3.5">
-                  <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#92400e]">
+                <div className="rounded-2xl border border-[#f5a623]/25 bg-[#2b1f0f]/60 p-3.5">
+                  <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#f5a623]">
                     <Wine className="size-3.5" /> Chef&apos;s Pairing
                   </p>
-                  <p className="mt-1 text-[13px] font-bold text-[#0f172a]">{dishMeta.pairing}</p>
+                  <p className="mt-1 text-[13px] font-bold text-[#faf3ea]">{dishMeta.pairing}</p>
                 </div>
-                <div className="rounded-2xl border border-[#e2e8f0] bg-[#f8fafc] p-3.5">
-                  <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#475569]">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#120e0c] p-3.5">
+                  <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#a69b90]">
                     <AlertCircle className="size-3.5" /> Dietary &amp; Allergens
                   </p>
-                  <p className="mt-1 text-[13px] font-bold text-[#0f172a]">{dishMeta.allergens.join(" · ")}</p>
+                  <p className="mt-1 text-[13px] font-bold text-[#faf3ea]">{dishMeta.allergens.join(" · ")}</p>
                 </div>
               </div>
             </div>
           )}
         </Sheet>
       )}
-
-      {/* Clean Collapsible Filter & Sort Sheet (works for both /menu and /t/[table]) */}
-      <Sheet
-        open={filterOpen}
-        onClose={() => setFilterOpen(false)}
-        side="center"
-        width="max-w-md"
-        title="Filter & Sort Menu"
-        subtitle="Narrow dishes by diet, highlights, price, or prep time"
-        footer={
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#4e1d84]/20 bg-white px-5 text-[13.5px] font-bold text-[#4e1d84] hover:bg-[#f3e8ff]"
-            >
-              <RotateCcw className="size-3.5" /> Reset
-            </button>
-            <button
-              type="button"
-              onClick={() => setFilterOpen(false)}
-              className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-[#4e1d84] px-5 text-[14px] font-extrabold text-white shadow-md hover:bg-[#3d116d]"
-            >
-              Show {filtered.length} Dishes
-            </button>
-          </div>
-        }
-      >
-        <div className="space-y-5 p-5 sm:p-6">
-          {/* Diet */}
-          <div>
-            <p className="mb-2 text-[11.5px] font-extrabold uppercase tracking-wider text-[#64748b]">Diet</p>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {([
-                ["all", "All"],
-                ["veg", "Veg"],
-                ["nonveg", "Non-Veg"],
-                ["egg", "Egg"],
-              ] as const).map(([val, lbl]) => (
-                <button
-                  key={val}
-                  type="button"
-                  onClick={() => setDietFilter(val)}
-                  className={cn(
-                    "rounded-xl border py-2.5 text-[13px] font-bold transition",
-                    dietFilter === val
-                      ? val === "veg"
-                        ? "border-[#15803d] bg-[#15803d] text-white"
-                        : val === "nonveg"
-                          ? "border-[#b91c1c] bg-[#b91c1c] text-white"
-                          : "border-[#4e1d84] bg-[#4e1d84] text-white"
-                      : "border-[#4e1d84]/14 bg-white text-[#475569] hover:border-[#4e1d84]/40",
-                  )}
-                >
-                  {lbl}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Highlights */}
-          <div>
-            <p className="mb-2 text-[11.5px] font-extrabold uppercase tracking-wider text-[#64748b]">Highlights</p>
-            <div className="flex flex-wrap gap-2">
-              {([
-                ["all", "All Dishes"],
-                ["bestseller", "★ Bestsellers"],
-                ["chef", "Chef's Picks"],
-                ["spicy", "🌶 Spicy"],
-                ["quick", "⚡ Under 12m"],
-              ] as const).map(([val, lbl]) => (
-                <button
-                  key={val}
-                  type="button"
-                  onClick={() => setTagFilter(val)}
-                  className={cn(
-                    "rounded-full border px-3.5 py-2 text-[12.5px] font-bold transition",
-                    tagFilter === val
-                      ? "border-[#f5a623] bg-[#f5a623] text-[#2a0a4f]"
-                      : "border-[#4e1d84]/14 bg-[#f8fafc] text-[#475569] hover:border-[#4e1d84]/35",
-                  )}
-                >
-                  {lbl}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Price Range */}
-          <div>
-            <p className="mb-2 text-[11.5px] font-extrabold uppercase tracking-wider text-[#64748b]">Price Range</p>
-            <div className="grid grid-cols-2 gap-2">
-              {([
-                ["all", "All Prices"],
-                ["under350", "Under ₹350"],
-                ["350to600", "₹350 – ₹600"],
-                ["over600", "₹600+"],
-              ] as const).map(([val, lbl]) => (
-                <button
-                  key={val}
-                  type="button"
-                  onClick={() => setPriceBand(val)}
-                  className={cn(
-                    "rounded-xl border py-2.5 text-[13px] font-bold transition",
-                    priceBand === val
-                      ? "border-[#4e1d84] bg-[#f3e8ff] text-[#4e1d84]"
-                      : "border-[#4e1d84]/14 bg-white text-[#475569] hover:border-[#4e1d84]/35",
-                  )}
-                >
-                  {lbl}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Sort By */}
-          <div>
-            <p className="mb-2 text-[11.5px] font-extrabold uppercase tracking-wider text-[#64748b]">Sort By</p>
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortBy)}
-              className="h-11 w-full rounded-xl border border-[#4e1d84]/15 bg-white px-3.5 text-[13.5px] font-bold text-[#0f172a] outline-none focus:border-[#4e1d84]"
-            >
-              <option value="recommended">Recommended</option>
-              <option value="popular">Most Popular</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="fastest">Fastest Prep Time</option>
-            </select>
-          </div>
-        </div>
-      </Sheet>
     </div>
   );
 }
 
 function QrDishRow({ m, qty, onOpen }: { m: MenuItem; qty: number; onOpen: () => void }) {
   return (
-    <li className="group flex gap-4 rounded-2xl border border-[#4e1d84]/10 bg-white p-4 shadow-2xs transition hover:border-[#4e1d84]/35 sm:gap-5 sm:p-5">
+    <li className="group flex gap-4 rounded-2xl border border-white/[0.08] bg-[#161210] p-4 transition hover:border-[#f5a623]/35 sm:gap-5 sm:p-5">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <DietMark diet={m.diet} />
           {m.tags?.includes("bestseller") && (
-            <span className="rounded-full bg-[#4e1d84] px-2.5 py-0.5 text-[10px] font-bold text-white">
+            <span className="rounded-full border border-[#f5a623]/30 bg-[#2b1f0f] px-2.5 py-0.5 text-[10px] font-bold text-[#f5a623]">
               Signature
             </span>
           )}
           {m.tags?.includes("chef") && (
-            <span className="rounded-full bg-[#f5a623] px-2.5 py-0.5 text-[10px] font-bold text-[#2a0a4f]">
+            <span className="rounded-full bg-[#f5a623] px-2.5 py-0.5 text-[10px] font-bold text-[#140e0a]">
               Chef&apos;s pick
             </span>
           )}
-          {m.tags?.includes("spicy") && <Flame className="size-3.5 text-[#dc2626]" aria-label="Spicy" />}
+          {m.tags?.includes("spicy") && <Flame className="size-3.5 text-[#f87171]" aria-label="Spicy" />}
         </div>
 
         <button onClick={onOpen} className="mt-2 block text-left">
-          <h3 className="text-[17px] font-extrabold tracking-[-0.02em] text-[#0f172a] group-hover:text-[#4e1d84]">
+          <h3 className="text-[17px] font-extrabold tracking-[-0.02em] text-[#faf3ea] group-hover:text-[#f5a623]">
             {m.name}
           </h3>
         </button>
 
         <p className="mt-1 flex flex-wrap items-baseline gap-x-2.5 text-[15px]">
-          <span className="font-extrabold text-[#0f172a] tnum">{inr(m.price)}</span>
-          <span className="text-[12px] text-[#64748b]">{m.prep} min</span>
+          <span className="font-extrabold text-[#faf3ea] tnum">{inr(m.price)}</span>
+          <span className="text-[12px] text-[#8d8277]">{m.prep} min</span>
         </p>
 
-        <p className="mt-1.5 line-clamp-2 max-w-lg text-[13px] leading-relaxed text-[#64748b]">{m.description}</p>
+        <p className="mt-1.5 line-clamp-2 max-w-lg text-[13px] leading-relaxed text-[#9a8f85]">{m.description}</p>
       </div>
 
       <div className="relative w-28 shrink-0">
         <button
           onClick={onOpen}
-          className="relative block aspect-square w-full overflow-hidden rounded-2xl bg-[#f8fafc]"
+          className="relative block aspect-square w-full overflow-hidden rounded-2xl bg-[#1f1a16]"
           aria-label={`Open ${m.name}`}
         >
           {m.image ? (
             <Image src={m.image} alt={m.name} fill sizes="112px" className="object-cover" />
           ) : (
-            <span className="grid h-full place-items-center bg-[#f3e8ff] text-2xl font-extrabold text-[#4e1d84]">
+            <span className="grid h-full place-items-center bg-[#241536] text-2xl font-extrabold text-[#f5a623]">
               {m.name[0]}
             </span>
           )}
@@ -805,8 +740,8 @@ function QrDishRow({ m, qty, onOpen }: { m: MenuItem; qty: number; onOpen: () =>
           className={cn(
             "absolute -bottom-2.5 left-1/2 flex h-8.5 -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[12px] font-bold shadow-md transition",
             qty > 0
-              ? "bg-[#4e1d84] text-[#f5a623]"
-              : "border border-[#4e1d84]/15 bg-white text-[#4e1d84] hover:bg-[#4e1d84] hover:text-white",
+              ? "bg-[#f5a623] text-[#140e0a]"
+              : "border border-[#f5a623]/30 bg-[#161210] text-[#f5a623] hover:bg-[#f5a623] hover:text-[#140e0a]",
           )}
         >
           {qty > 0 ? `${qty} added` : <><Plus className="size-3.5" /> Add</>}

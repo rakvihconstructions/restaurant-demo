@@ -68,7 +68,7 @@ export default function AdminReviewsPage() {
                   <span className="w-3 font-mono">{d.s}</span>
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-paper-2">
                     <div
-                      className={cn("h-full rounded-full", d.s >= 4 ? "bg-[#4e1d84]" : d.s === 3 ? "bg-turmeric" : "bg-chili")}
+                      className={cn("h-full rounded-full", d.s >= 4 ? "bg-[#f5a623]" : d.s === 3 ? "bg-[#c084fc]" : "bg-chili")}
                       style={{ width: `${(d.n / total) * 100}%` }}
                     />
                   </div>
@@ -130,12 +130,12 @@ export default function AdminReviewsPage() {
                     <span className="ml-auto"><StatusPill status={r.status} /></span>
                   </div>
 
-                  <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#1e293b]">“{r.quote}”</p>
+                  <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#faf3ea]">“{r.quote}”</p>
                   {r.dish && <p className="mt-2 text-[12px] text-mute">Dish: {r.dish}</p>}
 
                   {r.reply && (
-                    <div className="mt-3 rounded-xl border border-[#4e1d84]/15 bg-[#f3e8ff] p-3 text-[13px] text-[#334155]">
-                      <span className="font-bold text-[#4e1d84]">Demo Restaurant reply:</span> {r.reply}
+                    <div className="mt-3 rounded-xl border border-[#8b5cf6]/25 bg-[#241536]/80 p-3 text-[13px] text-[#d6cbc0]">
+                      <span className="font-bold text-[#c084fc]">Demo Restaurant reply:</span> {r.reply}
                     </div>
                   )}
 
@@ -182,7 +182,7 @@ export default function AdminReviewsPage() {
                       <Button
                         size="sm"
                         variant="ghost"
-                        className="ml-auto text-[#ef4444] hover:bg-[#fef2f2] hover:text-[#dc2626]"
+                        className="ml-auto text-[#f87171] hover:bg-[#2c1414] hover:text-[#fca5a5]"
                         onClick={() => handleDelete(r.id, r.guest)}
                       >
                         <Trash2 className="size-3.5" /> Delete review

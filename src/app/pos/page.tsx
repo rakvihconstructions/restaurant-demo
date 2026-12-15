@@ -30,6 +30,7 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
+import { DEFAULT_BRAND_LOGO } from "@/components/brand";
 import { Button, DietMark, Select, Sheet } from "@/components/ui";
 import { customers as seedCustomers, tables } from "@/lib/data";
 import { categories, menu, type MenuItem } from "@/lib/menu";
@@ -71,7 +72,7 @@ export default function POS() {
   const tenantCity = hydrated ? activeTenant.city : "Bengaluru";
   const tenantGstin = hydrated ? activeTenant.gstin : "29AAKCN4821M1Z6";
   const tenantSlug = hydrated ? activeTenant.slug : "neela";
-  const customLogo = hydrated ? tenantLogos[tenantSlug] : undefined;
+  const customLogo = (hydrated && tenantLogos[tenantSlug]) || DEFAULT_BRAND_LOGO;
 
   const items = useMemo(
     () =>
@@ -130,23 +131,23 @@ export default function POS() {
   };
 
   const Ticket = (
-    <div className="flex h-full flex-col bg-white">
-      <div className="space-y-3 border-b border-[#edf0f7] p-4">
+    <div className="flex h-full flex-col bg-[#161210] text-[#faf3ea]">
+      <div className="space-y-3 border-b border-white/[0.08] p-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-[16px] font-extrabold tracking-[-0.02em] text-[#0f172a]">Current Order</h2>
-          <span className="rounded-full bg-[#ecfdf5] px-2.5 py-1 text-[11.5px] font-bold text-[#10b981]">
+          <h2 className="text-[16px] font-extrabold tracking-[-0.02em] text-[#faf3ea]">Current Order</h2>
+          <span className="rounded-full border border-[#34d399]/25 bg-[#0f2920] px-2.5 py-1 text-[11.5px] font-bold text-[#34d399]">
             {mode === "Dine-in" ? `Table ${table}` : mode}
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#f1f3f9] p-1">
+        <div className="grid grid-cols-2 gap-1 rounded-xl border border-white/[0.07] bg-[#120e0c] p-1">
           {(["Dine-in", "Takeaway"] as const).map((m) => (
             <button
               key={m}
               onClick={() => setMode(m)}
               className={cn(
-                "rounded-lg py-1.5 text-[12px] font-semibold transition",
-                mode === m ? "bg-white text-[#4e1d84] shadow-xs" : "text-[#64748b] hover:text-[#0f172a]",
+                "rounded-lg py-1.5 text-[12px] font-bold transition",
+                mode === m ? "bg-[#f5a623] text-[#140e0a] shadow-xs" : "text-[#a69b90] hover:text-[#faf3ea]",
               )}
             >
               {m}
@@ -156,16 +157,20 @@ export default function POS() {
 
         <div className="grid grid-cols-2 gap-2">
           {mode === "Dine-in" ? (
-            <Select value={table} onChange={(e) => setTable(e.target.value)} className="h-9 rounded-xl border-[#e6eaf2] text-[12.5px]">
+            <Select
+              value={table}
+              onChange={(e) => setTable(e.target.value)}
+              className="h-9 rounded-xl border-white/[0.1] bg-[#120e0c] text-[12.5px] text-[#faf3ea]"
+            >
               {tables.map((t) => (
-                <option key={t.id} value={t.label}>
+                <option key={t.id} value={t.label} className="bg-[#161210] text-[#faf3ea]">
                   Table {t.label} · {t.status}
                 </option>
               ))}
             </Select>
           ) : (
-            <Select className="h-9 rounded-xl border-[#e6eaf2] text-[12.5px]">
-              <option>Pickup · 20 min</option>
+            <Select className="h-9 rounded-xl border-white/[0.1] bg-[#120e0c] text-[12.5px] text-[#faf3ea]">
+              <option className="bg-[#161210] text-[#faf3ea]">Pickup · 20 min</option>
             </Select>
           )}
           <button
@@ -173,24 +178,24 @@ export default function POS() {
             className={cn(
               "flex h-9 items-center gap-2 rounded-xl border px-3 text-left text-[12.5px] font-semibold transition",
               guest
-                ? "border-[#4e1d84]/30 bg-[#f3e8ff] text-[#4e1d84]"
-                : "border-[#e6eaf2] bg-[#f7f8fc] text-[#475569] hover:bg-white",
+                ? "border-[#5b2699]/45 bg-[#241536] text-[#e9d5ff]"
+                : "border-white/[0.1] bg-[#120e0c] text-[#d6cbc0] hover:border-[#f5a623]/40 hover:bg-[#1e1815]",
             )}
           >
-            <UserRound className="size-3.5 shrink-0 text-[#4e1d84]" />
+            <UserRound className="size-3.5 shrink-0 text-[#c084fc]" />
             <span className="truncate">{guest ? guest.name : "Add customer"}</span>
           </button>
         </div>
         {guest && (
-          <div className="flex items-center justify-between gap-2 rounded-xl border border-[#4e1d84]/20 bg-[#f3e8ff] px-3 py-2 text-[12px]">
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-[#5b2699]/35 bg-[#241536] px-3 py-2 text-[12px]">
             <div className="min-w-0">
-              <p className="truncate font-bold text-[#0f172a]">{guest.name}</p>
-              <p className="font-mono text-[11px] text-[#4e1d84]">{guest.phone}</p>
+              <p className="truncate font-bold text-[#faf3ea]">{guest.name}</p>
+              <p className="font-mono text-[11px] text-[#c084fc]">{guest.phone}</p>
             </div>
             <button
               type="button"
               onClick={() => setGuest(null)}
-              className="grid size-6 shrink-0 place-items-center rounded-lg text-[#64748b] hover:bg-white hover:text-[#ef4444]"
+              className="grid size-6 shrink-0 place-items-center rounded-lg text-[#a69b90] hover:bg-white/10 hover:text-[#f87171]"
               aria-label="Remove customer"
             >
               <X className="size-3.5" />
@@ -203,44 +208,44 @@ export default function POS() {
         {lines.length === 0 ? (
           <div className="grid h-full min-h-48 place-items-center p-8 text-center">
             <div>
-              <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-[#f3e8ff] text-[#4e1d84]">
+              <span className="mx-auto grid size-12 place-items-center rounded-2xl border border-[#5b2699]/30 bg-[#241536] text-[#c084fc]">
                 <ClipboardList className="size-5" />
               </span>
-              <p className="mt-3 text-[16px] font-bold text-[#0f172a]">New Order</p>
-              <p className="mt-1 text-[12.5px] text-[#94a3b8]">
+              <p className="mt-3 text-[16px] font-bold text-[#faf3ea]">New Order</p>
+              <p className="mt-1 text-[12.5px] text-[#9a8f85]">
                 Tap dishes on the left or scan a barcode to start billing.
               </p>
             </div>
           </div>
         ) : (
-          <ul className="divide-y divide-[#edf0f7]">
+          <ul className="divide-y divide-white/[0.07]">
             {lines.map((l) => (
               <li key={l.id} className="flex items-center gap-3 px-4 py-3">
-                <div className="relative size-11 shrink-0 overflow-hidden rounded-xl bg-[#f1f3f9]">
+                <div className="relative size-11 shrink-0 overflow-hidden rounded-xl bg-[#211b19]">
                   {l.item.image ? (
                     <Image src={l.item.image} alt="" fill sizes="44px" className="object-cover" />
                   ) : (
-                    <span className="grid h-full place-items-center text-sm font-bold text-[#4e1d84]">{l.item.name[0]}</span>
+                    <span className="grid h-full place-items-center text-sm font-bold text-[#f5a623]">{l.item.name[0]}</span>
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13.5px] font-bold text-[#0f172a]">{l.item.name}</p>
-                  <p className="text-[11.5px] font-medium text-[#64748b]">
+                  <p className="truncate text-[13.5px] font-bold text-[#faf3ea]">{l.item.name}</p>
+                  <p className="text-[11.5px] font-medium text-[#a69b90]">
                     {inr(l.item.price + l.extra)}
                     {l.variant ? ` · ${l.variant}` : ""}
                   </p>
                 </div>
-                <div className="flex items-center rounded-lg border border-[#e6eaf2] bg-[#f7f8fc]">
+                <div className="flex items-center rounded-lg border border-white/[0.1] bg-[#120e0c]">
                   <button
-                    className="grid size-7 place-items-center text-[#475569] hover:text-[#0f172a]"
+                    className="grid size-7 place-items-center text-[#d6cbc0] hover:text-[#f5a623]"
                     onClick={() => qty(l.id, -1)}
                     aria-label="Less"
                   >
                     <Minus className="size-3" />
                   </button>
-                  <span className="w-5 text-center text-[12.5px] font-bold text-[#0f172a] tnum">{l.qty}</span>
+                  <span className="w-5 text-center text-[12.5px] font-bold text-[#faf3ea] tnum">{l.qty}</span>
                   <button
-                    className="grid size-7 place-items-center text-[#475569] hover:text-[#0f172a]"
+                    className="grid size-7 place-items-center text-[#d6cbc0] hover:text-[#f5a623]"
                     onClick={() => qty(l.id, 1)}
                     aria-label="More"
                   >
@@ -249,7 +254,7 @@ export default function POS() {
                 </div>
                 <button
                   onClick={() => qty(l.id, -l.qty)}
-                  className="grid size-7 shrink-0 place-items-center rounded-lg text-[#ef4444]/75 hover:bg-[#fef2f2] hover:text-[#ef4444]"
+                  className="grid size-7 shrink-0 place-items-center rounded-lg text-[#f87171]/75 hover:bg-[#2c1414] hover:text-[#f87171]"
                   aria-label="Remove item"
                 >
                   <Trash2 className="size-3.5" />
@@ -260,7 +265,7 @@ export default function POS() {
         )}
       </div>
 
-      <div className="safe-bottom border-t border-[#edf0f7] bg-white p-4">
+      <div className="safe-bottom border-t border-white/[0.08] bg-[#151110] p-4">
         <div className="mb-3 flex gap-1.5">
           {[0, 10, 15, 20].map((d) => (
             <button
@@ -272,8 +277,8 @@ export default function POS() {
               className={cn(
                 "flex-1 rounded-xl border py-1.5 text-[12px] font-bold transition tnum",
                 discount === d
-                  ? "border-[#4e1d84] bg-[#f3e8ff] text-[#4e1d84]"
-                  : "border-[#e6eaf2] bg-[#f7f8fc] text-[#64748b] hover:bg-white",
+                  ? "border-[#f5a623] bg-[#291e12] text-[#f5a623]"
+                  : "border-white/[0.08] bg-[#120e0c] text-[#a69b90] hover:border-white/[0.16] hover:text-[#faf3ea]",
               )}
             >
               {d ? `${d}%` : <span className="inline-flex items-center gap-1"><Percent className="size-3" />0%</span>}
@@ -281,26 +286,26 @@ export default function POS() {
           ))}
         </div>
 
-        <dl className="space-y-1.5 text-[13px] text-[#64748b]">
+        <dl className="space-y-1.5 text-[13px] text-[#a69b90]">
           <div className="flex justify-between">
             <dt>Subtotal</dt>
-            <dd className="font-semibold text-[#0f172a] tnum">{inr(subtotal)}</dd>
+            <dd className="font-semibold text-[#faf3ea] tnum">{inr(subtotal)}</dd>
           </div>
           {disc > 0 && (
-            <div className="flex justify-between text-[#10b981]">
+            <div className="flex justify-between text-[#34d399]">
               <dt>Discount ({discount}%)</dt>
               <dd className="font-semibold tnum">− {inr(disc)}</dd>
             </div>
           )}
           <div className="flex justify-between">
             <dt>Tax (GST 5%)</dt>
-            <dd className="font-semibold text-[#0f172a] tnum">{inr(cgst * 2)}</dd>
+            <dd className="font-semibold text-[#faf3ea] tnum">{inr(cgst * 2)}</dd>
           </div>
         </dl>
 
-        <div className="mt-3 flex items-baseline justify-between border-t border-[#edf0f7] pt-3">
-          <span className="text-[14px] font-bold text-[#0f172a]">Total</span>
-          <span className="text-[24px] font-extrabold leading-none text-[#0f172a] tnum">{inr(total)}</span>
+        <div className="mt-3 flex items-baseline justify-between border-t border-white/[0.08] pt-3">
+          <span className="text-[14px] font-bold text-[#faf3ea]">Total</span>
+          <span className="text-[24px] font-extrabold leading-none text-[#f5a623] tnum">{inr(total)}</span>
         </div>
 
         <div className="mt-4 space-y-2">
@@ -310,7 +315,7 @@ export default function POS() {
               setPayOpen(true);
             }}
             disabled={!lines.length}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#4e1d84] text-[14.5px] font-bold text-white shadow-[0_10px_24px_-8px_rgba(78,29,132,0.75)] transition hover:bg-[#3d116d] disabled:opacity-45"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f5a623] to-[#f7941d] text-[14.5px] font-extrabold text-[#140e0a] shadow-[0_10px_24px_-8px_rgba(245,166,35,0.65)] transition hover:brightness-105 disabled:opacity-40"
           >
             Charge {lines.length ? inr(total) : ""} <ArrowRight className="size-4" />
           </button>
@@ -318,16 +323,16 @@ export default function POS() {
             <button
               onClick={hold}
               disabled={!lines.length}
-              className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#e9d5ff] bg-[#f3e8ff] text-[13px] font-bold text-[#4e1d84] transition hover:bg-[#eceaff] disabled:opacity-45"
+              className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#5b2699]/45 bg-[#241536] text-[13px] font-bold text-[#e9d5ff] transition hover:bg-[#311b4a] disabled:opacity-40"
             >
               <Bookmark className="size-3.5" /> Save as Draft
             </button>
             <button
               onClick={sendKot}
               disabled={!lines.length}
-              className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#e6eaf2] bg-[#f7f8fc] text-[13px] font-bold text-[#334155] transition hover:bg-white disabled:opacity-45"
+              className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#211b19] text-[13px] font-bold text-[#faf3ea] transition hover:border-[#f5a623]/40 hover:bg-[#2a221f] disabled:opacity-40"
             >
-              <ChefHat className="size-3.5 text-[#4e1d84]" /> Send KOT
+              <ChefHat className="size-3.5 text-[#f5a623]" /> Send KOT
             </button>
           </div>
         </div>
@@ -336,19 +341,21 @@ export default function POS() {
   );
 
   return (
-    <div className="admin-theme flex h-dvh overflow-hidden bg-[#f7f8fc] text-[#0f172a]">
-      {/* Crisp White Side Rail */}
-      <aside className="hidden w-[76px] shrink-0 flex-col items-center gap-2 border-r border-[#edf0f7] bg-white py-4 md:flex">
+    <div
+      className="admin-theme flex h-dvh overflow-hidden bg-[#120e0d] text-[#faf3ea]"
+      style={{
+        backgroundImage:
+          "radial-gradient(60% 42% at 15% 0%, rgba(91,38,153,0.16), transparent 65%), radial-gradient(45% 35% at 88% 4%, rgba(245,166,35,0.08), transparent 62%)",
+      }}
+    >
+      {/* Dark Espresso Side Rail */}
+      <aside className="hidden w-[76px] shrink-0 flex-col items-center gap-2 border-r border-white/[0.08] bg-[#151110]/95 py-4 md:flex">
         <Link
           href="/admin"
-          className="mb-4 grid size-10 place-items-center overflow-hidden rounded-xl bg-[#4e1d84] text-white shadow-[0_8px_18px_-6px_rgba(78,29,132,0.65)]"
+          className="mb-4 grid size-10 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-[#5b2699] to-[#4e1d84] text-[#f5a623] shadow-[0_8px_18px_-6px_rgba(91,38,153,0.65)]"
           title={`Back to ${tenantName} Admin`}
         >
-          {customLogo ? (
-            <img src={customLogo} alt={tenantName} className="size-full bg-white object-contain p-0.5" />
-          ) : (
-            <Store className="size-5" />
-          )}
+          <Store className="size-5" />
         </Link>
         {[
           [LayoutGrid, "POS", "/pos", true],
@@ -362,7 +369,7 @@ export default function POS() {
               href={h as string}
               className={cn(
                 "flex w-14 flex-col items-center gap-1 rounded-xl py-2.5 text-[10.5px] font-semibold transition",
-                a ? "bg-[#f3e8ff] text-[#4e1d84]" : "text-[#64748b] hover:bg-[#f7f8fc] hover:text-[#0f172a]",
+                a ? "bg-[#291e12] text-[#f5a623]" : "text-[#a69b90] hover:bg-white/[0.05] hover:text-[#faf3ea]",
               )}
             >
               <Icon className="size-5" strokeWidth={a ? 2.1 : 1.75} />
@@ -372,7 +379,7 @@ export default function POS() {
         })}
         <Link
           href="/admin"
-          className="mt-auto flex w-14 flex-col items-center gap-1 rounded-xl py-2.5 text-[10.5px] font-semibold text-[#64748b] hover:bg-[#f7f8fc] hover:text-[#0f172a]"
+          className="mt-auto flex w-14 flex-col items-center gap-1 rounded-xl py-2.5 text-[10.5px] font-semibold text-[#a69b90] hover:bg-white/[0.05] hover:text-[#faf3ea]"
         >
           <ArrowLeft className="size-5" strokeWidth={1.75} />
           Admin
@@ -381,43 +388,41 @@ export default function POS() {
 
       {/* Main Catalogue */}
       <section className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b border-[#edf0f7] bg-white px-4 py-3 sm:px-6">
-          <Link
-            href="/admin"
-            className="grid size-9 place-items-center overflow-hidden rounded-xl bg-[#4e1d84] text-white md:hidden"
-            aria-label="Back to Admin"
-          >
-            {customLogo ? (
-              <img src={customLogo} alt={tenantName} className="size-full bg-white object-contain p-0.5" />
-            ) : (
-              <Store className="size-4.5" />
-            )}
+        <header className="flex items-center gap-3 border-b border-white/[0.08] bg-[#161210]/90 px-4 py-2.5 backdrop-blur-md sm:px-6">
+          <Link href="/admin" className="flex shrink-0 items-center" aria-label={`Back to ${tenantName} Admin`}>
+            <img
+              src={customLogo}
+              alt={tenantName}
+              className="h-10 w-auto max-w-[140px] object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]"
+            />
           </Link>
-          <div className="hidden sm:block">
-            <p className="text-[17px] font-extrabold leading-none tracking-[-0.02em] text-[#0f172a]">{tenantName} · POS 01</p>
-            <p className="mt-1 text-[11.5px] font-medium text-[#94a3b8]">Arjun N. · {tenantCity} · Dinner Service</p>
+          <div className="hidden border-l border-white/[0.08] pl-3 sm:block">
+            <p className="text-[13px] font-extrabold leading-none tracking-[-0.01em] text-[#f5a623]">POS 01</p>
+            <p className="mt-1 text-[11.5px] font-medium text-[#9a8f85]">Arjun N. · {tenantCity} · Dinner Service</p>
           </div>
-          <label className="ml-auto flex h-10 w-full max-w-sm items-center gap-2 rounded-xl border border-[#e6eaf2] bg-[#f7f8fc] px-3.5 focus-within:border-[#4e1d84] focus-within:bg-white">
-            <Search className="size-4 text-[#94a3b8]" />
+          <label className="ml-auto flex h-10 w-full max-w-sm items-center gap-2 rounded-xl border border-white/[0.1] bg-[#120e0c] px-3.5 focus-within:border-[#f5a623]">
+            <Search className="size-4 text-[#9a8f85]" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search menu items or scan…"
-              className="min-w-0 flex-1 bg-transparent text-[13.5px] text-[#0f172a] outline-none placeholder:text-[#94a3b8]"
+              className="min-w-0 flex-1 bg-transparent text-[13.5px] text-[#faf3ea] outline-none placeholder:text-[#7c7268]"
             />
-            <ScanBarcode className="size-4 text-[#94a3b8]" />
+            <ScanBarcode className="size-4 text-[#9a8f85]" />
           </label>
         </header>
 
         {/* Category Pills */}
-        <div className="no-scrollbar flex gap-1.5 overflow-x-auto border-b border-[#edf0f7] bg-white px-4 py-2.5 sm:px-6">
+        <div className="no-scrollbar flex gap-1.5 overflow-x-auto border-b border-white/[0.08] bg-[#151110]/85 px-4 py-2.5 sm:px-6">
           {[{ id: "all", name: "All Items" }, ...categories].map((c) => (
             <button
               key={c.id}
               onClick={() => setCat(c.id)}
               className={cn(
-                "shrink-0 rounded-xl px-3.5 py-1.5 text-[13px] font-semibold transition",
-                cat === c.id ? "bg-[#f3e8ff] text-[#4e1d84]" : "text-[#64748b] hover:bg-[#f7f8fc] hover:text-[#0f172a]",
+                "shrink-0 rounded-xl px-3.5 py-1.5 text-[13px] font-bold transition",
+                cat === c.id
+                  ? "bg-[#f5a623] text-[#140e0a] shadow-[0_6px_18px_-6px_rgba(245,166,35,0.5)]"
+                  : "text-[#a69b90] hover:bg-white/[0.06] hover:text-[#faf3ea]",
               )}
             >
               {c.name}
@@ -427,7 +432,7 @@ export default function POS() {
 
         {held.length > 0 && (
           <div className="no-scrollbar flex items-center gap-2 overflow-x-auto px-4 pt-3 sm:px-6">
-            <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#94a3b8]">Drafts</span>
+            <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#9a8f85]">Drafts</span>
             {held.map((h) => (
               <button
                 key={h.id}
@@ -436,15 +441,15 @@ export default function POS() {
                   setHeld((x) => x.filter((y) => y.id !== h.id));
                   toast(`Resumed ${h.label}`);
                 }}
-                className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#e9d5ff] bg-white px-3 py-1 text-[12px] font-semibold text-[#4e1d84] shadow-2xs transition hover:bg-[#f3e8ff]"
+                className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#5b2699]/40 bg-[#241536] px-3 py-1 text-[12px] font-semibold text-[#e9d5ff] transition hover:bg-[#311b4a]"
               >
-                <PauseCircle className="size-3.5" /> {h.label}
+                <PauseCircle className="size-3.5 text-[#c084fc]" /> {h.label}
               </button>
             ))}
           </div>
         )}
 
-        {/* Menu Grid matching Reference Cards */}
+        {/* Menu Grid */}
         <div className="thin-scroll min-h-0 flex-1 overflow-y-auto p-4 pb-28 sm:p-6 lg:pb-6">
           <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
             {items.map((m) => {
@@ -454,11 +459,13 @@ export default function POS() {
                   key={m.id}
                   onClick={() => add(m)}
                   className={cn(
-                    "group relative flex flex-col overflow-hidden rounded-2xl border bg-white p-3 text-left shadow-[0_4px_18px_-8px_rgba(15,23,42,0.06)] transition active:scale-[0.98]",
-                    inTicket ? "border-[#4e1d84] ring-1 ring-[#4e1d84]/30" : "border-[#eceff6] hover:border-[#cbd5e1]",
+                    "group relative flex flex-col overflow-hidden rounded-2xl border bg-[#1a1513] p-3 text-left shadow-[0_10px_28px_-14px_rgba(0,0,0,0.75)] transition active:scale-[0.98]",
+                    inTicket
+                      ? "border-[#f5a623] ring-1 ring-[#f5a623]/40"
+                      : "border-white/[0.08] hover:border-[#f5a623]/40",
                   )}
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#f1f3f9]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#211b19]">
                     {m.image ? (
                       <Image
                         src={m.image}
@@ -468,28 +475,28 @@ export default function POS() {
                         className="object-cover transition duration-500 group-hover:scale-105"
                       />
                     ) : (
-                      <span className="grid h-full place-items-center text-3xl font-extrabold text-[#4e1d84]/35">
+                      <span className="grid h-full place-items-center text-3xl font-extrabold text-[#f5a623]/35">
                         {m.name[0]}
                       </span>
                     )}
                     {inTicket > 0 && (
-                      <span className="absolute right-2 top-2 grid size-6.5 place-items-center rounded-full bg-[#4e1d84] text-[11.5px] font-bold text-white shadow-md tnum">
+                      <span className="absolute right-2 top-2 grid size-6.5 place-items-center rounded-full bg-[#f5a623] text-[11.5px] font-extrabold text-[#140e0a] shadow-md tnum">
                         {inTicket}
                       </span>
                     )}
                   </div>
 
                   <div className="mt-3 flex flex-1 flex-col">
-                    <p className="flex items-start gap-1.5 text-[13.5px] font-bold leading-snug text-[#0f172a]">
+                    <p className="flex items-start gap-1.5 text-[13.5px] font-bold leading-snug text-[#faf3ea]">
                       <DietMark diet={m.diet} className="mt-0.5" />
                       <span className="line-clamp-2">{m.name}</span>
                     </p>
                     <div className="mt-auto flex items-center justify-between pt-3">
-                      <span className="text-[14px] font-extrabold text-[#4e1d84] tnum">
+                      <span className="text-[14px] font-extrabold text-[#f5a623] tnum">
                         {inr(m.price)}
-                        {m.variants && <span className="ml-0.5 text-[11px] font-medium text-[#94a3b8]">+</span>}
+                        {m.variants && <span className="ml-0.5 text-[11px] font-medium text-[#9a8f85]">+</span>}
                       </span>
-                      <span className="grid size-7 place-items-center rounded-full bg-[#f3e8ff] text-[#4e1d84] transition group-hover:bg-[#4e1d84] group-hover:text-white">
+                      <span className="grid size-7 place-items-center rounded-full bg-[#291e12] text-[#f5a623] transition group-hover:bg-[#f5a623] group-hover:text-[#140e0a]">
                         <Plus className="size-3.5" strokeWidth={2.5} />
                       </span>
                     </div>
@@ -502,33 +509,33 @@ export default function POS() {
       </section>
 
       {/* Right Current Order Panel */}
-      <aside className="hidden w-[360px] shrink-0 border-l border-[#edf0f7] lg:block">{Ticket}</aside>
+      <aside className="hidden w-[360px] shrink-0 border-l border-white/[0.08] lg:block">{Ticket}</aside>
 
       {/* Mobile Floating Ticket Bar */}
       <div className="fixed inset-x-3 bottom-3 z-30 lg:hidden">
         <button
           onClick={() => setTicketOpen(true)}
-          className="flex h-14 w-full items-center justify-between rounded-2xl bg-[#4e1d84] pl-5 pr-2 text-white shadow-2xl"
+          className="flex h-14 w-full items-center justify-between rounded-2xl border border-[#c084fc]/25 bg-gradient-to-r from-[#5b2699] to-[#4e1d84] pl-5 pr-2 text-white shadow-2xl"
         >
           <span className="text-left">
-            <span className="block text-[11px] font-semibold text-white/75">
+            <span className="block text-[11px] font-semibold text-white/80">
               {count} items · {mode}
               {mode === "Dine-in" ? ` · T${table}` : ""}
             </span>
             <span className="text-[15.5px] font-extrabold tnum">{inr(total)}</span>
           </span>
-          <span className="flex h-10 items-center rounded-xl bg-white px-4 text-[13.5px] font-bold text-[#4e1d84]">
+          <span className="flex h-10 items-center rounded-xl bg-[#f5a623] px-4 text-[13.5px] font-extrabold text-[#140e0a]">
             View Order
           </span>
         </button>
       </div>
 
-      <Sheet open={ticketOpen} onClose={() => setTicketOpen(false)} side="bottom">
+      <Sheet open={ticketOpen} onClose={() => setTicketOpen(false)} side="bottom" dark>
         <div className="h-[80dvh]">{Ticket}</div>
       </Sheet>
 
       {/* Variant Picker */}
-      <Sheet open={!!variantFor} onClose={() => setVariantFor(null)} side="center" width="max-w-sm" title={variantFor?.name} subtitle="Choose a portion">
+      <Sheet open={!!variantFor} onClose={() => setVariantFor(null)} side="center" width="max-w-sm" title={variantFor?.name} subtitle="Choose a portion" dark>
         <div className="grid gap-2 p-5">
           {variantFor?.variants?.map((v) => (
             <button
@@ -537,10 +544,10 @@ export default function POS() {
                 add(variantFor, v);
                 setVariantFor(null);
               }}
-              className="flex items-center justify-between rounded-xl border border-[#e6eaf2] bg-white px-4 py-3.5 text-left text-[14px] font-semibold text-[#0f172a] hover:border-[#4e1d84] hover:bg-[#f3e8ff]"
+              className="flex items-center justify-between rounded-xl border border-white/[0.1] bg-[#1a1513] px-4 py-3.5 text-left text-[14px] font-semibold text-[#faf3ea] transition hover:border-[#f5a623] hover:bg-[#291e12]"
             >
               {v.label}
-              <span className="font-bold text-[#4e1d84] tnum">{inr(variantFor.price + v.price)}</span>
+              <span className="font-bold text-[#f5a623] tnum">{inr(variantFor.price + v.price)}</span>
             </button>
           ))}
         </div>
@@ -554,9 +561,10 @@ export default function POS() {
         width="max-w-md"
         title="Attach Customer"
         subtitle="Choose an existing customer or register a new one"
+        dark
       >
         <div className="p-5">
-          <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#f1f3f9] p-1">
+          <div className="grid grid-cols-2 gap-1 rounded-xl border border-white/[0.08] bg-[#120e0c] p-1">
             {([
               ["existing", "Existing Customer"],
               ["new", "New Customer"],
@@ -567,7 +575,7 @@ export default function POS() {
                 onClick={() => setGuestTab(k)}
                 className={cn(
                   "rounded-lg py-2 text-[12.5px] font-bold transition",
-                  guestTab === k ? "bg-white text-[#4e1d84] shadow-xs" : "text-[#64748b] hover:text-[#0f172a]",
+                  guestTab === k ? "bg-[#f5a623] text-[#140e0a] shadow-xs" : "text-[#a69b90] hover:text-[#faf3ea]",
                 )}
               >
                 {lbl}
@@ -577,16 +585,16 @@ export default function POS() {
 
           {guestTab === "existing" ? (
             <div className="mt-4">
-              <label className="flex h-10 items-center gap-2 rounded-xl border border-[#e6eaf2] bg-[#f7f8fc] px-3 focus-within:border-[#4e1d84] focus-within:bg-white">
-                <Search className="size-4 text-[#94a3b8]" />
+              <label className="flex h-10 items-center gap-2 rounded-xl border border-white/[0.1] bg-[#120e0c] px-3 focus-within:border-[#f5a623]">
+                <Search className="size-4 text-[#9a8f85]" />
                 <input
                   value={guestSearch}
                   onChange={(e) => setGuestSearch(e.target.value)}
                   placeholder="Search by name or phone number…"
-                  className="min-w-0 flex-1 bg-transparent text-[13px] text-[#0f172a] outline-none placeholder:text-[#94a3b8]"
+                  className="min-w-0 flex-1 bg-transparent text-[13px] text-[#faf3ea] outline-none placeholder:text-[#7c7268]"
                 />
               </label>
-              <ul className="thin-scroll mt-3 max-h-[290px] divide-y divide-[#edf0f7] overflow-y-auto rounded-xl border border-[#e6eaf2]">
+              <ul className="thin-scroll mt-3 max-h-[290px] divide-y divide-white/[0.07] overflow-y-auto rounded-xl border border-white/[0.08] bg-[#1a1513]">
                 {customerList
                   .filter(
                     (c) =>
@@ -602,13 +610,13 @@ export default function POS() {
                           setGuestOpen(false);
                           toast.success(`Customer attached: ${c.name}`, { description: c.phone });
                         }}
-                        className="flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left transition hover:bg-[#f3e8ff]"
+                        className="flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left transition hover:bg-[#241536]"
                       >
                         <div className="min-w-0">
-                          <p className="truncate text-[13.5px] font-bold text-[#0f172a]">{c.name}</p>
-                          <p className="font-mono text-[11.5px] text-[#4e1d84]">{c.phone}</p>
+                          <p className="truncate text-[13.5px] font-bold text-[#faf3ea]">{c.name}</p>
+                          <p className="font-mono text-[11.5px] text-[#c084fc]">{c.phone}</p>
                         </div>
-                        <span className="shrink-0 rounded-full bg-[#f1f3f9] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#64748b]">
+                        <span className="shrink-0 rounded-full bg-white/[0.07] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#a69b90]">
                           {c.visits} visits
                         </span>
                       </button>
@@ -638,27 +646,27 @@ export default function POS() {
               }}
             >
               <label className="block">
-                <span className="mb-1 block text-[12px] font-bold text-[#475569]">Customer Name *</span>
+                <span className="mb-1 block text-[12px] font-bold text-[#d6cbc0]">Customer Name *</span>
                 <input
                   required
                   value={newGuestName}
                   onChange={(e) => setNewGuestName(e.target.value)}
                   placeholder="e.g. Karthik Sharma"
-                  className="h-10 w-full rounded-xl border border-[#e6eaf2] bg-[#f7f8fc] px-3 text-[13.5px] text-[#0f172a] outline-none focus:border-[#4e1d84] focus:bg-white"
+                  className="h-10 w-full rounded-xl border border-white/[0.1] bg-[#120e0c] px-3 text-[13.5px] text-[#faf3ea] outline-none placeholder:text-[#7c7268] focus:border-[#f5a623]"
                 />
               </label>
               <label className="block">
-                <span className="mb-1 block text-[12px] font-bold text-[#475569]">Phone Number *</span>
+                <span className="mb-1 block text-[12px] font-bold text-[#d6cbc0]">Phone Number *</span>
                 <input
                   required
                   value={newGuestPhone}
                   onChange={(e) => setNewGuestPhone(e.target.value)}
                   placeholder="e.g. +91 98450 12345"
                   inputMode="tel"
-                  className="h-10 w-full rounded-xl border border-[#e6eaf2] bg-[#f7f8fc] px-3 font-mono text-[13.5px] text-[#0f172a] outline-none focus:border-[#4e1d84] focus:bg-white"
+                  className="h-10 w-full rounded-xl border border-white/[0.1] bg-[#120e0c] px-3 font-mono text-[13.5px] text-[#faf3ea] outline-none placeholder:text-[#7c7268] focus:border-[#f5a623]"
                 />
               </label>
-              <Button type="submit" className="mt-2 w-full rounded-xl bg-[#4e1d84] text-white hover:bg-[#3d116d]">
+              <Button type="submit" className="mt-2 w-full rounded-xl bg-[#f5a623] font-extrabold text-[#140e0a] hover:bg-[#fbbf24]">
                 Save &amp; Attach Customer
               </Button>
             </form>
@@ -839,170 +847,171 @@ function PaySheet({
         width="max-w-3xl"
         title={done ? "Payment Received" : `Collect ${inr(total)}`}
         subtitle={done ? "GST receipt ready" : `${mode}${mode === "Dine-in" ? ` · Table ${table}` : ""}`}
+        dark
       >
-      {!done ? (
-        <div className="grid grid-cols-1 md:grid-cols-[220px_1fr]">
-          <div className="grid grid-cols-2 gap-2 border-b border-[#edf0f7] p-4 md:grid-cols-1 md:border-b-0 md:border-r">
-            {([
-              ["upi", "UPI QR", Smartphone],
-              ["card", "Card", CreditCard],
-              ["cash", "Cash", Banknote],
-              ["split", "Split Bill", SplitSquareHorizontal],
-            ] as const).map(([k, l, I]) => (
-              <button
-                key={k}
-                onClick={() => setMethod(k)}
-                className={cn(
-                  "flex items-center gap-3 rounded-xl border px-4 py-3 text-[14px] font-semibold transition",
-                  method === k
-                    ? "border-[#4e1d84] bg-[#4e1d84] text-white"
-                    : "border-[#e6eaf2] bg-white text-[#334155] hover:border-[#cbd5e1]",
-                )}
-              >
-                <I className="size-4.5" />
-                {l}
-              </button>
-            ))}
-          </div>
-          <div className="p-5">
-            {method === "upi" && (
-              <div className="flex flex-col items-center text-center">
-                <div className="rounded-2xl border border-[#e6eaf2] bg-white p-4 shadow-xs">
-                  <QRCodeSVG value={`upi://pay?pa=${tenantSlug}@razorpay&am=${total}&tn=${encodeURIComponent(tenantName)}`} size={180} />
+        {!done ? (
+          <div className="grid grid-cols-1 md:grid-cols-[220px_1fr]">
+            <div className="grid grid-cols-2 gap-2 border-b border-white/[0.08] p-4 md:grid-cols-1 md:border-b-0 md:border-r">
+              {([
+                ["upi", "UPI QR", Smartphone],
+                ["card", "Card", CreditCard],
+                ["cash", "Cash", Banknote],
+                ["split", "Split Bill", SplitSquareHorizontal],
+              ] as const).map(([k, l, I]) => (
+                <button
+                  key={k}
+                  onClick={() => setMethod(k)}
+                  className={cn(
+                    "flex items-center gap-3 rounded-xl border px-4 py-3 text-[14px] font-bold transition",
+                    method === k
+                      ? "border-[#f5a623] bg-[#f5a623] text-[#140e0a]"
+                      : "border-white/[0.1] bg-[#1a1513] text-[#d6cbc0] hover:border-[#f5a623]/40 hover:text-[#faf3ea]",
+                  )}
+                >
+                  <I className="size-4.5" />
+                  {l}
+                </button>
+              ))}
+            </div>
+            <div className="p-5">
+              {method === "upi" && (
+                <div className="flex flex-col items-center text-center">
+                  <div className="rounded-2xl border border-white/15 bg-white p-4 shadow-md">
+                    <QRCodeSVG value={`upi://pay?pa=${tenantSlug}@razorpay&am=${total}&tn=${encodeURIComponent(tenantName)}`} size={180} />
+                  </div>
+                  <p className="mt-4 text-[28px] font-extrabold text-[#faf3ea] tnum">{inr(total)}</p>
+                  <p className="mt-1 text-[13px] text-[#a69b90]">Guest scans with any UPI app · {tenantSlug}@razorpay</p>
+                  <p className="mt-4 flex items-center gap-2 text-[12.5px] font-semibold text-[#f5a623]">
+                    <span className="size-2 animate-pulse rounded-full bg-[#f5a623]" /> Waiting for payment confirmation…
+                  </p>
                 </div>
-                <p className="mt-4 text-[28px] font-extrabold text-[#0f172a] tnum">{inr(total)}</p>
-                <p className="mt-1 text-[13px] text-[#64748b]">Guest scans with any UPI app · {tenantSlug}@razorpay</p>
-                <p className="mt-4 flex items-center gap-2 text-[12.5px] font-semibold text-[#4e1d84]">
-                  <span className="size-2 animate-pulse rounded-full bg-[#4e1d84]" /> Waiting for payment confirmation…
-                </p>
-              </div>
-            )}
-            {method === "card" && (
-              <div className="grid place-items-center py-8 text-center">
-                <CreditCard className="size-10 text-[#4e1d84]" />
-                <p className="mt-4 text-[28px] font-extrabold text-[#0f172a] tnum">{inr(total)}</p>
-                <p className="mt-1 text-[13px] text-[#64748b]">Sent to card terminal · Pine Labs Plutus #2</p>
-              </div>
-            )}
-            {method === "cash" && (
-              <div>
-                <div className="flex items-baseline justify-between rounded-xl bg-[#f7f8fc] p-4">
-                  <span className="text-[13px] font-medium text-[#64748b]">Tendered</span>
-                  <span className="text-[32px] font-extrabold text-[#0f172a] tnum">{inr(t)}</span>
+              )}
+              {method === "card" && (
+                <div className="grid place-items-center py-8 text-center">
+                  <CreditCard className="size-10 text-[#f5a623]" />
+                  <p className="mt-4 text-[28px] font-extrabold text-[#faf3ea] tnum">{inr(total)}</p>
+                  <p className="mt-1 text-[13px] text-[#a69b90]">Sent to card terminal · Pine Labs Plutus #2</p>
                 </div>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {[total, Math.ceil(total / 100) * 100, Math.ceil(total / 500) * 500, 2000]
-                    .filter((v, i, a) => a.indexOf(v) === i)
-                    .map((v) => (
+              )}
+              {method === "cash" && (
+                <div>
+                  <div className="flex items-baseline justify-between rounded-xl border border-white/[0.08] bg-[#120e0c] p-4">
+                    <span className="text-[13px] font-medium text-[#a69b90]">Tendered</span>
+                    <span className="text-[32px] font-extrabold text-[#faf3ea] tnum">{inr(t)}</span>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {[total, Math.ceil(total / 100) * 100, Math.ceil(total / 500) * 500, 2000]
+                      .filter((v, i, a) => a.indexOf(v) === i)
+                      .map((v) => (
+                        <button
+                          key={v}
+                          onClick={() => setTendered(String(v))}
+                          className="rounded-full border border-white/[0.1] bg-[#1a1513] px-3 py-1.5 text-[12.5px] font-bold text-[#faf3ea] hover:border-[#f5a623] tnum"
+                        >
+                          {inr(v)}
+                        </button>
+                      ))}
+                  </div>
+                  <div className="mt-3 grid grid-cols-3 gap-2">
+                    {["1", "2", "3", "4", "5", "6", "7", "8", "9", "00", "0", "del"].map((k) => (
                       <button
-                        key={v}
-                        onClick={() => setTendered(String(v))}
-                        className="rounded-full border border-[#e6eaf2] bg-white px-3 py-1.5 text-[12.5px] font-bold text-[#334155] tnum"
+                        key={k}
+                        onClick={() => pad(k)}
+                        className="grid h-12 place-items-center rounded-xl border border-white/[0.1] bg-[#1a1513] font-mono text-lg font-bold text-[#faf3ea] hover:border-[#f5a623]/40 hover:bg-[#241e1b] active:scale-95"
                       >
-                        {inr(v)}
+                        {k === "del" ? <Delete className="size-5" /> : k}
                       </button>
                     ))}
-                </div>
-                <div className="mt-3 grid grid-cols-3 gap-2">
-                  {["1", "2", "3", "4", "5", "6", "7", "8", "9", "00", "0", "del"].map((k) => (
-                    <button
-                      key={k}
-                      onClick={() => pad(k)}
-                      className="grid h-12 place-items-center rounded-xl border border-[#e6eaf2] bg-white font-mono text-lg font-bold hover:bg-[#f7f8fc] active:scale-95"
-                    >
-                      {k === "del" ? <Delete className="size-5" /> : k}
-                    </button>
-                  ))}
-                </div>
-                <p className={cn("mt-3 text-right text-[14px] font-bold tnum", t >= total ? "text-[#10b981]" : "text-[#94a3b8]")}>
-                  {t >= total ? `Change ${inr(t - total)}` : `Short ${inr(total - t)}`}
-                </p>
-              </div>
-            )}
-            {method === "split" && (
-              <div className="space-y-3">
-                {[
-                  ["Cash", Math.round(total * 0.4)],
-                  ["UPI", total - Math.round(total * 0.4)],
-                ].map(([m, a]) => (
-                  <div key={m as string} className="flex items-center justify-between rounded-xl border border-[#e6eaf2] bg-white p-4">
-                    <span className="text-[14px] font-semibold">{m as string}</span>
-                    <span className="font-bold tnum">{inr(a as number)}</span>
                   </div>
-                ))}
-                <p className="text-[12.5px] text-[#64748b]">
-                  Or split equally: 2 × {inr(Math.ceil(total / 2))} · 3 × {inr(Math.ceil(total / 3))}
+                  <p className={cn("mt-3 text-right text-[14px] font-bold tnum", t >= total ? "text-[#34d399]" : "text-[#9a8f85]")}>
+                    {t >= total ? `Change ${inr(t - total)}` : `Short ${inr(total - t)}`}
+                  </p>
+                </div>
+              )}
+              {method === "split" && (
+                <div className="space-y-3">
+                  {[
+                    ["Cash", Math.round(total * 0.4)],
+                    ["UPI", total - Math.round(total * 0.4)],
+                  ].map(([m, a]) => (
+                    <div key={m as string} className="flex items-center justify-between rounded-xl border border-white/[0.1] bg-[#1a1513] p-4">
+                      <span className="text-[14px] font-semibold text-[#faf3ea]">{m as string}</span>
+                      <span className="font-bold text-[#f5a623] tnum">{inr(a as number)}</span>
+                    </div>
+                  ))}
+                  <p className="text-[12.5px] text-[#a69b90]">
+                    Or split equally: 2 × {inr(Math.ceil(total / 2))} · 3 × {inr(Math.ceil(total / 3))}
+                  </p>
+                </div>
+              )}
+              <Button
+                size="lg"
+                className="mt-6 w-full rounded-xl bg-gradient-to-r from-[#f5a623] to-[#f7941d] font-extrabold text-[#140e0a] hover:brightness-105"
+                disabled={method === "cash" && t < total}
+                onClick={complete}
+              >
+                Complete Payment
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 items-start gap-6 p-5 md:grid-cols-[1fr_auto]">
+            <div className="space-y-3">
+              <p className="text-[26px] font-extrabold text-[#faf3ea]">
+                Paid via {paymentLabel}.
+              </p>
+              <p className="text-[13.5px] text-[#a69b90]">
+                KOT sent to kitchen, table status updated, and stock deducted automatically. Invoice {invoiceNumber}.
+              </p>
+              <div className="flex flex-wrap gap-2 pt-2">
+                <Button variant="outline" className="rounded-xl border-white/[0.12] bg-[#1a1513] text-[#faf3ea] hover:border-[#f5a623]/50" onClick={printReceipt}>
+                  <Printer className="size-4" /> Print
+                </Button>
+                <Button variant="outline" className="rounded-xl border-white/[0.12] bg-[#1a1513] text-[#faf3ea] hover:border-[#f5a623]/50" onClick={saveInvoicePdf}>
+                  <FileDown className="size-4" /> Invoice PDF
+                </Button>
+                <Button variant="outline" className="rounded-xl border-white/[0.12] bg-[#1a1513] text-[#faf3ea] hover:border-[#f5a623]/50" onClick={saveReceiptPdf}>
+                  <FileDown className="size-4" /> Receipt PDF
+                </Button>
+                <Button variant="outline" className="rounded-xl border-white/[0.12] bg-[#1a1513] text-[#faf3ea] hover:border-[#f5a623]/50" onClick={() => toast.success("Sent on WhatsApp")}>
+                  <Smartphone className="size-4" /> WhatsApp
+                </Button>
+                <Button className="rounded-xl bg-[#f5a623] font-extrabold text-[#140e0a] hover:bg-[#fbbf24]" onClick={close}>
+                  <X className="size-4" /> New Order
+                </Button>
+              </div>
+            </div>
+            {snapshot && (
+              <div className="perforated mx-auto w-[280px] rounded-xl border border-white/15 bg-white px-5 pb-6 pt-7 font-mono text-[11.5px] leading-relaxed text-[#0f172a] shadow-lg">
+                <p className="text-center text-xl font-extrabold">{tenantName}</p>
+                <p className="text-center text-[10px] text-[#64748b]">
+                  {tenantCity}
+                  <br />
+                  GSTIN {tenantGstin}
                 </p>
+                <p className="my-2 border-t border-dashed border-[#cbd5e1]" />
+                <p className="flex justify-between"><span>INV {invoiceNumber.split("/").at(-1)}</span><span>{shortDateLabel}</span></p>
+                <p>{mode}{mode === "Dine-in" ? ` · T${table}` : ""} · Arjun</p>
+                {guest && <p className="truncate">Guest: {guest.name} ({guest.phone})</p>}
+                <p className="my-2 border-t border-dashed border-[#cbd5e1]" />
+                {snapshot.lines.map((l) => (
+                  <p key={l.id} className="flex justify-between gap-2">
+                    <span className="truncate">{l.qty} {l.item.name}</span>
+                    <span>{(l.item.price + l.extra) * l.qty}</span>
+                  </p>
+                ))}
+                <p className="my-2 border-t border-dashed border-[#cbd5e1]" />
+                <p className="flex justify-between"><span>Subtotal</span><span>{snapshot.subtotal}</span></p>
+                {snapshot.disc > 0 && <p className="flex justify-between"><span>Discount</span><span>-{snapshot.disc}</span></p>}
+                <p className="flex justify-between"><span>CGST 2.5%</span><span>{snapshot.cgst}</span></p>
+                <p className="flex justify-between"><span>SGST 2.5%</span><span>{snapshot.cgst}</span></p>
+                <p className="mt-1 flex justify-between text-[14px] font-bold"><span>TOTAL</span><span>₹{snapshot.total}</span></p>
+                <p className="my-2 border-t border-dashed border-[#cbd5e1]" />
+                <p className="text-center text-[10px] text-[#64748b]">Thank you for dining with us.</p>
               </div>
             )}
-            <Button
-              size="lg"
-              className="mt-6 w-full rounded-xl bg-[#4e1d84] text-white hover:bg-[#3d116d]"
-              disabled={method === "cash" && t < total}
-              onClick={complete}
-            >
-              Complete Payment
-            </Button>
           </div>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 items-start gap-6 p-5 md:grid-cols-[1fr_auto]">
-          <div className="space-y-3">
-            <p className="text-[26px] font-extrabold text-[#0f172a]">
-              Paid via {paymentLabel}.
-            </p>
-            <p className="text-[13.5px] text-[#64748b]">
-              KOT sent to kitchen, table status updated, and stock deducted automatically. Invoice {invoiceNumber}.
-            </p>
-            <div className="flex flex-wrap gap-2 pt-2">
-              <Button variant="outline" className="rounded-xl" onClick={printReceipt}>
-                <Printer className="size-4" /> Print
-              </Button>
-              <Button variant="outline" className="rounded-xl" onClick={saveInvoicePdf}>
-                <FileDown className="size-4" /> Invoice PDF
-              </Button>
-              <Button variant="outline" className="rounded-xl" onClick={saveReceiptPdf}>
-                <FileDown className="size-4" /> Receipt PDF
-              </Button>
-              <Button variant="outline" className="rounded-xl" onClick={() => toast.success("Sent on WhatsApp")}>
-                <Smartphone className="size-4" /> WhatsApp
-              </Button>
-              <Button className="rounded-xl bg-[#4e1d84] text-white hover:bg-[#3d116d]" onClick={close}>
-                <X className="size-4" /> New Order
-              </Button>
-            </div>
-          </div>
-          {snapshot && (
-            <div className="perforated mx-auto w-[280px] rounded-xl border border-[#e6eaf2] bg-white px-5 pb-6 pt-7 font-mono text-[11.5px] leading-relaxed text-[#0f172a] shadow-lg">
-              <p className="text-center text-xl font-extrabold">{tenantName}</p>
-              <p className="text-center text-[10px] text-[#64748b]">
-                {tenantCity}
-                <br />
-                GSTIN {tenantGstin}
-              </p>
-              <p className="my-2 border-t border-dashed border-[#cbd5e1]" />
-              <p className="flex justify-between"><span>INV {invoiceNumber.split("/").at(-1)}</span><span>{shortDateLabel}</span></p>
-              <p>{mode}{mode === "Dine-in" ? ` · T${table}` : ""} · Arjun</p>
-              {guest && <p className="truncate">Guest: {guest.name} ({guest.phone})</p>}
-              <p className="my-2 border-t border-dashed border-[#cbd5e1]" />
-              {snapshot.lines.map((l) => (
-                <p key={l.id} className="flex justify-between gap-2">
-                  <span className="truncate">{l.qty} {l.item.name}</span>
-                  <span>{(l.item.price + l.extra) * l.qty}</span>
-                </p>
-              ))}
-              <p className="my-2 border-t border-dashed border-[#cbd5e1]" />
-              <p className="flex justify-between"><span>Subtotal</span><span>{snapshot.subtotal}</span></p>
-              {snapshot.disc > 0 && <p className="flex justify-between"><span>Discount</span><span>-{snapshot.disc}</span></p>}
-              <p className="flex justify-between"><span>CGST 2.5%</span><span>{snapshot.cgst}</span></p>
-              <p className="flex justify-between"><span>SGST 2.5%</span><span>{snapshot.cgst}</span></p>
-              <p className="mt-1 flex justify-between text-[14px] font-bold"><span>TOTAL</span><span>₹{snapshot.total}</span></p>
-              <p className="my-2 border-t border-dashed border-[#cbd5e1]" />
-              <p className="text-center text-[10px] text-[#64748b]">Thank you for dining with us.</p>
-            </div>
-          )}
-        </div>
-      )}
+        )}
       </Sheet>
       {printMode === "receipt" && snapshot && (
         <article className="print-document receipt-print-document" data-print-size="receipt">

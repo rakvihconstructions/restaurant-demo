@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { BellRing, ChefHat, LayoutGrid, Minus, Plus, Receipt, Search, Send, Store, UtensilsCrossed } from "lucide-react";
 import { toast } from "sonner";
+import { DEFAULT_BRAND_LOGO } from "@/components/brand";
 import { Avatar, Button, DietMark } from "@/components/ui";
 import { tables } from "@/lib/data";
 import { categories, menu } from "@/lib/menu";
@@ -30,7 +31,7 @@ export default function Waiter() {
   const activeTenant = useStore((s) => s.activeTenant);
   const tenantLogos = useStore((s) => s.tenantLogos);
   const tenantName = hydrated ? activeTenant.name : "Demo Restaurant";
-  const customLogo = hydrated ? tenantLogos[activeTenant.slug] : undefined;
+  const customLogo = (hydrated && tenantLogos[activeTenant.slug]) || DEFAULT_BRAND_LOGO;
   const mine = tables.filter((t) => t.waiter === "Rahul" || ["02", "09", "12"].includes(t.label));
   const count = Object.values(cart).reduce((a, b) => a + b, 0);
   const total = Object.entries(cart).reduce((s, [id, n]) => s + (menu.find((m) => m.id === id)?.price ?? 0) * n, 0);
@@ -53,23 +54,21 @@ export default function Waiter() {
   };
 
   return (
-    <div className="admin-theme min-h-dvh bg-[#edf0f7] sm:py-6">
-      <div className="relative mx-auto min-h-dvh max-w-[480px] bg-[#f7f8fc] pb-24 sm:min-h-[calc(100dvh-48px)] sm:overflow-hidden sm:rounded-[30px] sm:border sm:border-[#e6eaf2] sm:shadow-2xl">
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#edf0f7] bg-white px-4 py-3">
+    <div className="admin-theme min-h-dvh bg-[#0d0a08] bg-[radial-gradient(ellipse_80%_45%_at_20%_0%,rgba(91,38,153,0.18),transparent_60%),radial-gradient(ellipse_60%_40%_at_85%_10%,rgba(245,166,35,0.08),transparent_60%)] sm:py-6">
+      <div className="relative mx-auto min-h-dvh max-w-[480px] bg-[#120e0d] pb-24 text-[#faf3ea] sm:min-h-[calc(100dvh-48px)] sm:overflow-hidden sm:rounded-[30px] sm:border sm:border-white/[0.1] sm:shadow-[0_28px_70px_-20px_rgba(0,0,0,0.85)]">
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-white/[0.08] bg-[#161210]/95 px-4 py-2.5 backdrop-blur-xl">
           <div className="flex items-center gap-3">
-            <span className="grid size-9 place-items-center overflow-hidden rounded-xl bg-[#5b4fe9] text-white shadow-sm">
-              {customLogo ? (
-                <img src={customLogo} alt={tenantName} className="size-full bg-white object-contain p-0.5" />
-              ) : (
-                <Store className="size-4.5" />
-              )}
-            </span>
-            <div>
-              <p className="text-[14px] font-bold leading-tight text-[#0f172a]">Rahul Shetty · {tenantName}</p>
-              <p className="text-[11.5px] text-[#64748b]">Captain · Dining Room · 17:00–23:30</p>
+            <img
+              src={customLogo}
+              alt={tenantName}
+              className="h-9 w-auto max-w-[120px] object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]"
+            />
+            <div className="border-l border-white/[0.08] pl-3">
+              <p className="text-[13px] font-bold leading-tight text-[#faf3ea]">Rahul Shetty</p>
+              <p className="text-[11px] text-[#9a8f85]">Captain · Dining Room</p>
             </div>
           </div>
-          <Avatar name="Rahul Shetty" tone={0} className="bg-[#f1f0ff] text-[#5b4fe9]" />
+          <Avatar name="Rahul Shetty" tone={0} className="bg-[#241536] text-[#f5a623] ring-1 ring-[#f5a623]/25" />
         </header>
 
         {tab === "tables" && (
@@ -80,14 +79,14 @@ export default function Waiter() {
                 ["Guests", mine.reduce((s, t) => s + (t.guests ?? 0), 0)],
                 ["Tips today", "₹1,240"],
               ].map(([k, v]) => (
-                <div key={k as string} className="rounded-2xl border border-[#eceff6] bg-white p-3.5 shadow-2xs">
-                  <p className="text-[22px] font-extrabold leading-none text-[#0f172a] tnum">{v}</p>
-                  <p className="mt-1 text-[11px] font-medium text-[#64748b]">{k}</p>
+                <div key={k as string} className="rounded-2xl border border-white/[0.08] bg-[#1a1513] p-3.5 shadow-2xs">
+                  <p className="text-[22px] font-extrabold leading-none text-[#f5a623] tnum">{v}</p>
+                  <p className="mt-1 text-[11px] font-medium text-[#9a8f85]">{k}</p>
                 </div>
               ))}
             </div>
 
-            <p className="mb-2.5 mt-6 text-[11px] font-bold uppercase tracking-wider text-[#94a3b8]">My Section</p>
+            <p className="mb-2.5 mt-6 text-[11px] font-bold uppercase tracking-wider text-[#8d8277]">My Section</p>
             <div className="grid grid-cols-2 gap-3">
               {mine.map((t) => {
                 const alert = alerts.find((a) => a.t === t.label);
@@ -101,20 +100,20 @@ export default function Waiter() {
                     className={cn(
                       "relative rounded-2xl p-4 text-left transition active:scale-[0.98]",
                       t.status === "occupied"
-                        ? "bg-[#5b4fe9] text-white shadow-[0_10px_24px_-8px_rgba(91,79,233,0.65)]"
-                        : "border border-[#eceff6] bg-white text-[#0f172a]",
+                        ? "border border-[#f5a623]/35 bg-gradient-to-br from-[#4e1d84] to-[#2e124d] text-[#faf3ea] shadow-[0_12px_26px_-10px_rgba(91,38,153,0.75)]"
+                        : "border border-white/[0.08] bg-[#1a1513] text-[#faf3ea] hover:border-[#f5a623]/35",
                     )}
                   >
                     {alert && (
                       <span
                         className={cn(
                           "absolute right-3 top-3 size-2.5 animate-pulse rounded-full",
-                          alert.kind === "ready" ? "bg-[#10b981]" : "bg-[#f59e0b]",
+                          alert.kind === "ready" ? "bg-[#34d399]" : "bg-[#f5a623]",
                         )}
                       />
                     )}
                     <p className="text-[28px] font-extrabold leading-none tnum">{t.label}</p>
-                    <p className={cn("mt-2 text-[12px]", t.status === "occupied" ? "text-white/75" : "text-[#64748b]")}>
+                    <p className={cn("mt-2 text-[12px]", t.status === "occupied" ? "text-[#e9d5ff]/80" : "text-[#9a8f85]")}>
                       {t.status === "occupied"
                         ? `${t.guests} guests · ${t.since}m · ${inr(t.bill ?? 0)}`
                         : t.status === "available"
@@ -122,7 +121,7 @@ export default function Waiter() {
                           : t.status}
                     </p>
                     {alert && (
-                      <p className={cn("mt-2 text-[11.5px] font-semibold", t.status === "occupied" ? "text-[#fde68a]" : "text-[#5b4fe9]")}>
+                      <p className={cn("mt-2 text-[11.5px] font-semibold", t.status === "occupied" ? "text-[#f5a623]" : "text-[#c084fc]")}>
                         {alert.text}
                       </p>
                     )}
@@ -135,26 +134,26 @@ export default function Waiter() {
 
         {tab === "order" && (
           <div>
-            <div className="sticky top-[61px] z-20 space-y-3 border-b border-[#edf0f7] bg-white px-4 pb-3 pt-4">
+            <div className="sticky top-[61px] z-20 space-y-3 border-b border-white/[0.08] bg-[#161210]/95 px-4 pb-3 pt-4 backdrop-blur-xl">
               <div className="flex items-center justify-between">
-                <p className="text-[22px] font-extrabold tracking-[-0.03em] text-[#0f172a]">Table {active}</p>
+                <p className="text-[22px] font-extrabold tracking-[-0.03em] text-[#faf3ea]">Table {active}</p>
                 <select
                   value={active}
                   onChange={(e) => setActive(e.target.value)}
-                  className="rounded-xl border border-[#e6eaf2] bg-[#f7f8fc] px-3 py-1.5 text-[13px] font-semibold text-[#0f172a]"
+                  className="rounded-xl border border-white/[0.12] bg-[#120e0c] px-3 py-1.5 text-[13px] font-semibold text-[#faf3ea] outline-none focus:border-[#f5a623]"
                 >
                   {mine.map((t) => (
                     <option key={t.id}>{t.label}</option>
                   ))}
                 </select>
               </div>
-              <label className="flex h-10 items-center gap-2 rounded-xl border border-[#e6eaf2] bg-[#f7f8fc] px-3.5 focus-within:border-[#5b4fe9] focus-within:bg-white">
-                <Search className="size-4 text-[#94a3b8]" />
+              <label className="flex h-10 items-center gap-2 rounded-xl border border-white/[0.1] bg-[#120e0c] px-3.5 focus-within:border-[#f5a623]/60">
+                <Search className="size-4 text-[#8d8277]" />
                 <input
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="Quick search dishes…"
-                  className="min-w-0 flex-1 bg-transparent text-[13.5px] text-[#0f172a] outline-none placeholder:text-[#94a3b8]"
+                  className="min-w-0 flex-1 bg-transparent text-[13.5px] text-[#faf3ea] outline-none placeholder:text-[#7c7268]"
                 />
               </label>
               <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4">
@@ -164,7 +163,9 @@ export default function Waiter() {
                     onClick={() => setCat(c.id)}
                     className={cn(
                       "shrink-0 rounded-xl px-3.5 py-1.5 text-[12.5px] font-semibold transition",
-                      cat === c.id ? "bg-[#f1f0ff] text-[#5b4fe9]" : "text-[#64748b] hover:bg-[#f7f8fc]",
+                      cat === c.id
+                        ? "bg-[#f5a623] font-bold text-[#140e0a]"
+                        : "bg-[#1e1815] text-[#a69b90] hover:text-[#faf3ea]",
                     )}
                   >
                     {c.name}
@@ -173,7 +174,7 @@ export default function Waiter() {
               </div>
             </div>
 
-            <ul className="divide-y divide-[#edf0f7] px-4">
+            <ul className="divide-y divide-white/[0.06] px-4">
               {menu
                 .filter((m) => (q ? m.name.toLowerCase().includes(q.toLowerCase()) : m.category === cat))
                 .map((m) => {
@@ -182,21 +183,21 @@ export default function Waiter() {
                     <li key={m.id} className="flex items-center gap-3 py-3.5">
                       <DietMark diet={m.diet} />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[14px] font-bold text-[#0f172a]">{m.name}</p>
-                        <p className="text-[12px] font-medium text-[#64748b]">
-                          {inr(m.price)} · {m.station}
+                        <p className="truncate text-[14px] font-bold text-[#faf3ea]">{m.name}</p>
+                        <p className="text-[12px] font-medium text-[#9a8f85]">
+                          <span className="text-[#f5a623]">{inr(m.price)}</span> · {m.station}
                         </p>
                       </div>
                       {n === 0 ? (
                         <button
                           onClick={() => setCart((c) => ({ ...c, [m.id]: 1 }))}
-                          className="grid size-8.5 place-items-center rounded-full bg-[#f1f0ff] text-[#5b4fe9] transition hover:bg-[#5b4fe9] hover:text-white"
+                          className="grid size-8.5 place-items-center rounded-full border border-[#f5a623]/30 bg-[#2b1f0f] text-[#f5a623] transition hover:bg-[#f5a623] hover:text-[#140e0a]"
                           aria-label="Add"
                         >
                           <Plus className="size-4" />
                         </button>
                       ) : (
-                        <div className="flex items-center rounded-full bg-[#5b4fe9] text-white">
+                        <div className="flex items-center rounded-full bg-[#f5a623] text-[#140e0a]">
                           <button
                             onClick={() =>
                               setCart((c) => {
@@ -211,7 +212,7 @@ export default function Waiter() {
                           >
                             <Minus className="size-3.5" />
                           </button>
-                          <span className="w-4 text-center text-[12.5px] font-bold tnum">{n}</span>
+                          <span className="w-4 text-center text-[12.5px] font-extrabold tnum">{n}</span>
                           <button
                             onClick={() => setCart((c) => ({ ...c, [m.id]: n + 1 }))}
                             className="grid size-8 place-items-center"
@@ -230,10 +231,10 @@ export default function Waiter() {
               <div className="fixed inset-x-3 bottom-[76px] z-30 mx-auto max-w-[456px] sm:absolute">
                 <Button
                   size="lg"
-                  className="h-13 w-full justify-between rounded-2xl bg-[#5b4fe9] text-white shadow-xl hover:bg-[#4b3fd6]"
+                  className="h-13 w-full justify-between rounded-2xl bg-gradient-to-r from-[#f5a623] to-[#f7941d] text-[#140e0a] shadow-xl hover:brightness-105"
                   onClick={send}
                 >
-                  <span className="flex items-center gap-2 font-bold">
+                  <span className="flex items-center gap-2 font-extrabold">
                     <Send className="size-4" /> Send {count} to kitchen
                   </span>
                   <span className="font-extrabold tnum">{inr(total)}</span>
@@ -246,28 +247,28 @@ export default function Waiter() {
         {tab === "alerts" && (
           <div className="space-y-2.5 p-4">
             {alerts.map((a) => (
-              <div key={a.id} className="flex items-center gap-3 rounded-2xl border border-[#eceff6] bg-white p-4 shadow-2xs">
+              <div key={a.id} className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#1a1513] p-4 shadow-2xs">
                 <span
                   className={cn(
                     "grid size-10 shrink-0 place-items-center rounded-xl",
                     a.kind === "ready"
-                      ? "bg-[#ecfdf5] text-[#10b981]"
+                      ? "bg-[#0f2920] text-[#34d399]"
                       : a.kind === "bill"
-                        ? "bg-[#fff7ed] text-[#f59e0b]"
-                        : "bg-[#f1f0ff] text-[#5b4fe9]",
+                        ? "bg-[#2b1f0f] text-[#f5a623]"
+                        : "bg-[#241536] text-[#c084fc]",
                   )}
                 >
                   {a.kind === "ready" ? <ChefHat className="size-5" /> : a.kind === "bill" ? <Receipt className="size-5" /> : <BellRing className="size-5" />}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[14px] font-bold text-[#0f172a]">Table {a.t}</p>
-                  <p className="text-[12.5px] text-[#64748b]">
+                  <p className="text-[14px] font-bold text-[#faf3ea]">Table {a.t}</p>
+                  <p className="text-[12.5px] text-[#9a8f85]">
                     {a.text} · {a.ago}
                   </p>
                 </div>
                 <Button
                   size="sm"
-                  className="rounded-xl bg-[#5b4fe9] text-white hover:bg-[#4b3fd6]"
+                  className="rounded-xl bg-[#f5a623] font-bold text-[#140e0a] hover:bg-[#ffba42]"
                   onClick={() => {
                     setAlerts((x) => x.filter((y) => y.id !== a.id));
                     toast.success(a.kind === "ready" ? "Marked served" : "Done");
@@ -277,11 +278,11 @@ export default function Waiter() {
                 </Button>
               </div>
             ))}
-            {alerts.length === 0 && <p className="py-16 text-center text-[16px] font-semibold text-[#94a3b8]">All caught up.</p>}
+            {alerts.length === 0 && <p className="py-16 text-center text-[16px] font-semibold text-[#7c7268]">All caught up.</p>}
           </div>
         )}
 
-        <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 mx-auto grid max-w-[480px] grid-cols-3 border-t border-[#edf0f7] bg-white/95 backdrop-blur-xl sm:absolute">
+        <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 mx-auto grid max-w-[480px] grid-cols-3 border-t border-white/[0.08] bg-[#161210]/95 backdrop-blur-xl sm:absolute">
           {([
             ["tables", "Tables", LayoutGrid],
             ["order", "Take Order", UtensilsCrossed],
@@ -292,7 +293,7 @@ export default function Waiter() {
               onClick={() => setTab(k)}
               className={cn(
                 "relative flex flex-col items-center gap-1 py-2.5 text-[11px] font-bold transition",
-                tab === k ? "text-[#5b4fe9]" : "text-[#94a3b8]",
+                tab === k ? "text-[#f5a623]" : "text-[#8d8277] hover:text-[#d6cbc0]",
               )}
             >
               <I className="size-5" strokeWidth={tab === k ? 2.2 : 1.7} />

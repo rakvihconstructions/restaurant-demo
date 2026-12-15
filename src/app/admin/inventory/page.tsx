@@ -66,7 +66,7 @@ export default function InventoryPage() {
             <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:p-5">
               <SearchBox value={q} onChange={setQ} placeholder="Search ingredients" className="sm:w-64" />
               <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-                {cats.map((c) => <button key={c} onClick={() => setCat(c)} className={`shrink-0 rounded-full border px-3 py-1.5 text-[12.5px] ${cat === c ? "border-ink bg-ink text-paper" : "border-line bg-white text-ink-2"}`}>{c}</button>)}
+                {cats.map((c) => <button key={c} onClick={() => setCat(c)} className={`shrink-0 rounded-full border px-3 py-1.5 text-[12.5px] ${cat === c ? "border-[#f5a623] bg-[#f5a623] font-semibold text-[#16100a]" : "border-line bg-bone text-ink-2 hover:bg-paper-2"}`}>{c}</button>)}
               </div>
             </div>
             <DataTable rows={rows} columns={cols} rowKey={(i) => i.id} />

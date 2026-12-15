@@ -34,24 +34,24 @@ const sources = [
 export default function StoryPage() {
   return (
     <>
-      <header className="relative overflow-hidden bg-[#0b111e] text-[#faf8f4]">
+      <header className="relative overflow-hidden bg-[#120d14] text-[#faf3ea]">
         <Image
           src="/img/chef-plating.jpg"
           alt="Plating at the pass"
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-40"
+          className="object-cover opacity-35"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0b111e] via-[#0b111e]/82 to-[#0b111e]/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0d0a08] via-[#171019]/85 to-[#0d0a08]/55" />
 
         <div className="relative mx-auto max-w-[1380px] px-4 py-16 sm:px-8 sm:py-24">
           <div className="max-w-2xl">
-            <p className="wide text-[#e5bc6f]">The Kitchen</p>
-            <h1 className="mt-4 text-[42px] font-extrabold leading-[1.03] tracking-[-0.04em] text-white sm:text-[64px]">
+            <p className="wide text-[#f5a623]">The Kitchen</p>
+            <h1 className="mt-4 text-[42px] font-extrabold leading-[1.03] tracking-[-0.04em] text-[#faf3ea] sm:text-[64px]">
               Slow craft, fired fast.
             </h1>
-            <p className="mt-5 text-[17px] leading-relaxed text-white/75">
+            <p className="mt-5 text-[17px] leading-relaxed text-[#c4b9ae]">
               Twenty-two cooks, one tandoor, eleven clay chattis and a coconut-shell charcoal grill. Meet the people and growers behind every plate.
             </p>
           </div>
@@ -60,12 +60,12 @@ export default function StoryPage() {
 
       {/* A day on 12th Main */}
       <section className="mx-auto max-w-[1380px] px-4 py-20 sm:px-8 sm:py-24">
-        <p className="wide text-[#b84229]">Daily Rhythm</p>
-        <h2 className="mt-3 text-[34px] font-extrabold tracking-[-0.035em] text-[#0b111e] sm:text-[48px]">
+        <p className="wide text-[#f5a623]">Daily Rhythm</p>
+        <h2 className="mt-3 text-[34px] font-extrabold tracking-[-0.035em] text-[#faf3ea] sm:text-[48px]">
           A day on 12th Main
         </h2>
 
-        <ol className="mt-10 divide-y divide-[#151311]/10 rounded-3xl border border-[#151311]/8 bg-white px-6 shadow-[0_20px_50px_-24px_rgba(11,17,30,0.1)] sm:px-10">
+        <ol className="mt-10 divide-y divide-white/[0.08] rounded-3xl border border-white/[0.08] bg-[#161210] px-6 sm:px-10">
           {day.map(([t, h, b], i) => (
             <li
               key={t}
@@ -74,30 +74,30 @@ export default function StoryPage() {
               <span
                 className={
                   i === 3
-                    ? "text-[28px] font-extrabold tracking-[-0.03em] text-[#b84229] tnum"
-                    : "text-[28px] font-extrabold tracking-[-0.03em] text-[#0b111e] tnum"
+                    ? "text-[28px] font-extrabold tracking-[-0.03em] text-[#f5a623] tnum"
+                    : "text-[28px] font-extrabold tracking-[-0.03em] text-[#faf3ea] tnum"
                 }
               >
                 {t}
               </span>
-              <span className="text-[18px] font-bold text-[#0b111e]">{h}</span>
-              <p className="text-[15px] leading-relaxed text-[#5c564d]">{b}</p>
+              <span className="text-[18px] font-bold text-[#faf3ea]">{h}</span>
+              <p className="text-[15px] leading-relaxed text-[#a69b90]">{b}</p>
             </li>
           ))}
         </ol>
       </section>
 
       {/* People */}
-      <section className="hero-mesh-dark py-20 text-[#faf8f4] sm:py-24">
+      <section className="hero-mesh-dark border-y border-white/[0.06] py-20 text-[#faf3ea] sm:py-24">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="wide text-[#e5bc6f]">The Team</p>
-              <h2 className="mt-3 text-[34px] font-extrabold tracking-[-0.035em] text-white sm:text-[48px]">
+              <p className="wide text-[#f5a623]">The Team</p>
+              <h2 className="mt-3 text-[34px] font-extrabold tracking-[-0.035em] text-[#faf3ea] sm:text-[48px]">
                 The people behind the pass
               </h2>
             </div>
-            <p className="max-w-sm text-[15px] text-white/65">
+            <p className="max-w-sm text-[15px] text-[#b8afa6]">
               Six of the forty-one people who make Demo Restaurant run, from the clay pots to the bar.
             </p>
           </div>
@@ -106,12 +106,12 @@ export default function StoryPage() {
             {people.map((p, i) => (
               <article
                 key={p.n}
-                className="flex flex-col rounded-3xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur-sm transition hover:border-[#e5bc6f]/35"
+                className="flex flex-col rounded-3xl border border-white/[0.08] bg-[#161210]/85 p-7 backdrop-blur-sm transition hover:border-[#f5a623]/35"
               >
                 <div className="flex items-start justify-between gap-4">
                   <span
                     className={`grid size-13 place-items-center rounded-2xl text-[18px] font-extrabold ${
-                      ["bg-[#d9a03e] text-[#0b111e]", "bg-[#b84229] text-white", "bg-white text-[#0b111e]"][i % 3]
+                      ["bg-[#f5a623] text-[#140e0a]", "bg-[#5b2699] text-[#f5a623]", "bg-[#2b1f0f] text-[#f5a623]"][i % 3]
                     }`}
                   >
                     {p.n
@@ -119,13 +119,13 @@ export default function StoryPage() {
                       .map((x) => x[0])
                       .join("")}
                   </span>
-                  <span className="rounded-full border border-white/15 px-3 py-1 text-[11px] font-semibold text-white/65">
+                  <span className="rounded-full border border-white/12 px-3 py-1 text-[11px] font-semibold text-[#b8afa6]">
                     From {p.from}
                   </span>
                 </div>
-                <p className="mt-6 text-[22px] font-extrabold tracking-[-0.025em] text-white">{p.n}</p>
-                <p className="mt-1 text-[13px] font-semibold text-[#e5bc6f]">{p.r}</p>
-                <p className="mt-4 text-[14.5px] leading-relaxed text-white/75">{p.note}</p>
+                <p className="mt-6 text-[22px] font-extrabold tracking-[-0.025em] text-[#faf3ea]">{p.n}</p>
+                <p className="mt-1 text-[13px] font-semibold text-[#f5a623]">{p.r}</p>
+                <p className="mt-4 text-[14.5px] leading-relaxed text-[#c4b9ae]">{p.note}</p>
               </article>
             ))}
           </div>
@@ -135,33 +135,33 @@ export default function StoryPage() {
       {/* Sources */}
       <section className="mx-auto grid max-w-[1380px] grid-cols-1 items-start gap-12 px-4 py-20 sm:px-8 sm:py-24 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="wide text-[#b84229]">Provenance</p>
-          <h2 className="mt-3 text-[34px] font-extrabold tracking-[-0.035em] text-[#0b111e] sm:text-[46px]">
+          <p className="wide text-[#f5a623]">Provenance</p>
+          <h2 className="mt-3 text-[34px] font-extrabold tracking-[-0.035em] text-[#faf3ea] sm:text-[46px]">
             Where it comes from
           </h2>
-          <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-[#5c564d]">
+          <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-[#a69b90]">
             Sixty-two growers, fishers and mills within 400 km. We pay on time, and we name them — they&apos;re the reason the food tastes the way it does.
           </p>
-          <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-3xl shadow-xl">
+          <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-3xl border border-white/10 shadow-xl">
             <Image src="/img/spread-top.jpg" alt="A table of dishes" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
           </div>
         </div>
 
         <div className="menu-card p-6 sm:p-10 lg:col-span-7">
           <div className="text-center">
-            <Wordmark className="text-[34px] text-[#0b111e]" />
-            <p className="wide mt-2 text-[10.5px] text-[#787166]">Our Growers &amp; Partners</p>
+            <Wordmark className="text-[34px] text-[#f5a623]" />
+            <p className="wide mt-2 text-[10.5px] text-[#a69b90]">Our Growers &amp; Partners</p>
           </div>
-          <ul className="mt-6 divide-y divide-[#151311]/8">
+          <ul className="mt-6 divide-y divide-white/[0.08]">
             {sources.map(([what, who, when]) => (
               <li key={what} className="py-4.5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-[16.5px] font-bold text-[#0b111e]">{what}</span>
-                  <span className="rounded-full bg-[#f6ebd4] px-2.5 py-0.5 text-[11px] font-bold text-[#8f560b]">
+                  <span className="text-[16.5px] font-bold text-[#faf3ea]">{what}</span>
+                  <span className="rounded-full border border-[#f5a623]/25 bg-[#2b1f0f] px-2.5 py-0.5 text-[11px] font-bold text-[#f5a623]">
                     {when}
                   </span>
                 </div>
-                <p className="mt-1 text-[14px] text-[#5c564d]">{who}</p>
+                <p className="mt-1 text-[14px] text-[#9a8f85]">{who}</p>
               </li>
             ))}
           </ul>

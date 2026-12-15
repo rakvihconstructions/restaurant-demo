@@ -37,29 +37,29 @@
   --color-ivory: #faf8f4;
   --color-ivory-2: #f3efe6;
   --color-ivory-3: #e8e0d2;
-  --color-obsidian: #0b111e;
-  --color-obsidian-2: #121b2e;
-  --color-obsidian-3: #1b2842;
-  --color-gold: #c99438;
-  --color-gold-light: #e5bc6f;
-  --color-gold-soft: #f6ebd4;
+  --color-obsidian: #0d0a08;
+  --color-obsidian-2: #161210;
+  --color-obsidian-3: #221b17;
+  --color-gold: #f5a623;
+  --color-gold-light: #ffba42;
+  --color-gold-soft: #2b1f0f;
   --color-terracotta: #b84229;
   --color-terracotta-dark: #97321d;
   --color-emerald-deep: #123c2f;
   --color-espresso: #151311;
-  --color-slate-warm: #5c564d;
+  --color-slate-warm: #8d8277;
 
   /* Legacy site aliases mapped to refined luxury tones */
-  --color-cream: #faf8f4;
+  --color-cream: #faf3ea;
   --color-cream-2: #f3efe6;
   --color-cream-3: #e6decf;
   --color-coal: #151311;
   --color-coal-2: #4a453e;
   --color-coal-3: #787166;
-  --color-cobalt: #132242;
-  --color-cobalt-deep: #0b1429;
+  --color-cobalt: #4e1d84;
+  --color-cobalt-deep: #2a0a4f;
   --color-red: #b84229;
-  --color-haldi: #d9a03e;
+  --color-haldi: #f5a623;
   --color-board: #123c2f;
 
   --font-manrope: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -104,16 +104,16 @@
   }
   body {
     overflow-x: clip;
-    background: #ffffff;
-    color: var(--color-ink);
+    background: #0d0a08;
+    color: #faf3ea;
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
   ::selection {
-    background: var(--color-gold-light);
-    color: var(--color-obsidian);
+    background: #f5a623;
+    color: #140e0a;
   }
   button, [role="button"] {
     cursor: pointer;
@@ -122,7 +122,7 @@
     cursor: not-allowed;
   }
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid #f5a623;
     outline-offset: 2px;
   }
   input, select, textarea {
@@ -179,7 +179,7 @@
     scrollbar-color: var(--color-line) transparent;
   }
   .card {
-    background: #fff;
+    background: var(--color-bone);
     border: 1px solid var(--color-line-2);
     border-radius: 14px;
   }
@@ -196,14 +196,14 @@
 }
 
 /* ------------------------------------------------------------------ */
-/*  Neela Public Site & Mise OS — Premium Manrope Luxury System       */
+/*  Neela Public Site & Mise OS — Dark Coastal Luxury System          */
 /* ------------------------------------------------------------------ */
 @layer components {
   .site,
   .mise {
     font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-    background: #ffffff;
-    color: var(--color-espresso);
+    background: #0d0a08;
+    color: #faf3ea;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
@@ -213,7 +213,6 @@
     letter-spacing: -0.045em;
   }
 
-  /* Refined Manrope editorial display heading */
   .cond {
     font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
     font-weight: 700;
@@ -221,7 +220,6 @@
     line-height: 1.04;
   }
 
-  /* Crisp Manrope uppercase eyebrow */
   .wide {
     font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
     font-weight: 700;
@@ -231,7 +229,6 @@
     line-height: 1.3;
   }
 
-  /* Luxury pill / rounded button */
   .sign-btn {
     display: inline-flex;
     align-items: center;
@@ -264,16 +261,15 @@
     font-size: 0.8125rem;
   }
 
-  /* Elevated luxury card */
   .menu-card {
-    background: #ffffff;
-    border: 1px solid rgba(21, 19, 17, 0.08);
+    background: #161210;
+    border: 1px solid rgba(255, 245, 230, 0.08);
     border-radius: 24px;
-    box-shadow: 0 24px 60px -24px rgba(11, 17, 30, 0.12), 0 2px 10px -2px rgba(11, 17, 30, 0.04);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.55), 0 2px 10px -2px rgba(0, 0, 0, 0.25);
   }
 
   .rule {
-    border-color: rgba(21, 19, 17, 0.1);
+    border-color: rgba(255, 245, 230, 0.1);
   }
 
   .dots {
@@ -284,84 +280,88 @@
     transform: translateY(-0.28em);
   }
 
-  /* Elegant card container (replaces jagged ticket notch) */
   .ticket {
     border-radius: 24px;
     overflow: hidden;
-    box-shadow: 0 28px 64px -24px rgba(11, 17, 30, 0.22);
+    box-shadow: 0 28px 64px -24px rgba(0, 0, 0, 0.55);
   }
 
   .site-input {
     height: 3rem;
     width: 100%;
     border-radius: 12px;
-    background: #ffffff;
-    border: 1px solid rgba(21, 19, 17, 0.14);
+    background: #120e0c;
+    border: 1px solid rgba(255, 245, 230, 0.12);
     padding: 0 1rem;
     font-size: 0.9375rem;
-    color: var(--color-espresso);
+    color: #faf3ea;
     outline: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
+  .site-input::placeholder {
+    color: #7c7268;
+  }
   .site-input:focus {
-    border-color: var(--color-obsidian);
-    box-shadow: 0 0 0 4px rgba(201, 148, 56, 0.16);
+    border-color: #f5a623;
+    box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.14);
   }
 }
 
 /* Subtle glass & mesh utilities */
 .hero-mesh-dark {
-  background-color: #0b111e;
+  background-color: #120e0c;
   background-image:
-    radial-gradient(ellipse 80% 60% at 80% 0%, rgba(201, 148, 56, 0.16), transparent 60%),
-    radial-gradient(ellipse 60% 50% at 10% 100%, rgba(36, 65, 130, 0.28), transparent 65%);
+    radial-gradient(ellipse 80% 60% at 85% 0%, rgba(245, 166, 35, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 10% 100%, rgba(91, 38, 153, 0.22), transparent 65%);
 }
 
 /* ------------------------------------------------------------------ */
-/*  Admin & Platform Theme — Crisp White + Site Deep Purple (#4E1D84) */
+/*  Admin & Platform Theme — Smooth Velvety Espresso + Amber + Plum   */
 /* ------------------------------------------------------------------ */
 .admin-theme {
   font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  background: #f7f8fc;
-  color: #0f172a;
-  --color-paper: #f7f8fc;
-  --color-paper-2: #f1f3f9;
-  --color-paper-3: #e5e9f2;
-  --color-bone: #ffffff;
-  --color-ink: #4e1d84;
-  --color-ink-2: #334155;
-  --color-ink-3: #64748b;
-  --color-mute: #94a3b8;
-  --color-line: #e6eaf2;
-  --color-line-2: #eef1f7;
-  --color-neela: #4e1d84;
-  --color-neela-2: #3d116d;
-  --color-neela-3: #6b2ca8;
-  --color-night: #2a0a4f;
-  --color-night-2: #361063;
-  --color-night-3: #4e1d84;
-  --color-cobalt: #4e1d84;
-  --color-cobalt-deep: #2a0a4f;
-  --color-obsidian: #2a0a4f;
-  --color-obsidian-2: #361063;
-  --color-obsidian-3: #4e1d84;
-  --color-turmeric: #4e1d84;
-  --color-turmeric-2: #6b2ca8;
-  --color-turmeric-soft: #f3e8ff;
-  --color-amber-ink: #4e1d84;
-  --color-leaf: #10b981;
-  --color-leaf-soft: #ecfdf5;
-  --color-chili: #ef4444;
-  --color-chili-soft: #fef2f2;
-  --color-sky: #4e1d84;
-  --color-sky-soft: #f3e8ff;
+  background: #120e0d;
+  color: #faf3ea;
+  --color-paper: #120e0d;
+  --color-paper-2: #211b19;
+  --color-paper-3: #2b2320;
+  --color-bone: #1a1513;
+  --color-ink: #faf3ea;
+  --color-ink-2: #ded3c7;
+  --color-ink-3: #b0a499;
+  --color-mute: #867b71;
+  --color-line: #302722;
+  --color-line-2: #251e1a;
+  --color-neela: #5b2699;
+  --color-neela-2: #4e1d84;
+  --color-neela-3: #7436bd;
+  --color-night: #0c0908;
+  --color-night-2: #15100f;
+  --color-night-3: #1e1816;
+  --color-cobalt: #5b2699;
+  --color-cobalt-deep: #2a1345;
+  --color-obsidian: #120e0d;
+  --color-obsidian-2: #1a1513;
+  --color-obsidian-3: #241d1a;
+  --color-turmeric: #f5a623;
+  --color-turmeric-2: #ffba42;
+  --color-turmeric-soft: #2e2110;
+  --color-amber-ink: #f5a623;
+  --color-leaf: #34d399;
+  --color-leaf-soft: #102b22;
+  --color-chili: #f87171;
+  --color-chili-soft: #2f1616;
+  --color-sky: #c084fc;
+  --color-sky-soft: #27173b;
 }
 
 .admin-theme .card {
-  background: #ffffff;
-  border: 1px solid #eceff6;
+  background: linear-gradient(180deg, rgba(31, 25, 23, 0.94) 0%, rgba(23, 18, 17, 0.97) 100%);
+  border: 1px solid rgba(255, 243, 224, 0.085);
   border-radius: 18px;
-  box-shadow: 0 4px 20px -8px rgba(15, 23, 42, 0.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 230, 0.045),
+    0 16px 38px -18px rgba(0, 0, 0, 0.55);
 }
 
 .admin-theme .font-display {

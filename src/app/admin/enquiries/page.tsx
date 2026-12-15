@@ -29,15 +29,15 @@ const STATUS_META: Record<
 > = {
   new: {
     label: "New",
-    className: "border-[#4e1d84]/25 bg-[#f3e8ff] text-[#4e1d84]",
+    className: "border-[#8b5cf6]/35 bg-[#241536] text-[#c084fc]",
   },
   replied: {
     label: "Replied",
-    className: "border-[#f5a623]/35 bg-[#fffbeb] text-[#b45309]",
+    className: "border-[#f5a623]/35 bg-[#2b1f0f] text-[#f5a623]",
   },
   resolved: {
     label: "Resolved",
-    className: "border-[#10b981]/25 bg-[#ecfdf5] text-[#047857]",
+    className: "border-[#34d399]/30 bg-[#0f2920] text-[#34d399]",
   },
 };
 
@@ -125,11 +125,11 @@ export default function AdminEnquiriesPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search guest, contact, topic…"
-                className="h-10 w-full rounded-xl border border-line bg-white pl-9 pr-3 text-[13.5px] outline-none transition focus:border-[#4e1d84] focus:ring-2 focus:ring-[#4e1d84]/15"
+                className="h-10 w-full rounded-xl border border-line bg-[#120e0c] pl-9 pr-3 text-[13.5px] text-[#faf3ea] placeholder:text-[#7c7268] outline-none transition focus:border-[#f5a623] focus:ring-2 focus:ring-[#f5a623]/15"
               />
             </div>
             <p className="mt-3 text-[12.5px] leading-relaxed text-mute">
-              Submit a test message on the public <span className="font-semibold text-[#0f172a]">Contact</span> page and it will appear at the top of this inbox immediately.
+              Submit a test message on the public <span className="font-semibold text-[#faf3ea]">Contact</span> page and it will appear at the top of this inbox immediately.
             </p>
           </Panel>
 
@@ -145,8 +145,8 @@ export default function AdminEnquiriesPage() {
                       key={topic}
                       className="flex items-center justify-between gap-2 text-[13px]"
                     >
-                      <span className="truncate text-[#334155]">{topic}</span>
-                      <span className="rounded-full bg-[#f3e8ff] px-2.5 py-0.5 font-mono text-[11.5px] font-semibold text-[#4e1d84]">
+                      <span className="truncate text-[#d6cbc0]">{topic}</span>
+                      <span className="rounded-full bg-[#241536] px-2.5 py-0.5 font-mono text-[11.5px] font-semibold text-[#c084fc]">
                         {count}
                       </span>
                     </li>
@@ -188,12 +188,12 @@ export default function AdminEnquiriesPage() {
                     key={e.id}
                     className={cn(
                       "px-4 py-5 sm:px-5",
-                      e.status === "new" && "bg-[#f3e8ff]/35",
+                      e.status === "new" && "bg-[#241536]/40",
                     )}
                   >
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                       <Avatar name={e.name} className="size-8 text-[11px]" />
-                      <span className="text-[14px] font-semibold text-[#0f172a]">
+                      <span className="text-[14px] font-semibold text-[#faf3ea]">
                         {e.name}
                       </span>
                       <Badge tone="ink">{e.topic}</Badge>
@@ -217,7 +217,7 @@ export default function AdminEnquiriesPage() {
                             ? `mailto:${e.contact}`
                             : `tel:${e.contact.replace(/\s+/g, "")}`
                         }
-                        className="inline-flex items-center gap-1.5 font-medium text-[#4e1d84] hover:underline"
+                        className="inline-flex items-center gap-1.5 font-medium text-[#f5a623] hover:underline"
                       >
                         {isEmail ? (
                           <Mail className="size-3.5" />
@@ -228,13 +228,13 @@ export default function AdminEnquiriesPage() {
                       </a>
                     </div>
 
-                    <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-[#1e293b]">
+                    <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-[#d6cbc0]">
                       {e.message}
                     </p>
 
                     {e.reply && (
-                      <div className="mt-3 rounded-xl border border-[#4e1d84]/15 bg-[#f3e8ff] p-3 text-[13px] text-[#334155]">
-                        <span className="font-bold text-[#4e1d84]">
+                      <div className="mt-3 rounded-xl border border-[#8b5cf6]/25 bg-[#241536]/80 p-3 text-[13px] text-[#d6cbc0]">
+                        <span className="font-bold text-[#c084fc]">
                           {brandName} reply:
                         </span>{" "}
                         {e.reply}
@@ -298,7 +298,7 @@ export default function AdminEnquiriesPage() {
                               toast.success("Marked as resolved");
                             }}
                           >
-                            <CheckCircle2 className="size-3.5 text-[#059669]" />{" "}
+                            <CheckCircle2 className="size-3.5 text-[#34d399]" />{" "}
                             Mark resolved
                           </Button>
                         ) : (
@@ -317,7 +317,7 @@ export default function AdminEnquiriesPage() {
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="ml-auto text-[#ef4444] hover:bg-[#fef2f2] hover:text-[#dc2626]"
+                          className="ml-auto text-[#f87171] hover:bg-[#2c1414] hover:text-[#fca5a5]"
                           onClick={() => handleDelete(e.id, e.name)}
                         >
                           <Trash2 className="size-3.5" /> Delete

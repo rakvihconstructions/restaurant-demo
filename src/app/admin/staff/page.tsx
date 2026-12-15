@@ -92,7 +92,7 @@ export default function StaffPage() {
             </div>
             <div>
               <p className="eyebrow mb-2 text-mute">Salary record</p>
-              <ul className="divide-y divide-line-2 rounded-xl border border-line bg-white text-[13px]">
+              <ul className="divide-y divide-line-2 rounded-xl border border-line bg-bone text-[13px]">
                 {["Nov 2026", "Oct 2026", "Sep 2026"].map((m, i) => <li key={m} className="flex justify-between px-4 py-2.5"><span>{m}</span><span className="font-mono">{inr(sel.salary + (i === 1 ? 2500 : 0))}</span><Badge tone={i === 0 ? "amber" : "green"}>{i === 0 ? "Processing" : "Paid"}</Badge></li>)}
               </ul>
             </div>

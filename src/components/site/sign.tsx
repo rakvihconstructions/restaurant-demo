@@ -3,11 +3,11 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const tones = {
-  red: "bg-[#b84229] text-white shadow-[0_10px_28px_-10px_rgba(184,66,41,0.6)] hover:bg-[#9c3620]",
-  cobalt: "bg-[#0b111e] text-[#faf8f4] shadow-[0_10px_28px_-10px_rgba(11,17,30,0.5)] hover:bg-[#192642]",
-  cream: "bg-white text-[#151311] border border-[#151311]/12 shadow-sm hover:border-[#151311]/25 hover:bg-[#faf8f4]",
-  coal: "bg-[#151311] text-[#faf8f4] shadow-[0_10px_28px_-10px_rgba(21,19,17,0.45)] hover:bg-[#2a2622]",
-  haldi: "bg-[#d9a03e] text-[#0b111e] shadow-[0_10px_28px_-10px_rgba(217,160,62,0.55)] hover:bg-[#e5b55c]",
+  red: "bg-gradient-to-r from-[#f5a623] to-[#f7941d] text-[#140e0a] font-extrabold shadow-[0_10px_28px_-10px_rgba(245,166,35,0.6)] hover:brightness-105",
+  cobalt: "bg-gradient-to-r from-[#5b2699] to-[#4e1d84] text-[#faf3ea] shadow-[0_10px_28px_-10px_rgba(91,38,153,0.6)] hover:brightness-110",
+  cream: "bg-[#1d1714] text-[#faf3ea] border border-white/[0.12] shadow-sm hover:border-[#f5a623]/45 hover:bg-[#251e1a]",
+  coal: "bg-[#1b1512] text-[#faf3ea] border border-white/[0.1] shadow-[0_10px_28px_-10px_rgba(0,0,0,0.5)] hover:bg-[#261f1b]",
+  haldi: "bg-[#f5a623] text-[#140e0a] font-extrabold shadow-[0_10px_28px_-10px_rgba(245,166,35,0.55)] hover:bg-[#fbbf24]",
   ghost: "bg-transparent text-current border border-current/25 hover:bg-current/10",
 } as const;
 export type SignTone = keyof typeof tones;

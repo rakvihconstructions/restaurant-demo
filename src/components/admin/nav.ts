@@ -55,11 +55,10 @@ export const adminNav: NavGroup[] = [
     ],
   },
   {
-    label: "Guests & Feedback",
+    label: "Guests",
     items: [
       { href: "/admin/customers", label: "Customers & Loyalty", icon: UsersRound },
       { href: "/admin/enquiries", label: "Enquiries", icon: Mail },
-      { href: "/admin/reviews", label: "Reviews & Feedback", icon: MessageSquareQuote, badge: "6" },
     ],
   },
   {

@@ -191,14 +191,14 @@ export default function BranchesPage() {
               className="hidden"
             />
             {photoPreview ? (
-              <div className="relative aspect-[16/8] w-full overflow-hidden rounded-2xl border border-[#e6eaf2]">
+              <div className="relative aspect-[16/8] w-full overflow-hidden rounded-2xl border border-line">
                 <img src={photoPreview} alt="Branch preview" className="size-full object-cover" />
                 <div className="absolute bottom-3 right-3 flex gap-2">
                   <Button
                     type="button"
                     size="sm"
                     variant="outline"
-                    className="bg-white/95"
+                    className="bg-[#161210]/95"
                     onClick={() => fileRef.current?.click()}
                   >
                     <Upload className="size-3.5" /> Replace
@@ -217,13 +217,13 @@ export default function BranchesPage() {
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="flex aspect-[16/7] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#cbd5e1] bg-[#f7f8fc] p-5 text-center transition hover:border-[#4e1d84] hover:bg-[#f3e8ff]"
+                className="flex aspect-[16/7] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#2c241e] bg-[#120e0c] p-5 text-center transition hover:border-[#f5a623] hover:bg-[#291e12]/50"
               >
-                <span className="grid size-11 place-items-center rounded-xl bg-white text-[#4e1d84] shadow-xs">
+                <span className="grid size-11 place-items-center rounded-xl bg-[#1d1714] text-[#f5a623] shadow-xs">
                   <Upload className="size-5" />
                 </span>
-                <span className="text-[13.5px] font-bold text-[#0f172a]">Click to upload branch photo</span>
-                <span className="text-[11.5px] text-[#64748b]">PNG, JPG or WebP up to 4 MB</span>
+                <span className="text-[13.5px] font-bold text-[#faf3ea]">Click to upload branch photo</span>
+                <span className="text-[11.5px] text-[#a69b90]">PNG, JPG or WebP up to 4 MB</span>
               </button>
             )}
           </div>
@@ -352,7 +352,7 @@ export default function BranchesPage() {
             </div>
             <div>
               <p className="eyebrow mb-2 text-mute">Operating hours</p>
-              <ul className="divide-y divide-line-2 rounded-xl border border-line bg-white">
+              <ul className="divide-y divide-line-2 rounded-xl border border-line bg-bone">
                 {week.map((d) => {
                   const off = sel.holiday === (d === "Mon" ? "Monday" : "");
                   return (

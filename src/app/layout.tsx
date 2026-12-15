@@ -53,6 +53,10 @@ export const metadata: Metadata = {
   },
   description:
     "Demo Restaurant on 12th Main, Indiranagar. Wood-fired seafood, heirloom curries, private dining rooms, and instant table reservations.",
+  icons: {
+    icon: "/img/Elegant Restaurant Logo with Chef Hat and Cutlery.png",
+    apple: "/img/Elegant Restaurant Logo with Chef Hat and Cutlery.png",
+  },
 };
 
 export const viewport: Viewport = {

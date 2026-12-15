@@ -28,9 +28,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
 
   if (!hydrated || !adminAuthed) {
     return (
-      <div className="admin-theme grid min-h-dvh place-items-center bg-[#f7f8fc] text-[#64748b]">
+      <div className="admin-theme grid min-h-dvh place-items-center bg-[#0d0a08] text-[#a69b90]">
         <div className="flex items-center gap-2.5 text-[13.5px] font-medium">
-          <span className="size-2.5 animate-pulse rounded-full bg-[#4e1d84]" />
+          <span className="size-2.5 animate-pulse rounded-full bg-[#f5a623]" />
           Loading Admin Console…
         </div>
       </div>

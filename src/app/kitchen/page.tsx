@@ -18,6 +18,7 @@ import {
   Timer,
 } from "lucide-react";
 import { toast } from "sonner";
+import { DEFAULT_BRAND_LOGO } from "@/components/brand";
 import { orders } from "@/lib/data";
 import { useHydrated, useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
@@ -69,7 +70,7 @@ export default function Kitchen() {
   const liveOrders = useStore((s) => s.liveOrders);
   const advanceLive = useStore((s) => s.advance);
   const tenantLogos = useStore((s) => s.tenantLogos);
-  const customLogo = hydrated ? tenantLogos["neela"] : undefined;
+  const customLogo = (hydrated && tenantLogos["neela"]) || DEFAULT_BRAND_LOGO;
 
   const [tickets, setTickets] = useState<Ticket[]>(seed);
   const [servedCount, setServedCount] = useState(42);
@@ -156,40 +157,44 @@ export default function Kitchen() {
   const activeQueue = visible.filter((t) => t.stage !== "ready").length;
 
   const cols: { stage: Stage; title: string; subtitle: string; dot: string; ring: string }[] = [
-    { stage: "new", title: "Incoming Orders", subtitle: "Waiting for fire", dot: "bg-[#818cf8]", ring: "border-[#818cf8]/25" },
+    { stage: "new", title: "Incoming Orders", subtitle: "Waiting for fire", dot: "bg-[#c084fc]", ring: "border-[#5b2699]/35" },
     { stage: "preparing", title: "On the Line", subtitle: "Cooking now", dot: "bg-[#f5a623]", ring: "border-[#f5a623]/25" },
-    { stage: "ready", title: "Ready for Pass", subtitle: "Expedite to table", dot: "bg-[#10b981]", ring: "border-[#10b981]/25" },
+    { stage: "ready", title: "Ready for Pass", subtitle: "Expedite to table", dot: "bg-[#34d399]", ring: "border-[#34d399]/25" },
   ];
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-[#090710] text-white">
-      {/* Premium Glassmorphic KDS Command Header */}
-      <header className="relative z-20 border-b border-white/10 bg-[#120d1e]/95 px-4 py-3.5 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:px-6">
+    <div
+      className="flex h-dvh flex-col overflow-hidden bg-[#0d0a08] text-[#faf3ea]"
+      style={{
+        backgroundImage:
+          "radial-gradient(60% 42% at 15% 0%, rgba(91,38,153,0.18), transparent 65%), radial-gradient(45% 35% at 88% 4%, rgba(245,166,35,0.09), transparent 62%)",
+      }}
+    >
+      {/* KDS Command Header */}
+      <header className="relative z-20 border-b border-white/[0.08] bg-[#151110]/95 px-4 py-3.5 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:px-6">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <div className="flex items-center gap-3">
             <Link
               href="/admin"
-              className="grid size-9 place-items-center rounded-xl border border-white/12 bg-white/6 text-white/75 transition hover:bg-white/15 hover:text-white"
+              className="grid size-9 place-items-center rounded-xl border border-white/[0.1] bg-white/[0.05] text-[#d6cbc0] transition hover:bg-white/[0.12] hover:text-[#faf3ea]"
               title="Back to Admin"
             >
               <ArrowLeft className="size-4" />
             </Link>
-            <div className="flex items-center gap-2.5">
-              <span className="grid size-10 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-[#5b4fe9] to-[#0ea5e9] text-[#f5a623] shadow-[0_0_24px_-4px_rgba(91,79,233,0.7)]">
-                {customLogo ? (
-                  <img src={customLogo} alt="Demo Restaurant" className="size-full bg-white object-contain p-0.5" />
-                ) : (
-                  <ChefHat className="size-5" />
-                )}
-              </span>
-              <div>
-                <p className="flex items-center gap-2 text-[17px] font-extrabold leading-none tracking-[-0.025em] text-white">
-                  Demo Restaurant Display
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#10b981]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#34d399]">
+            <div className="flex items-center gap-3">
+              <img
+                src={customLogo}
+                alt="Demo Restaurant"
+                className="h-10 w-auto max-w-[140px] object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]"
+              />
+              <div className="border-l border-white/[0.08] pl-3">
+                <p className="flex items-center gap-2 text-[14px] font-extrabold leading-none tracking-[-0.02em] text-[#faf3ea]">
+                  Kitchen Display
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#0f2920] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#34d399]">
                     <span className="size-1.5 animate-pulse rounded-full bg-[#34d399]" /> Live
                   </span>
                 </p>
-                <p className="mt-1 text-[11.5px] font-medium text-white/50">
+                <p className="mt-1 text-[11.5px] font-medium text-[#9a8f85]">
                   Indiranagar Flagship · Dinner Service · Chef Vikram
                 </p>
               </div>
@@ -198,12 +203,12 @@ export default function Kitchen() {
 
           {/* KPI Pills */}
           <div className="ml-auto flex flex-wrap items-center gap-2 sm:gap-3">
-            <KpiPill label="Active" value={activeQueue} tone="indigo" />
+            <KpiPill label="Active" value={activeQueue} tone="plum" />
             <KpiPill label="Avg Time" value="13:45" tone="neutral" />
             <KpiPill label="Late" value={late} tone={late > 0 ? "danger" : "neutral"} />
             <KpiPill label="Served" value={servedCount} tone="emerald" />
 
-            <div className="hidden items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 font-mono text-[15px] font-bold tabular-nums text-white/90 md:flex">
+            <div className="hidden items-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#1a1513] px-3 py-2 font-mono text-[15px] font-bold tabular-nums text-[#faf3ea] md:flex">
               <Clock className="size-3.5 text-[#f5a623]" />
               {now ? new Date(now).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: false }) : "--:--"}
             </div>
@@ -216,8 +221,8 @@ export default function Kitchen() {
               className={cn(
                 "grid size-9 place-items-center rounded-xl border transition",
                 sound
-                  ? "border-[#f5a623]/35 bg-[#f5a623]/15 text-[#f5a623]"
-                  : "border-white/10 bg-white/5 text-white/45 hover:bg-white/10",
+                  ? "border-[#f5a623]/40 bg-[#291e12] text-[#f5a623]"
+                  : "border-white/[0.08] bg-white/[0.04] text-[#7c7268] hover:bg-white/[0.08]",
               )}
               aria-label="Toggle kitchen chime"
               title={sound ? "Chime enabled" : "Chime muted"}
@@ -226,7 +231,7 @@ export default function Kitchen() {
             </button>
             <button
               onClick={() => document.documentElement.requestFullscreen?.()}
-              className="hidden size-9 place-items-center rounded-xl border border-white/10 bg-white/5 text-white/75 transition hover:bg-white/12 sm:grid"
+              className="hidden size-9 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-[#d6cbc0] transition hover:bg-white/[0.1] sm:grid"
               aria-label="Fullscreen"
               title="Fullscreen KDS"
             >
@@ -247,15 +252,15 @@ export default function Kitchen() {
                 className={cn(
                   "flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-[12px] font-bold transition",
                   active
-                    ? "border-[#5b4fe9] bg-[#5b4fe9] text-white shadow-[0_6px_18px_-6px_rgba(91,79,233,0.9)]"
-                    : "border-white/10 bg-white/5 text-white/70 hover:border-white/20 hover:bg-white/10 hover:text-white",
+                    ? "border-[#f5a623] bg-[#f5a623] text-[#140e0a] shadow-[0_6px_18px_-6px_rgba(245,166,35,0.6)]"
+                    : "border-white/[0.08] bg-[#1a1513] text-[#a69b90] hover:border-white/[0.18] hover:text-[#faf3ea]",
                 )}
               >
                 <span>{s}</span>
                 <span
                   className={cn(
                     "rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none",
-                    active ? "bg-white/20 text-white" : "bg-white/10 text-white/55",
+                    active ? "bg-black/15 text-[#140e0a]" : "bg-white/[0.08] text-[#9a8f85]",
                   )}
                 >
                   {cnt}
@@ -266,7 +271,7 @@ export default function Kitchen() {
         </div>
       </header>
 
-      {/* 3-Column Luminous Kanban Board */}
+      {/* 3-Column Warm Espresso Kanban Board */}
       <div className="no-scrollbar flex min-h-0 flex-1 snap-x snap-mandatory gap-4 overflow-x-auto p-4 sm:p-5 lg:grid lg:grid-cols-3 lg:overflow-hidden">
         {cols.map((c) => {
           const list = visible
@@ -282,7 +287,7 @@ export default function Kitchen() {
             <section
               key={c.stage}
               className={cn(
-                "flex w-[88vw] shrink-0 snap-start flex-col rounded-[24px] border bg-[#120d1e]/65 p-3.5 sm:w-[420px] lg:w-auto lg:min-h-0",
+                "flex w-[88vw] shrink-0 snap-start flex-col rounded-[24px] border bg-[#161210]/80 p-3.5 sm:w-[420px] lg:w-auto lg:min-h-0",
                 c.ring,
               )}
             >
@@ -291,11 +296,11 @@ export default function Kitchen() {
                 <div className="flex items-center gap-2.5">
                   <span className={cn("size-2.5 rounded-full shadow-sm", c.dot)} />
                   <div>
-                    <p className="text-[14px] font-extrabold leading-none text-white">{c.title}</p>
-                    <p className="mt-0.5 text-[11px] font-medium text-white/45">{c.subtitle}</p>
+                    <p className="text-[14px] font-extrabold leading-none text-[#faf3ea]">{c.title}</p>
+                    <p className="mt-0.5 text-[11px] font-medium text-[#9a8f85]">{c.subtitle}</p>
                   </div>
                 </div>
-                <span className="grid size-7 place-items-center rounded-xl bg-white/10 font-mono text-[12px] font-extrabold text-white">
+                <span className="grid size-7 place-items-center rounded-xl bg-white/[0.08] font-mono text-[12px] font-extrabold text-[#faf3ea]">
                   {list.length}
                 </span>
               </div>
@@ -320,12 +325,12 @@ export default function Kitchen() {
                         exit={{ opacity: 0, x: 50, scale: 0.96 }}
                         transition={{ type: "spring", damping: 26, stiffness: 320 }}
                         className={cn(
-                          "overflow-hidden rounded-[20px] border bg-[#1a1429] text-white shadow-[0_14px_34px_-16px_rgba(0,0,0,0.85)] transition",
+                          "overflow-hidden rounded-[20px] border bg-[#1d1715] text-[#faf3ea] shadow-[0_14px_34px_-16px_rgba(0,0,0,0.85)] transition",
                           state === "late"
-                            ? "border-[#ef4444]/70 ring-1 ring-[#ef4444]/40"
+                            ? "border-[#f87171]/70 ring-1 ring-[#f87171]/35"
                             : t.live && t.stage === "new"
                               ? "border-[#f5a623]/70 ring-1 ring-[#f5a623]/40"
-                              : "border-white/10",
+                              : "border-white/[0.08]",
                         )}
                       >
                         {/* Ticket Header */}
@@ -335,10 +340,10 @@ export default function Kitchen() {
                             state === "late"
                               ? "bg-gradient-to-r from-[#dc2626] to-[#991b1b] text-white"
                               : state === "warn"
-                                ? "bg-gradient-to-r from-[#f5a623] to-[#d97706] text-[#0f172a]"
+                                ? "bg-gradient-to-r from-[#f5a623] to-[#d97706] text-[#140e0a]"
                                 : state === "ready"
                                   ? "bg-gradient-to-r from-[#059669] to-[#047857] text-white"
-                                  : "bg-gradient-to-r from-[#2b1f47] to-[#211738] text-white",
+                                  : "bg-gradient-to-r from-[#3b1c63] to-[#26163a] text-[#faf3ea]",
                           )}
                         >
                           <div className="flex items-center gap-2">
@@ -349,7 +354,7 @@ export default function Kitchen() {
                               </span>
                             )}
                             {t.live && t.stage === "new" && (
-                              <span className="inline-flex items-center gap-0.5 rounded-full bg-[#f5a623] px-2 py-0.5 text-[10px] font-extrabold uppercase text-[#0c4a6e]">
+                              <span className="inline-flex items-center gap-0.5 rounded-full bg-[#f5a623] px-2 py-0.5 text-[10px] font-extrabold uppercase text-[#140e0a]">
                                 <Sparkles className="size-2.5" /> New
                               </span>
                             )}
@@ -363,24 +368,24 @@ export default function Kitchen() {
                         </div>
 
                         {/* SLA Progress Strip */}
-                        <div className="h-1 w-full bg-white/8">
+                        <div className="h-1 w-full bg-white/[0.07]">
                           <div
                             className={cn(
                               "h-full transition-all duration-700",
                               state === "late"
-                                ? "bg-[#ef4444]"
+                                ? "bg-[#f87171]"
                                 : state === "warn"
                                   ? "bg-[#f5a623]"
                                   : state === "ready"
-                                    ? "bg-[#10b981]"
-                                    : "bg-[#818cf8]",
+                                    ? "bg-[#34d399]"
+                                    : "bg-[#c084fc]",
                             )}
                             style={{ width: `${state === "ready" ? 100 : pct}%` }}
                           />
                         </div>
 
                         {/* Meta Row */}
-                        <div className="flex items-center justify-between border-b border-white/8 px-4 py-2 font-mono text-[11px] text-white/50">
+                        <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-2 font-mono text-[11px] text-[#9a8f85]">
                           <span>
                             {t.id} · {t.channel}
                           </span>
@@ -390,7 +395,7 @@ export default function Kitchen() {
                         </div>
 
                         {/* Dish Lines */}
-                        <ul className="divide-y divide-white/6 px-4 py-1.5">
+                        <ul className="divide-y divide-white/[0.06] px-4 py-1.5">
                           {t.items.map((it, k) => {
                             const dim = station !== "All" && it.station !== station;
                             return (
@@ -400,16 +405,16 @@ export default function Kitchen() {
                                   className={cn(
                                     "mt-0.5 grid size-5.5 shrink-0 place-items-center rounded-lg border transition",
                                     it.done
-                                      ? "border-[#10b981] bg-[#10b981] text-white"
-                                      : "border-white/25 bg-white/5 hover:border-[#f5a623]",
+                                      ? "border-[#34d399] bg-[#34d399] text-[#140e0a]"
+                                      : "border-white/20 bg-white/[0.04] hover:border-[#f5a623]",
                                   )}
                                   aria-label="Toggle item done"
                                 >
                                   {it.done && <Check className="size-3.5" strokeWidth={3} />}
                                 </button>
                                 <div className="min-w-0 flex-1">
-                                  <p className={cn("text-[14px] font-bold leading-snug", it.done ? "text-white/35 line-through" : "text-white")}>
-                                    <span className="mr-1.5 inline-block rounded-md bg-white/10 px-1.5 py-0.5 font-mono text-[12px] font-extrabold text-[#f5a623]">
+                                  <p className={cn("text-[14px] font-bold leading-snug", it.done ? "text-[#7c7268] line-through" : "text-[#faf3ea]")}>
+                                    <span className="mr-1.5 inline-block rounded-md bg-[#291e12] px-1.5 py-0.5 font-mono text-[12px] font-extrabold text-[#f5a623]">
                                       {it.qty}×
                                     </span>
                                     {it.name}
@@ -420,7 +425,7 @@ export default function Kitchen() {
                                     </p>
                                   )}
                                 </div>
-                                <span className="shrink-0 rounded-md border border-white/10 bg-white/6 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-white/65">
+                                <span className="shrink-0 rounded-md border border-white/[0.08] bg-white/[0.05] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#a69b90]">
                                   {it.station}
                                 </span>
                               </li>
@@ -430,8 +435,8 @@ export default function Kitchen() {
 
                         {/* Allergy / Kitchen Note */}
                         {t.note && (
-                          <p className="mx-4 mb-3 flex items-center gap-2 rounded-xl border border-[#ef4444]/35 bg-[#ef4444]/15 px-3 py-2 text-[12px] font-bold text-[#fca5a5]">
-                            <AlertTriangle className="size-3.5 shrink-0 text-[#ef4444]" />
+                          <p className="mx-4 mb-3 flex items-center gap-2 rounded-xl border border-[#f87171]/35 bg-[#2c1414] px-3 py-2 text-[12px] font-bold text-[#fca5a5]">
+                            <AlertTriangle className="size-3.5 shrink-0 text-[#f87171]" />
                             {t.note}
                           </p>
                         )}
@@ -443,10 +448,10 @@ export default function Kitchen() {
                             className={cn(
                               "flex h-10 w-full items-center justify-center gap-2 rounded-xl text-[12.5px] font-extrabold uppercase tracking-[0.08em] transition active:scale-[0.98]",
                               t.stage === "new"
-                                ? "bg-[#5b4fe9] text-white shadow-[0_8px_20px_-8px_rgba(91,79,233,0.9)] hover:bg-[#4b3fd6]"
+                                ? "bg-gradient-to-r from-[#5b2699] to-[#4e1d84] text-white shadow-[0_8px_20px_-8px_rgba(91,38,153,0.85)] hover:brightness-110"
                                 : t.stage === "preparing"
-                                  ? "bg-[#f5a623] text-[#0f172a] hover:bg-[#fbbf24]"
-                                  : "bg-[#10b981] text-white hover:bg-[#059669]",
+                                  ? "bg-gradient-to-r from-[#f5a623] to-[#f7941d] text-[#140e0a] hover:brightness-105"
+                                  : "bg-[#10b981] text-[#140e0a] hover:bg-[#34d399]",
                             )}
                           >
                             {t.stage === "new" ? (
@@ -466,9 +471,9 @@ export default function Kitchen() {
                 </AnimatePresence>
 
                 {list.length === 0 && (
-                  <div className="grid place-items-center rounded-2xl border border-dashed border-white/12 py-14 text-center">
-                    <CheckCircle2 className="size-7 text-[#10b981]/60" />
-                    <p className="mt-2 text-[14px] font-bold text-white/45">Station all clear</p>
+                  <div className="grid place-items-center rounded-2xl border border-dashed border-white/[0.1] py-14 text-center">
+                    <CheckCircle2 className="size-7 text-[#34d399]/60" />
+                    <p className="mt-2 text-[14px] font-bold text-[#9a8f85]">Station all clear</p>
                   </div>
                 )}
               </div>
@@ -487,23 +492,23 @@ function KpiPill({
 }: {
   label: string;
   value: number | string;
-  tone: "indigo" | "danger" | "emerald" | "neutral";
+  tone: "plum" | "danger" | "emerald" | "neutral";
 }) {
   return (
     <div
       className={cn(
         "rounded-xl border px-3 py-1.5 text-right",
-        tone === "indigo" && "border-[#5b4fe9]/35 bg-[#5b4fe9]/15",
-        tone === "danger" && "border-[#ef4444]/40 bg-[#ef4444]/15",
-        tone === "emerald" && "border-[#10b981]/35 bg-[#10b981]/15",
-        tone === "neutral" && "border-white/10 bg-white/5",
+        tone === "plum" && "border-[#5b2699]/40 bg-[#241536]",
+        tone === "danger" && "border-[#f87171]/40 bg-[#2c1414]",
+        tone === "emerald" && "border-[#34d399]/35 bg-[#0f2920]",
+        tone === "neutral" && "border-white/[0.08] bg-[#1a1513]",
       )}
     >
-      <p className="text-[9.5px] font-bold uppercase tracking-[0.14em] text-white/50">{label}</p>
+      <p className="text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#9a8f85]">{label}</p>
       <p
         className={cn(
           "text-[17px] font-extrabold leading-none tnum",
-          tone === "danger" ? "text-[#f87171]" : tone === "emerald" ? "text-[#34d399]" : "text-white",
+          tone === "danger" ? "text-[#f87171]" : tone === "emerald" ? "text-[#34d399]" : tone === "plum" ? "text-[#e9d5ff]" : "text-[#faf3ea]",
         )}
       >
         {value}

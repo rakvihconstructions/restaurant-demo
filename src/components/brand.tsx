@@ -1,13 +1,27 @@
 import { cn } from "@/lib/utils";
 
-/** Restaurant wordmark. */
-export function RestaurantMark({ className, light }: { className?: string; light?: boolean }) {
+export const DEFAULT_BRAND_LOGO = "/img/Elegant Restaurant Logo with Chef Hat and Cutlery.png";
+
+/** Restaurant brand logo mark. */
+export function RestaurantMark({
+  className,
+  src,
+  alt = "The Demo Restaurant",
+}: {
+  className?: string;
+  light?: boolean;
+  src?: string;
+  alt?: string;
+}) {
   return (
-    <span className={cn("inline-flex items-baseline gap-1.5 select-none", light ? "text-paper" : "text-ink", className)}>
-      <span className="font-display text-[1.25em] font-extrabold leading-none tracking-tight">
-        Demo Restaurant
-      </span>
-    </span>
+    <img
+      src={src || DEFAULT_BRAND_LOGO}
+      alt={alt}
+      className={cn(
+        "h-10 w-auto select-none object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]",
+        className,
+      )}
+    />
   );
 }
 

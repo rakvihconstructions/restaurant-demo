@@ -19,11 +19,11 @@ import {
 import { useSyncExternalStore } from "react";
 import { inr } from "@/lib/utils";
 
-/** Validated categorical order (dataviz validator: all checks pass, turmeric needs labels → legends carry values). */
-export const SERIES = ["#4e1d84", "#cf8a1c", "#c4452d", "#2e9170", "#9a63b8"];
-const INK = "#4e1d84";
-const GRID = "#ece6da";
-const AXIS = "#8a8374";
+/** Validated categorical order calibrated for dark espresso & royal plum theme. */
+export const SERIES = ["#f5a623", "#8b5cf6", "#34d399", "#f87171", "#c084fc"];
+const INK = "#f5a623";
+const GRID = "rgba(255, 245, 230, 0.08)";
+const AXIS = "#8d8277";
 
 const noop = () => () => {};
 
@@ -46,11 +46,11 @@ type TipProps = { active?: boolean; payload?: readonly { dataKey?: unknown; name
 function TipBox({ active, payload, label, fmt }: TipProps) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="min-w-36 rounded-lg border border-white/10 bg-[#2a0a4f] px-3 py-2 text-[12px] text-white shadow-xl">
-      {label !== undefined && label !== null && <p className="mb-1 font-mono text-[10.5px] uppercase tracking-wider text-paper/50">{String(label)}</p>}
+    <div className="min-w-36 rounded-xl border border-[#f5a623]/25 bg-[#1a131c] px-3 py-2 text-[12px] text-[#faf3ea] shadow-2xl">
+      {label !== undefined && label !== null && <p className="mb-1 font-mono text-[10.5px] uppercase tracking-wider text-[#a69b90]">{String(label)}</p>}
       {payload.map((p) => (
         <p key={String(p.dataKey)} className="flex items-center justify-between gap-4">
-          <span className="flex items-center gap-1.5 text-paper/75">
+          <span className="flex items-center gap-1.5 text-[#d6cbc0]">
             <span className="size-2 rounded-full" style={{ background: (p.color as string) || INK }} />
             {String(p.name)}
           </span>
@@ -150,7 +150,7 @@ export function Bars({
             {horizontal ? (
               <>
                 <XAxis type="number" {...axisProps} tickFormatter={(v) => (fmt === inr ? axisInr(v) : fmt(v))} />
-                <YAxis type="category" dataKey={x} {...axisProps} width={96} tick={{ fill: "#34312a", fontSize: 12 }} />
+                <YAxis type="category" dataKey={x} {...axisProps} width={96} tick={{ fill: "#d6cbc0", fontSize: 12 }} />
               </>
             ) : (
               <>
@@ -158,7 +158,7 @@ export function Bars({
                 <YAxis {...axisProps} width={54} tickFormatter={(v) => (fmt === inr ? axisInr(v) : fmt(v))} />
               </>
             )}
-            <Tooltip content={(p) => <TipBox active={p.active} payload={p.payload} label={p.label} fmt={fmt} />} cursor={{ fill: "rgba(21,20,15,.04)" }} />
+            <Tooltip content={(p) => <TipBox active={p.active} payload={p.payload} label={p.label} fmt={fmt} />} cursor={{ fill: "rgba(255,245,230,.05)" }} />
             <Bar dataKey={y} name={name} radius={horizontal ? [0, 4, 4, 0] : [4, 4, 0, 0]} maxBarSize={horizontal ? 18 : 28}>
               {data.map((_, i) => (
                 <Cell key={i} fill={highlightLast && i === data.length - 1 ? SERIES[1] : color} />
@@ -222,7 +222,7 @@ export function Donut({
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Tooltip content={(p) => <TipBox active={p.active} payload={p.payload} fmt={fmt} />} />
-            <Pie data={data} dataKey="value" nameKey="name" innerRadius="70%" outerRadius="96%" paddingAngle={2} stroke="#fff" strokeWidth={2} cornerRadius={4} startAngle={90} endAngle={-270}>
+            <Pie data={data} dataKey="value" nameKey="name" innerRadius="70%" outerRadius="96%" paddingAngle={2} stroke="#161210" strokeWidth={2} cornerRadius={4} startAngle={90} endAngle={-270}>
               {data.map((_, i) => (
                 <Cell key={i} fill={SERIES[i % SERIES.length]} />
               ))}

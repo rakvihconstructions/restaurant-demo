@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { CalendarCheck, Sparkles } from "lucide-react";
+import { Clock, MapPin } from "lucide-react";
+import { DietMark } from "@/components/ui";
 import { MenuBrowser } from "@/components/site/menu-browser";
 
 function MenuContent() {
@@ -12,39 +12,49 @@ function MenuContent() {
   const initialQuery = params.get("q") ?? "";
 
   return (
-    <div className="mx-auto max-w-[1380px] px-4 pb-4 pt-2 sm:px-8 sm:pt-3">
-      <header className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#2a0a4f] via-[#4e1d84] to-[#3b0e6e] text-white shadow-[0_20px_50px_-20px_rgba(42,10,79,0.5)]">
-        <Image
-          src="/img/spread.jpg"
-          alt="Coastal Indian dishes at Demo Restaurant"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-25"
-        />
-        <div className="relative flex flex-col justify-between gap-5 p-5 sm:px-8 sm:py-7 lg:flex-row lg:items-end">
-          <div>
-            <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#f5a623]">
-              <Sparkles className="size-3.5" /> Demo Restaurant · Indiranagar
-            </p>
-            <h1 className="mt-2.5 text-[34px] font-extrabold leading-[1.04] tracking-[-0.04em] text-white sm:text-[52px]">
-              Tonight&apos;s Menu
-            </h1>
-            <p className="mt-2.5 max-w-lg text-[14.5px] leading-relaxed text-white/80 sm:text-[15.5px]">
-              Fresh catch from Mangalore, Cochin &amp; Goa, hand-ground spice pastes, and warm appams served fresh at your table.
-            </p>
-          </div>
-          <Link
-            href="/visit"
-            className="inline-flex h-12 shrink-0 items-center justify-center gap-2.5 rounded-full bg-[#f5a623] px-6 text-[14px] font-extrabold text-[#2a0a4f] shadow-lg transition hover:bg-[#fbbf24]"
-          >
-            <Sparkles className="size-4.5" />
-            Visit &amp; Directions
+    <div className="mx-auto max-w-[1160px] px-4 pb-12 pt-5 sm:px-8 sm:pt-8">
+      {/* Fine-Dining Editorial Menu Masthead */}
+      <header className="relative text-center">
+        <div className="mx-auto flex max-w-md items-center justify-center gap-3 text-[11px] font-bold uppercase tracking-[0.26em] text-[#f5a623]">
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#f5a623]/50" />
+          <span>Coastal Indian Kitchen</span>
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#f5a623]/50" />
+        </div>
+
+        <h1 className="mt-3 font-display text-[44px] italic leading-[1.02] tracking-[-0.02em] text-[#faf3ea] sm:text-[62px]">
+          The Dining Menu
+        </h1>
+
+        <p className="mx-auto mt-3 max-w-xl text-[14.5px] leading-relaxed text-[#b5aba0] sm:text-[15.5px]">
+          Heirloom recipes from Mangalore, Cochin &amp; Goa — fresh-pressed coconut milk, hand-ground spice pastes, and charcoal-fired coastal catch prepared to order.
+        </p>
+
+        {/* Quiet Service Hours & Dietary Legend */}
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12px] text-[#9a8f85]">
+          <span className="inline-flex items-center gap-1.5">
+            <Clock className="size-3.5 text-[#f5a623]" />
+            Lunch 12:00 – 15:30 · Dinner 18:30 – 23:30
+          </span>
+          <span className="hidden text-white/15 sm:inline">|</span>
+          <span className="inline-flex items-center gap-4">
+            <span className="inline-flex items-center gap-1.5">
+              <DietMark diet="veg" /> Vegetarian
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <DietMark diet="nonveg" /> Non-Veg
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <DietMark diet="egg" /> Egg
+            </span>
+          </span>
+          <span className="hidden text-white/15 sm:inline">|</span>
+          <Link href="/visit" className="inline-flex items-center gap-1 font-semibold text-[#f5a623] hover:underline">
+            <MapPin className="size-3.5" /> Indiranagar · 12th Main
           </Link>
         </div>
       </header>
 
-      <div className="mt-4">
+      <div className="mt-7 sm:mt-9">
         <MenuBrowser variant="web" initialQuery={initialQuery} onOpenCart={() => {}} />
       </div>
     </div>
@@ -53,7 +63,7 @@ function MenuContent() {
 
 export default function MenuPage() {
   return (
-    <Suspense fallback={<div className="min-h-[60vh] bg-[#ffffff]" />}>
+    <Suspense fallback={<div className="min-h-[60vh] bg-[#0d0a08]" />}>
       <MenuContent />
     </Suspense>
   );

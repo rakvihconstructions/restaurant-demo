@@ -82,7 +82,7 @@ export default function CustomersPage() {
             </div>
             <div>
               <p className="eyebrow mb-2 text-mute">Recent orders</p>
-              <ul className="divide-y divide-line-2 rounded-xl border border-line bg-white text-[13px]">
+              <ul className="divide-y divide-line-2 rounded-xl border border-line bg-bone text-[13px]">
                 {[["NL-24771", "Today", 2380], ["NL-23904", "14 Nov", 3150], ["NL-23122", "2 Nov", 1840]].map(([id, d, a]) => (
                   <li key={id as string} className="flex justify-between px-4 py-2.5"><span className="font-mono">{id}</span><span className="text-mute">{d}</span><span className="font-mono">{inr(a as number)}</span></li>
                 ))}
