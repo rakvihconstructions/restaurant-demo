@@ -12,33 +12,30 @@ function MenuContent() {
   const initialQuery = params.get("q") ?? "";
 
   return (
-    <div className="mx-auto max-w-[1160px] px-4 pb-12 pt-5 sm:px-8 sm:pt-8">
-      {/* Fine-Dining Editorial Menu Masthead */}
-      <header className="relative text-center">
-        <div className="mx-auto flex max-w-md items-center justify-center gap-3 text-[11px] font-bold uppercase tracking-[0.26em] text-[#f5a623]">
-          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#f5a623]/50" />
-          <span>Coastal Indian Kitchen</span>
-          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#f5a623]/50" />
-        </div>
+    <div className="mx-auto max-w-[1120px] px-4 pb-14 pt-6 sm:px-8 sm:pt-10">
+      {/* Simple, Understated Fine-Dining Menu Header */}
+      <header className="text-center">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#9a9086]">
+          Coastal Indian Kitchen
+        </p>
 
-        <h1 className="mt-3 font-display text-[44px] italic leading-[1.02] tracking-[-0.02em] text-[#faf3ea] sm:text-[62px]">
+        <h1 className="mt-2.5 font-display text-[40px] italic leading-[1.05] tracking-[-0.02em] text-[#f5efe6] sm:text-[54px]">
           The Dining Menu
         </h1>
 
-        <p className="mx-auto mt-3 max-w-xl text-[14.5px] leading-relaxed text-[#b5aba0] sm:text-[15.5px]">
-          Heirloom recipes from Mangalore, Cochin &amp; Goa — fresh-pressed coconut milk, hand-ground spice pastes, and charcoal-fired coastal catch prepared to order.
+        <p className="mx-auto mt-3 max-w-lg text-[14px] leading-relaxed text-[#9a9086]">
+          Heirloom recipes from Mangalore, Cochin &amp; Goa — fresh-pressed coconut milk, hand-ground spices, and charcoal-fired coastal catch.
         </p>
 
-        {/* Quiet Service Hours & Dietary Legend */}
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12px] text-[#9a8f85]">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12px] text-[#847a70]">
           <span className="inline-flex items-center gap-1.5">
-            <Clock className="size-3.5 text-[#f5a623]" />
-            Lunch 12:00 – 15:30 · Dinner 18:30 – 23:30
+            <Clock className="size-3.5 text-[#a69b90]" />
+            12:00 – 15:30 · 18:30 – 23:30
           </span>
-          <span className="hidden text-white/15 sm:inline">|</span>
-          <span className="inline-flex items-center gap-4">
+          <span className="hidden text-white/10 sm:inline">·</span>
+          <span className="inline-flex items-center gap-3.5">
             <span className="inline-flex items-center gap-1.5">
-              <DietMark diet="veg" /> Vegetarian
+              <DietMark diet="veg" /> Veg
             </span>
             <span className="inline-flex items-center gap-1.5">
               <DietMark diet="nonveg" /> Non-Veg
@@ -47,14 +44,14 @@ function MenuContent() {
               <DietMark diet="egg" /> Egg
             </span>
           </span>
-          <span className="hidden text-white/15 sm:inline">|</span>
-          <Link href="/visit" className="inline-flex items-center gap-1 font-semibold text-[#f5a623] hover:underline">
-            <MapPin className="size-3.5" /> Indiranagar · 12th Main
+          <span className="hidden text-white/10 sm:inline">·</span>
+          <Link href="/visit" className="inline-flex items-center gap-1 text-[#c9bfb4] transition hover:text-[#f5efe6]">
+            <MapPin className="size-3.5" /> Indiranagar, 12th Main
           </Link>
         </div>
       </header>
 
-      <div className="mt-7 sm:mt-9">
+      <div className="mt-8 sm:mt-10">
         <MenuBrowser variant="web" initialQuery={initialQuery} onOpenCart={() => {}} />
       </div>
     </div>

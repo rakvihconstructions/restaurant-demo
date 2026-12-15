@@ -25,7 +25,22 @@ import { menu } from "@/lib/menu";
 import { DEFAULT_SITE_CONTENT, useHydrated, useStore } from "@/lib/store";
 import { cn, inr } from "@/lib/utils";
 
-const HERO_BANNERS = [
+type HeroBanner = {
+  id: string;
+  image: string;
+  mobileImage?: string;
+  alt: string;
+  label: string;
+  href: string;
+  badge?: string;
+  eyebrow?: string;
+  title?: string;
+  highlight?: string;
+  subtitle?: string;
+  cta?: string;
+};
+
+const HERO_BANNERS: HeroBanner[] = [
   {
     id: "seafood-25-wide",
     image: "/img/Gemini_Generated_Image-8.png",
@@ -35,12 +50,42 @@ const HERO_BANNERS = [
     href: "/menu",
   },
   {
+    id: "flagship-restaurant-banner",
+    image: "/img/Twilight Glow at Demo Restaurant.png",
+    mobileImage: "/img/Twilight Glow at Demo Restaurant.png",
+    alt: "Demo Restaurant — Flagship twilight exterior and string-lit garden patio in Indiranagar",
+    label: "Flagship Outlet · Indiranagar",
+    href: "/visit",
+    badge: "FLAGSHIP OUTLET · 12TH MAIN, INDIRANAGAR",
+    eyebrow: "TWILIGHT PATIO & DINING ROOM",
+    title: "STEP INTO",
+    highlight: "WARM GOLDEN EVENINGS",
+    subtitle:
+      "Dark marble, warm timber, and a string-lit garden verandah built for unhurried coastal dining.",
+    cta: "VISIT & HOURS",
+  },
+  {
     id: "feast-50-wide",
     image: "/img/Gemini_Generated_Image-9.png",
     mobileImage: "/img/Gemini_Generated_Image-5.png",
     alt: "Demo Restaurant — Flat 50% Off on all biryanis, grand thalis and tandoor feasts",
     label: "Flat 50% Off · Biryanis & Thalis",
     href: "/menu",
+  },
+  {
+    id: "live-kitchen-banner",
+    image: "/img/chef-flame.jpg",
+    mobileImage: "/img/chef-flame.jpg",
+    alt: "Demo Restaurant — Open charcoal hearth and live fire kitchen",
+    label: "Inside Our Live Kitchens",
+    href: "/about",
+    badge: "OPEN CULINARY WORKSHOPS · 4 LIVE STATIONS",
+    eyebrow: "CHARCOAL HEARTH & CLAY-POT PASS",
+    title: "CRAFTED OVER",
+    highlight: "450°C LIVE FIRE",
+    subtitle:
+      "Tamarind-wood grills, seasoned earthenware curries, and fresh-ground coastal spices finished to order.",
+    cta: "EXPLORE KITCHENS",
   },
   {
     id: "combo-dessert-wide",
@@ -179,6 +224,65 @@ export default function RestaurantHome() {
         >
           {banners.map((b, i) => {
             const mobileImg = "mobileImage" in b && b.mobileImage ? b.mobileImage : b.image;
+            const isEditorial = Boolean("title" in b && b.title);
+            if (isEditorial && "title" in b) {
+              return (
+                <Link
+                  key={b.id}
+                  href={b.href}
+                  aria-label={b.alt}
+                  className="relative block aspect-[16/9] w-full shrink-0 overflow-hidden bg-[#140e0c] md:aspect-[2640/840]"
+                >
+                  {/* Right-aligned full-bleed photo on desktop, full-bleed on mobile */}
+                  <div className="absolute inset-0 md:left-[36%]">
+                    <Image
+                      src={b.image}
+                      alt={b.alt}
+                      fill
+                      priority={i === 0}
+                      sizes="(max-width: 1380px) 100vw, 1380px"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                  {/* Seamless dark espresso gradient blend matching the promo banners */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#140e0c] via-[#140e0c]/92 via-35% to-[#140e0c]/20 md:via-[#140e0c]/95 md:via-40% md:to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#140e0c]/85 via-transparent to-transparent md:hidden" />
+
+                  {/* Editorial Typography & CTA matching the generated promo banners */}
+                  <div className="relative z-10 flex h-full flex-col justify-center px-5 py-4 sm:px-10 md:max-w-[56%] md:px-14 lg:px-16">
+                    {b.badge && (
+                      <span className="inline-flex w-fit items-center rounded-full border border-[#f5a623]/45 bg-[#1a130e]/85 px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#f5a623] sm:px-3.5 sm:py-1 sm:text-[10.5px]">
+                        {b.badge}
+                      </span>
+                    )}
+                    {b.eyebrow && (
+                      <p className="mt-2 hidden text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#e6ddd2] sm:block md:text-[13px]">
+                        {b.eyebrow}
+                      </p>
+                    )}
+                    <h2 className="mt-1.5 text-[20px] font-black uppercase leading-[1.03] tracking-[-0.02em] text-[#faf3ea] sm:mt-2 sm:text-[30px] lg:text-[42px]">
+                      {b.title}{" "}
+                      <span className="block bg-gradient-to-r from-[#f7c873] via-[#f5a623] to-[#f7941d] bg-clip-text text-transparent">
+                        {b.highlight}
+                      </span>
+                    </h2>
+                    {b.subtitle && (
+                      <p className="mt-1.5 hidden max-w-md text-[12px] leading-relaxed text-[#d4cbc2] sm:mt-2 sm:block md:text-[13.5px]">
+                        {b.subtitle}
+                      </p>
+                    )}
+                    {b.cta && (
+                      <div className="mt-2.5 flex items-center gap-2 sm:mt-4">
+                        <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#f5a623] to-[#f7941d] px-3.5 text-[11px] font-extrabold uppercase tracking-[0.06em] text-[#140e0a] shadow-[0_8px_20px_-6px_rgba(245,166,35,0.6)] sm:h-10 sm:px-5 sm:text-[12.5px]">
+                          {b.cta} <ArrowRight className="size-3.5 sm:size-4" />
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </Link>
+              );
+            }
+
             return (
               <Link
                 key={b.id}
@@ -437,22 +541,22 @@ export default function RestaurantHome() {
       </section>
 
       {/* Curated Fine-Dining Menu Preview Section (with View All button) */}
-      <section className="mt-7 rounded-[28px] border border-[#f5a623]/18 bg-gradient-to-b from-[#171210] via-[#130f0d] to-[#110d0b] px-5 py-7 shadow-[0_28px_70px_-28px_rgba(0,0,0,0.9)] sm:mt-9 sm:px-9 sm:py-9">
+      <section className="mt-7 rounded-[24px] border border-white/[0.08] bg-[#13100e] px-5 py-7 sm:mt-9 sm:px-9 sm:py-9">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#f5a623]">
-              <UtensilsCrossed className="size-3.5" /> From Tonight&apos;s Dining Menu
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9a9086]">
+              <UtensilsCrossed className="size-3.5 text-[#d4a259]" /> From Tonight&apos;s Dining Menu
             </p>
-            <h2 className="mt-1 font-display text-[28px] italic leading-tight text-[#faf3ea] sm:text-[36px]">
+            <h2 className="mt-1 font-display text-[28px] italic leading-tight text-[#f5efe6] sm:text-[34px]">
               Signature Coastal Plates
             </h2>
-            <p className="mt-1 text-[13.5px] text-[#9a8f85]">
+            <p className="mt-1 text-[13.5px] text-[#8d8277]">
               A glimpse of our kitchen&apos;s heirloom curries, charcoal grills, and coastal classics.
             </p>
           </div>
           <Link
             href="/menu"
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-gradient-to-r from-[#f5a623] to-[#f7941d] px-5 text-[13px] font-extrabold text-[#140e0a] shadow-[0_10px_24px_-8px_rgba(245,166,35,0.55)] transition hover:brightness-105"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-[#f5efe6] px-5 text-[13px] font-semibold text-[#120e0c] transition hover:bg-white"
           >
             View All <ArrowRight className="size-4" />
           </Link>
@@ -463,19 +567,19 @@ export default function RestaurantHome() {
             <li key={m.id}>
               <Link
                 href="/menu"
-                className="group -mx-2 flex items-start gap-4 rounded-2xl p-2 transition hover:bg-white/[0.025]"
+                className="group -mx-2 flex items-start gap-3.5 rounded-xl p-2 transition hover:bg-white/[0.025]"
               >
-                <div className="relative mt-0.5 size-15 shrink-0 overflow-hidden rounded-full border border-white/[0.12] bg-[#1e1815] transition group-hover:border-[#f5a623]/55 sm:size-16">
+                <div className="relative mt-0.5 size-14 shrink-0 overflow-hidden rounded-full border border-white/[0.08] bg-[#1c1815] transition group-hover:border-white/25">
                   {m.image ? (
                     <Image
                       src={m.image}
                       alt={m.name}
                       fill
-                      sizes="64px"
-                      className="object-cover transition duration-500 group-hover:scale-110"
+                      sizes="56px"
+                      className="object-cover transition duration-500 group-hover:scale-105"
                     />
                   ) : (
-                    <span className="grid h-full place-items-center bg-[#241536] font-display text-xl italic text-[#f5a623]">
+                    <span className="grid h-full place-items-center font-display text-lg italic text-[#9a9086]">
                       {m.name[0]}
                     </span>
                   )}
@@ -484,33 +588,30 @@ export default function RestaurantHome() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2">
                     <DietMark diet={m.diet} className="relative top-[1px]" />
-                    <h3 className="text-[15.5px] font-bold tracking-[-0.015em] text-[#faf3ea] transition group-hover:text-[#f5a623] sm:text-[16.5px]">
+                    <h3 className="text-[15.5px] font-semibold tracking-[-0.01em] text-[#f5efe6] transition group-hover:text-[#d4a259]">
                       {m.name}
                     </h3>
                     <span
                       aria-hidden="true"
-                      className="mb-1 hidden flex-1 border-b border-dotted border-white/[0.16] sm:block"
+                      className="mb-1 hidden flex-1 border-b border-dotted border-white/[0.12] sm:block"
                     />
-                    <span className="ml-auto shrink-0 text-[15.5px] font-extrabold text-[#f5a623] tnum sm:ml-0 sm:text-[16.5px]">
+                    <span className="ml-auto shrink-0 text-[15px] font-semibold text-[#e6ddd2] tnum sm:ml-0">
                       {inr(m.price)}
                     </span>
                   </div>
 
-                  <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-[#a69b90]">
+                  <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-[#8d8277]">
                     {m.description}
                   </p>
 
-                  <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold tracking-wide">
-                    {m.tags?.includes("chef") && (
-                      <span className="uppercase tracking-[0.12em] text-[#f5a623]">★ Chef&apos;s Pick</span>
-                    )}
-                    {m.tags?.includes("bestseller") && (
-                      <span className="uppercase tracking-[0.12em] text-[#c084fc]">House Signature</span>
-                    )}
-                    <span className="text-[#7c7268]">
-                      {m.prep} min · {m.station}
-                    </span>
-                  </div>
+                  <p className="mt-1.5 text-[11px] text-[#6e655d]">
+                    {m.tags?.includes("chef") ? (
+                      <span className="text-[#d4a259]">Chef&apos;s pick · </span>
+                    ) : m.tags?.includes("bestseller") ? (
+                      <span className="text-[#a69b90]">House favourite · </span>
+                    ) : null}
+                    {m.prep} min · {m.station}
+                  </p>
                 </div>
               </Link>
             </li>
@@ -520,7 +621,7 @@ export default function RestaurantHome() {
         <div className="mt-7 flex justify-center border-t border-white/[0.07] pt-6">
           <Link
             href="/menu"
-            className="inline-flex h-10 items-center gap-2 rounded-full border border-[#f5a623]/35 bg-[#291e12] px-6 text-[13px] font-bold text-[#f5a623] transition hover:bg-[#f5a623] hover:text-[#140e0a]"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 px-6 text-[13px] font-medium text-[#e6ddd2] transition hover:border-white/35 hover:text-[#f5efe6]"
           >
             Explore Complete Dining Menu <ArrowRight className="size-4" />
           </Link>
