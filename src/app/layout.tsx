@@ -60,7 +60,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4E1D84",
+  themeColor: "#320B1B",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -80,8 +80,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           toastOptions={{
             classNames: {
               toast:
-                "!rounded-2xl !border !border-white/10 !bg-[#0b111e] !text-[#faf8f4] !font-[var(--font-manrope)] !shadow-2xl",
-              description: "!text-[#faf8f4]/65",
+                "!rounded-2xl !border !border-[#f6ebe8]/15 !bg-[#290b18] !text-[#fcf5f3] !font-[var(--font-manrope)] !shadow-2xl",
+              description: "!text-[#e2c8cf]",
             },
           }}
         />

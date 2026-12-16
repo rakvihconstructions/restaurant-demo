@@ -43,7 +43,7 @@ export default function ReportsPage() {
             <Donut data={channelMix} height={170} />
             <div className="mt-4"><Legend items={channelMix} /></div>
           </Panel>
-          <Panel className="xl:col-span-6" title="Branch-wise" subtitle="Today"><Bars horizontal data={branchCompare} x="name" y="revenue" name="Revenue" height={200} color="#f5a623" /></Panel>
+          <Panel className="xl:col-span-6" title="Branch-wise" subtitle="Today"><Bars horizontal data={branchCompare} x="name" y="revenue" name="Revenue" height={200} color="#e64346" /></Panel>
           <Panel className="xl:col-span-6" title="Payment-wise" subtitle="Share of collections">
             <div className="grid grid-cols-2 items-center gap-4"><Donut data={paymentMix} height={170} /><Legend items={paymentMix} /></div>
           </Panel>
@@ -87,8 +87,8 @@ export default function ReportsPage() {
           <Panel className="xl:col-span-6" title="Revenue" subtitle="Monthly, last 12 months"><Bars data={monthly} x="m" y="revenue" name="Revenue" highlightLast height={260} /></Panel>
           <Panel className="xl:col-span-6" title="Net profit" subtitle="Monthly, last 12 months"><Bars data={monthly} x="m" y="profit" name="Net profit" highlightLast height={260} color="#34d399" /></Panel>
           <Panel className="xl:col-span-12" title="Revenue vs expenses" subtitle="Daily, last 30 days">
-            <Lines data={daily30} x="date" series={[{ key: "revenue", name: "Revenue", color: "#f5a623" }, { key: "expenses", name: "Expenses", color: "#f87171" }]} height={260} />
-            <div className="mt-3 flex gap-4 text-[12px] text-ink-3"><span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-[#f5a623]" />Revenue</span><span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-[#f87171]" />Expenses</span></div>
+            <Lines data={daily30} x="date" series={[{ key: "revenue", name: "Revenue", color: "#e64346" }, { key: "expenses", name: "Expenses", color: "#f87171" }]} height={260} />
+            <div className="mt-3 flex gap-4 text-[12px] text-ink-3"><span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-[#e64346]" />Revenue</span><span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-[#f87171]" />Expenses</span></div>
           </Panel>
         </div>
       )}
@@ -102,7 +102,7 @@ export default function ReportsPage() {
             <Stat label="Cancellations" value="1.8%" delta={-0.4} />
           </div>
           <Panel className="xl:col-span-6" title="Kitchen performance" subtitle="Avg. prep minutes by station">
-            <Bars horizontal data={[{ s: "Cold", m: 6.1 }, { s: "Bar", m: 4.2 }, { s: "Pastry", m: 3.8 }, { s: "Tandoor", m: 13.9 }, { s: "Grill", m: 16.4 }, { s: "Curry", m: 17.2 }]} x="s" y="m" name="Minutes" fmt={(v) => `${v} min`} height={240} color="#c084fc" />
+            <Bars horizontal data={[{ s: "Cold", m: 6.1 }, { s: "Bar", m: 4.2 }, { s: "Pastry", m: 3.8 }, { s: "Tandoor", m: 13.9 }, { s: "Grill", m: 16.4 }, { s: "Curry", m: 17.2 }]} x="s" y="m" name="Minutes" fmt={(v) => `${v} min`} height={240} color="#f4979c" />
           </Panel>
           <Panel className="xl:col-span-6" title="Staff performance" subtitle="Sales handled · rating">
             <ul className="space-y-3">
@@ -121,8 +121,8 @@ export default function ReportsPage() {
 
       <div className="mt-6 flex flex-wrap gap-2 text-[12.5px] text-mute">
         Scheduled reports:
-        <span className="inline-flex items-center gap-1 rounded-full border border-line bg-[#161210] px-2.5 py-0.5 text-[#d6cbc0]"><FileSpreadsheet className="size-3 text-[#f5a623]" />Daily sales · 23:45 · email</span>
-        <span className="inline-flex items-center gap-1 rounded-full border border-line bg-[#161210] px-2.5 py-0.5 text-[#d6cbc0]"><FileText className="size-3 text-[#c084fc]" />Weekly P&amp;L · Mon 09:00 · PDF</span>
+        <span className="inline-flex items-center gap-1 rounded-full border border-line bg-[#fcf6f4] px-2.5 py-0.5 text-[#4c2734]"><FileSpreadsheet className="size-3 text-[#910a21]" />Daily sales · 23:45 · email</span>
+        <span className="inline-flex items-center gap-1 rounded-full border border-line bg-[#fcf6f4] px-2.5 py-0.5 text-[#4c2734]"><FileText className="size-3 text-[#b5413e]" />Weekly P&amp;L · Mon 09:00 · PDF</span>
       </div>
     </>
   );

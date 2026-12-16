@@ -28,10 +28,10 @@ export function RestaurantMark({
 /** Mise — platform mark: architectural plate emblem + Manrope wordmark. */
 export function MiseMark({ className, light, withWord = true }: { className?: string; light?: boolean; withWord?: boolean }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5 select-none", light ? "text-white" : "text-[#0b111e]", className)}>
+    <span className={cn("inline-flex items-center gap-2.5 select-none", light ? "text-white" : "text-[#290b18]", className)}>
       <svg viewBox="0 0 32 32" className="size-8 shrink-0" aria-hidden>
-        <rect width="32" height="32" rx="10" fill={light ? "#ffffff" : "#0b111e"} />
-        <circle cx="16" cy="16" r="8.5" fill="none" stroke={light ? "#0b111e" : "#faf8f4"} strokeWidth="1.6" />
+        <rect width="32" height="32" rx="10" fill={light ? "#ffffff" : "#290b18"} />
+        <circle cx="16" cy="16" r="8.5" fill="none" stroke={light ? "#290b18" : "#fcf5f3"} strokeWidth="1.6" />
         <circle cx="21" cy="11" r="3" fill="#d9a03e" />
       </svg>
       {withWord && (

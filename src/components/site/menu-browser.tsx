@@ -192,26 +192,34 @@ export function MenuBrowser({
 
   return (
     <div className="min-w-0">
-      {/* Minimal Sticky Category Tabs & Quiet Filter Row */}
+      {/* Minimal Sticky Category Tabs & Filter Row */}
       <div
         className={cn(
-          "sticky z-30 border-b border-white/[0.08] bg-[#0d0a08]/95 backdrop-blur-xl",
-          qr ? "top-[60px] -mx-4 px-4 pb-3 pt-2.5" : "top-[72px] pb-3.5 pt-2 lg:top-[76px]",
+          "sticky z-30 backdrop-blur-xl",
+          qr
+            ? "top-[60px] -mx-4 border-b border-[#e6cec7] bg-[#fcf6f4]/95 px-4 pb-3 pt-2.5 text-[#1f0812]"
+            : "top-[72px] border-b border-white/[0.1] bg-[#320b1b]/95 pb-3.5 pt-2 lg:top-[76px]",
         )}
       >
-        <div ref={catBar} className="no-scrollbar flex items-center gap-6 overflow-x-auto border-b border-white/[0.06] sm:justify-center">
+        <div
+          ref={catBar}
+          className={cn(
+            "no-scrollbar flex items-center gap-6 overflow-x-auto sm:justify-center",
+            qr ? "border-b border-[#e6cec7]" : "border-b border-white/[0.08]",
+          )}
+        >
           {!qr && (
             <button
               type="button"
               onClick={() => setSelectedCat("all")}
               className={cn(
-                "relative shrink-0 pb-3 text-[13px] font-medium tracking-wide transition",
-                selectedCat === "all" ? "text-[#f5efe6]" : "text-[#847a70] hover:text-[#d6cbc0]",
+                "relative shrink-0 pb-3 text-[13px] font-semibold tracking-wide transition",
+                selectedCat === "all" ? "text-[#fcf5f3]" : "text-[#caa6b0] hover:text-[#fcf5f3]",
               )}
             >
               Full Menu
               {selectedCat === "all" && (
-                <span className="absolute inset-x-0 bottom-0 h-[1.5px] bg-[#d4a259]" />
+                <span className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#ea4849]" />
               )}
             </button>
           )}
@@ -225,29 +233,47 @@ export function MenuBrowser({
                 data-chip={c.id}
                 onClick={() => (qr ? jumpQr(c.id) : setSelectedCat(c.id))}
                 className={cn(
-                  "relative shrink-0 pb-3 text-[13px] font-medium tracking-wide transition",
-                  isActive ? "text-[#f5efe6]" : "text-[#847a70] hover:text-[#d6cbc0]",
+                  "relative shrink-0 pb-3 text-[13px] font-semibold tracking-wide transition",
+                  qr
+                    ? isActive
+                      ? "text-[#910a21]"
+                      : "text-[#6a4b54] hover:text-[#1f0812]"
+                    : isActive
+                      ? "text-[#fcf5f3]"
+                      : "text-[#caa6b0] hover:text-[#fcf5f3]",
                   cnt === 0 && !isActive && "opacity-35",
                 )}
               >
                 {c.name}
                 {isActive && (
-                  <span className="absolute inset-x-0 bottom-0 h-[1.5px] bg-[#d4a259]" />
+                  <span className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#ea4849]" />
                 )}
               </button>
             );
           })}
         </div>
 
-        {/* Minimal Monochrome Search + Filter Toggles */}
+        {/* Search + Filter Toggles */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <label className="flex h-9 min-w-[200px] flex-1 items-center gap-2 border-b border-white/[0.1] px-1 transition focus-within:border-white/35 sm:max-w-xs">
-            <Search className="size-3.5 shrink-0 text-[#7c7268]" />
+          <label
+            className={cn(
+              "flex h-9 min-w-[200px] flex-1 items-center gap-2 border-b px-1 transition sm:max-w-xs",
+              qr
+                ? "border-[#e0c3ba] focus-within:border-[#910a21]"
+                : "border-white/[0.15] focus-within:border-[#ff8e83]",
+            )}
+          >
+            <Search className={cn("size-3.5 shrink-0", qr ? "text-[#7a535f]" : "text-[#caa6b0]")} />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search menu…"
-              className="min-w-0 flex-1 bg-transparent text-[13px] text-[#f5efe6] outline-none placeholder:text-[#6e655d]"
+              className={cn(
+                "min-w-0 flex-1 bg-transparent text-[13px] outline-none",
+                qr
+                  ? "text-[#1f0812] placeholder:text-[#8c6672]"
+                  : "text-[#fcf5f3] placeholder:text-[#b58e99]",
+              )}
             />
           </label>
 
@@ -265,10 +291,12 @@ export function MenuBrowser({
                   type="button"
                   onClick={() => setDietFilter(val)}
                   className={cn(
-                    "inline-flex h-7.5 items-center rounded-full border px-3 text-[12px] font-medium transition",
+                    "inline-flex h-7.5 items-center rounded-full border px-3 text-[12px] font-semibold transition",
                     on
-                      ? "border-[#f5efe6] bg-[#f5efe6] text-[#120e0c]"
-                      : "border-white/[0.1] bg-transparent text-[#9a9086] hover:border-white/25 hover:text-[#f5efe6]",
+                      ? "border-[#f6ebe8] bg-[#f6ebe8] text-[#240a16]"
+                      : qr
+                        ? "border-[#e0c3ba] bg-[#f6ebe8] text-[#6a4b54] hover:border-[#e64346]/45 hover:text-[#910a21]"
+                        : "border-white/[0.14] bg-white/[0.03] text-[#d5b6be] hover:border-white/30 hover:text-[#fcf5f3]",
                   )}
                 >
                   {lbl}
@@ -281,10 +309,10 @@ export function MenuBrowser({
                 type="button"
                 onClick={() => setChefOnly((v) => !v)}
                 className={cn(
-                  "inline-flex h-7.5 items-center rounded-full border px-3 text-[12px] font-medium transition",
+                  "inline-flex h-7.5 items-center rounded-full border px-3 text-[12px] font-semibold transition",
                   chefOnly
-                    ? "border-[#d4a259] bg-[#d4a259]/15 text-[#e6c288]"
-                    : "border-white/[0.1] bg-transparent text-[#9a9086] hover:border-white/25 hover:text-[#f5efe6]",
+                    ? "border-[#ea4849] bg-[#ea4849] text-white shadow-sm"
+                    : "border-white/[0.14] bg-white/[0.03] text-[#d5b6be] hover:border-[#ff8e83]/50 hover:text-[#fcf5f3]",
                 )}
               >
                 Chef&apos;s Picks
@@ -296,7 +324,10 @@ export function MenuBrowser({
                 type="button"
                 onClick={resetFilters}
                 aria-label="Reset filters"
-                className="inline-flex h-7.5 items-center gap-1 rounded-full px-2.5 text-[12px] font-medium text-[#9a9086] hover:text-[#f5efe6]"
+                className={cn(
+                  "inline-flex h-7.5 items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold transition",
+                  qr ? "text-[#910a21] hover:underline" : "text-[#ff8e83] hover:text-[#fcf5f3]",
+                )}
               >
                 <RotateCcw className="size-3" /> Reset
               </button>
@@ -313,9 +344,9 @@ export function MenuBrowser({
             if (!items.length) return null;
             return (
               <section key={c.id} id={`cat-${c.id}`} data-cat className="pt-8 first:pt-6">
-                <div className="mb-4 border-b border-white/[0.08] pb-3">
-                  <h2 className="font-display text-[26px] italic text-[#f5efe6]">{c.name}</h2>
-                  <p className="text-[12.5px] text-[#8d8277]">{c.note}</p>
+                <div className="mb-4 border-b border-[#e6cec7] pb-3">
+                  <h2 className="font-display text-[26px] italic text-[#1f0812]">{c.name}</h2>
+                  <p className="text-[12.5px] text-[#6a4b54]">{c.note}</p>
                 </div>
                 <ul className="space-y-3">
                   {items.map((m) => (
@@ -327,16 +358,16 @@ export function MenuBrowser({
           })}
         </div>
       ) : (
-        /* Clean, Minimal Fine-Dining Menu Folio (Web) */
+        /* Clean Fine-Dining Menu Folio (Web) */
         <div className="mt-8 pb-12">
-          {/* Understated Chef's Signatures Strip */}
+          {/* Chef's Signatures Strip */}
           {!hasActiveFilters && chefSignatures.length > 0 && (
-            <section className="mb-8 rounded-2xl border border-white/[0.08] bg-[#14110f] p-5 sm:p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/[0.07] pb-3">
-                <h2 className="font-display text-[21px] italic text-[#f5efe6]">
+            <section className="mb-8 rounded-[24px] border border-[#e8d2cc] bg-[#f6ebe8] p-5 shadow-[0_18px_40px_-24px_rgba(14,2,8,0.65)] sm:p-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e6cec7] pb-3">
+                <h2 className="font-display text-[21px] italic text-[#1f0812]">
                   Chef&apos;s Recommendations
                 </h2>
-                <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#847a70]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#910a21]">
                   House Signatures
                 </span>
               </div>
@@ -349,7 +380,7 @@ export function MenuBrowser({
                     onClick={() => setItem(m)}
                     className="group flex items-start gap-3 text-left transition"
                   >
-                    <div className="relative size-13 shrink-0 overflow-hidden rounded-full border border-white/[0.1] bg-[#1c1815]">
+                    <div className="relative size-13 shrink-0 overflow-hidden rounded-full border border-[#e4cac2] bg-[#f3ddd8] transition group-hover:border-[#e64346]/45">
                       {m.image ? (
                         <Image
                           src={m.image}
@@ -359,21 +390,21 @@ export function MenuBrowser({
                           className="object-cover transition duration-500 group-hover:scale-105"
                         />
                       ) : (
-                        <span className="grid h-full place-items-center text-sm font-medium text-[#a69b90]">
+                        <span className="grid h-full place-items-center text-sm font-medium text-[#6a4b54]">
                           {m.name[0]}
                         </span>
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="truncate text-[14px] font-semibold text-[#f5efe6] group-hover:text-[#d4a259]">
+                        <span className="truncate text-[14px] font-semibold text-[#1f0812] group-hover:text-[#910a21]">
                           {m.name}
                         </span>
-                        <span className="shrink-0 text-[13.5px] font-semibold text-[#d6cbc0] tnum">
+                        <span className="shrink-0 text-[13.5px] font-bold text-[#910a21] tnum">
                           {inr(m.price)}
                         </span>
                       </div>
-                      <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-[#8d8277]">
+                      <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-[#6a4b54]">
                         {m.description}
                       </p>
                     </div>
@@ -383,8 +414,8 @@ export function MenuBrowser({
             </section>
           )}
 
-          {/* Main Minimal Matte Menu Sheet */}
-          <div className="rounded-2xl border border-white/[0.08] bg-[#13100e] px-5 py-7 sm:px-10 sm:py-11">
+          {/* Main Matte Warm Blush-Peach Menu Sheet */}
+          <div className="rounded-[26px] border border-[#e8d2cc] bg-[#f6ebe8] px-5 py-7 shadow-[0_22px_50px_-24px_rgba(14,2,8,0.75)] sm:px-10 sm:py-11">
             {visibleCategories.map((c, catIdx) => {
               const items = baseFiltered.filter((m) => m.category === c.id);
               if (!items.length) return null;
@@ -394,18 +425,18 @@ export function MenuBrowser({
                   key={c.id}
                   id={`cat-${c.id}`}
                   data-cat
-                  className="border-b border-white/[0.07] py-9 first:pt-1 last:border-b-0 last:pb-2"
+                  className="border-b border-[#e6cec7] py-9 first:pt-1 last:border-b-0 last:pb-2"
                 >
-                  {/* Simple Course Heading */}
+                  {/* Course Heading */}
                   <div className="mb-7 flex flex-col items-center text-center sm:mb-8">
-                    <span className="font-mono text-[11px] tracking-[0.22em] text-[#7c7268]">
+                    <span className="font-mono text-[11px] font-semibold tracking-[0.22em] text-[#910a21]">
                       {num}
                     </span>
-                    <h2 className="mt-1 font-display text-[28px] italic leading-tight text-[#f5efe6] sm:text-[34px]">
+                    <h2 className="mt-1 font-display text-[28px] italic leading-tight text-[#1f0812] sm:text-[34px]">
                       {c.name}
                     </h2>
-                    <p className="mt-1 max-w-md text-[13px] text-[#847a70]">{c.note}</p>
-                    <span className="mt-3.5 h-px w-10 bg-[#d4a259]/50" />
+                    <p className="mt-1 max-w-md text-[13px] text-[#6a4b54]">{c.note}</p>
+                    <span className="mt-3.5 h-px w-10 bg-[#e64346]/50" />
                   </div>
 
                   {/* Clean 2-Column Dish List */}
@@ -423,9 +454,9 @@ export function MenuBrowser({
                           <button
                             type="button"
                             onClick={() => setItem(m)}
-                            className="group -mx-2 flex w-full items-start gap-3.5 rounded-xl p-2 text-left transition hover:bg-white/[0.025]"
+                            className="group -mx-2 flex w-full items-start gap-3.5 rounded-xl p-2 text-left transition hover:bg-[#efe0db]/75"
                           >
-                            <div className="relative mt-0.5 size-14 shrink-0 overflow-hidden rounded-full border border-white/[0.08] bg-[#1c1815] transition group-hover:border-white/25">
+                            <div className="relative mt-0.5 size-14 shrink-0 overflow-hidden rounded-full border border-[#e6cec7] bg-[#f3ddd8] transition group-hover:border-[#e64346]/45">
                               {m.image ? (
                                 <Image
                                   src={m.image}
@@ -435,7 +466,7 @@ export function MenuBrowser({
                                   className="object-cover transition duration-500 group-hover:scale-105"
                                 />
                               ) : (
-                                <span className="grid h-full place-items-center font-display text-lg italic text-[#9a9086]">
+                                <span className="grid h-full place-items-center font-display text-lg italic text-[#6a4b54]">
                                   {m.name[0]}
                                 </span>
                               )}
@@ -444,24 +475,24 @@ export function MenuBrowser({
                             <div className="min-w-0 flex-1">
                               <div className="flex items-baseline gap-2">
                                 <DietMark diet={m.diet} className="relative top-[1px]" />
-                                <h3 className="text-[15.5px] font-semibold tracking-[-0.01em] text-[#f5efe6] transition group-hover:text-[#d4a259]">
+                                <h3 className="text-[15.5px] font-semibold tracking-[-0.01em] text-[#1f0812] transition group-hover:text-[#910a21]">
                                   {m.name}
                                 </h3>
                                 <span
                                   aria-hidden="true"
-                                  className="mb-1 hidden flex-1 border-b border-dotted border-white/[0.12] sm:block"
+                                  className="mb-1 hidden flex-1 border-b border-dotted border-[#dfc1b8] sm:block"
                                 />
-                                <span className="ml-auto shrink-0 text-[15px] font-semibold text-[#e6ddd2] tnum sm:ml-0">
+                                <span className="ml-auto shrink-0 text-[15px] font-bold text-[#910a21] tnum sm:ml-0">
                                   {inr(m.price)}
                                 </span>
                               </div>
 
-                              <p className="mt-1 text-[13px] leading-relaxed text-[#8d8277]">
+                              <p className="mt-1 text-[13px] leading-relaxed text-[#6a4b54]">
                                 {m.description}
                               </p>
 
-                              <p className="mt-1.5 text-[11px] text-[#6e655d]">
-                                {tagLabel && <span className="text-[#d4a259]">{tagLabel} · </span>}
+                              <p className="mt-1.5 text-[11px] text-[#7a535f]">
+                                {tagLabel && <span className="font-semibold text-[#910a21]">{tagLabel} · </span>}
                                 {m.tags?.includes("spicy") && <span>Spiced · </span>}
                                 {m.prep} min · {m.station}
                               </p>
@@ -477,16 +508,16 @@ export function MenuBrowser({
 
             {totalVisibleCount === 0 && (
               <div className="py-16 text-center">
-                <p className="font-display text-[24px] italic text-[#f5efe6]">
+                <p className="font-display text-[24px] italic text-[#1f0812]">
                   No dishes match your selection.
                 </p>
-                <p className="mt-1.5 text-[13px] text-[#8d8277]">
+                <p className="mt-1.5 text-[13px] text-[#6a4b54]">
                   Clear your search or dietary filter to see the complete menu.
                 </p>
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-5 rounded-full bg-[#f5efe6] px-5 py-2 text-[12.5px] font-semibold text-[#120e0c]"
+                  className="mt-5 rounded-full bg-gradient-to-r from-[#ea4849] to-[#de3740] px-5 py-2 text-[12.5px] font-extrabold text-white shadow-sm transition hover:brightness-105"
                 >
                   View Full Menu
                 </button>
@@ -494,8 +525,8 @@ export function MenuBrowser({
             )}
 
             {totalVisibleCount > 0 && (
-              <footer className="mt-8 border-t border-white/[0.07] pt-6 text-center">
-                <p className="text-[12px] text-[#7c7268]">
+              <footer className="mt-8 border-t border-[#e6cec7] pt-6 text-center">
+                <p className="text-[12px] text-[#7a535f]">
                   Prices in INR · Applicable GST extra · Please inform your server of any allergies or spice preferences.
                 </p>
               </footer>
@@ -509,15 +540,15 @@ export function MenuBrowser({
         <div className="fixed inset-x-4 bottom-[calc(72px+env(safe-area-inset-bottom))] z-40 mx-auto max-w-[456px]">
           <button
             onClick={onOpenCart}
-            className="flex h-15 w-full items-center justify-between rounded-full border border-white/15 bg-[#1a1513] pl-5 pr-2 text-white shadow-[0_20px_44px_-12px_rgba(0,0,0,0.75)]"
+            className="flex h-15 w-full items-center justify-between rounded-full border border-white/15 bg-[#320b1b] pl-5 pr-2 text-white shadow-[0_20px_44px_-12px_rgba(31,8,18,0.65)]"
           >
             <span className="text-left">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#d4a259]">
+              <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#ff8e83]">
                 {totals.count} item{totals.count > 1 ? "s" : ""}
               </span>
               <span className="text-[16px] font-bold tnum">{inr(totals.subtotal)}</span>
             </span>
-            <span className="inline-flex h-11 items-center rounded-full bg-[#f5efe6] px-5 text-[13px] font-bold text-[#120e0c]">
+            <span className="inline-flex h-11 items-center rounded-full bg-gradient-to-r from-[#ea4849] to-[#de3740] px-5 text-[13px] font-bold text-white">
               Review order
             </span>
           </button>
@@ -546,7 +577,7 @@ export function MenuBrowser({
                 <Link
                   href="/visit"
                   onClick={() => setItem(null)}
-                  className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-[#f5efe6] px-5 text-[13.5px] font-semibold text-[#120e0c] transition hover:bg-white"
+                  className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ea4849] to-[#de3740] px-5 text-[13.5px] font-bold text-white shadow-sm transition hover:brightness-105"
                 >
                   <MapPin className="size-4" />
                   Visit &amp; Directions
@@ -554,7 +585,7 @@ export function MenuBrowser({
                 <button
                   type="button"
                   onClick={() => setItem(null)}
-                  className="inline-flex h-10 items-center justify-center rounded-full border border-white/15 px-5 text-[13px] font-medium text-[#d6cbc0] hover:border-white/30 hover:text-[#f5efe6]"
+                  className="inline-flex h-10 items-center justify-center rounded-full border border-[#e0c3ba] bg-[#fcf6f4] px-5 text-[13px] font-semibold text-[#4c2734] transition hover:border-[#e64346]/45 hover:text-[#910a21]"
                 >
                   Close
                 </button>
@@ -565,18 +596,18 @@ export function MenuBrowser({
           {item && dishMeta && (
             <div className="space-y-5 p-5 sm:p-6">
               {item.image && (
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#1a1613]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#200a17]">
                   <Image src={item.image} alt={item.name} fill sizes="560px" className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                    <span className="rounded-full border border-white/15 bg-[#120f0d]/85 px-3 py-1 text-[11px] font-medium text-[#e6ddd2] backdrop-blur-md">
+                    <span className="rounded-full border border-white/20 bg-[#200a17]/85 px-3 py-1 text-[11px] font-semibold text-[#ff8e83] backdrop-blur-md">
                       {item.tags?.includes("chef")
                         ? "Chef's Pick"
                         : item.tags?.includes("bestseller")
                           ? "House Favourite"
                           : `${item.station} Kitchen`}
                     </span>
-                    <span className="rounded-full border border-white/15 bg-[#120f0d]/85 px-3.5 py-1 text-[15px] font-semibold text-[#f5efe6] backdrop-blur-md tnum">
+                    <span className="rounded-full border border-white/20 bg-[#200a17]/85 px-3.5 py-1 text-[15px] font-bold text-[#fcf5f3] backdrop-blur-md tnum">
                       {inr(item.price)}
                     </span>
                   </div>
@@ -590,11 +621,11 @@ export function MenuBrowser({
                   { icon: Flame, label: "Spice", val: dishMeta.spiceLevel },
                   { icon: Utensils, label: "Energy", val: dishMeta.calories },
                 ].map((stat) => (
-                  <div key={stat.label} className="rounded-xl border border-white/[0.08] bg-[#120f0d] p-3">
-                    <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#7c7268]">
-                      <stat.icon className="size-3 text-[#a69b90]" /> {stat.label}
+                  <div key={stat.label} className="rounded-xl border border-[#e6cec7] bg-[#fcf6f4] p-3">
+                    <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#7a535f]">
+                      <stat.icon className="size-3 text-[#d94e4a]" /> {stat.label}
                     </p>
-                    <p className="mt-1 text-[12.5px] font-semibold text-[#f5efe6]">{stat.val}</p>
+                    <p className="mt-1 text-[12.5px] font-semibold text-[#1f0812]">{stat.val}</p>
                   </div>
                 ))}
               </div>
@@ -602,26 +633,26 @@ export function MenuBrowser({
               <div>
                 <div className="flex items-center gap-2">
                   <DietMark diet={item.diet} />
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9a9086]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6a4b54]">
                     Tasting Notes
                   </p>
                 </div>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#d6cbc0]">{item.description}</p>
-                <p className="mt-2.5 flex items-start gap-2 rounded-xl border border-white/[0.07] bg-[#120f0d] p-3 text-[12.5px] leading-relaxed text-[#a69b90]">
-                  <ChefHat className="mt-0.5 size-4 shrink-0 text-[#d4a259]" />
+                <p className="mt-2 text-[14px] leading-relaxed text-[#4c2734]">{item.description}</p>
+                <p className="mt-2.5 flex items-start gap-2 rounded-xl border border-[#e6cec7] bg-[#fcf6f4] p-3 text-[12.5px] leading-relaxed text-[#6a4b54]">
+                  <ChefHat className="mt-0.5 size-4 shrink-0 text-[#d94e4a]" />
                   <span>{dishMeta.craftNote}</span>
                 </p>
               </div>
 
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7c7268]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7a535f]">
                   Key Ingredients
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {dishMeta.ingredients.map((ing) => (
                     <span
                       key={ing}
-                      className="rounded-full border border-white/[0.08] bg-[#120f0d] px-3 py-1 text-[12px] capitalize text-[#c4b9ae]"
+                      className="rounded-full border border-[#e6cec7] bg-[#fcf6f4] px-3 py-1 text-[12px] capitalize text-[#4c2734]"
                     >
                       {ing}
                     </span>
@@ -630,17 +661,17 @@ export function MenuBrowser({
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-white/[0.08] bg-[#120f0d] p-3.5">
-                  <p className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#9a9086]">
-                    <Wine className="size-3.5 text-[#d4a259]" /> Suggested Pairing
+                <div className="rounded-xl border border-[#e6cec7] bg-[#fcf6f4] p-3.5">
+                  <p className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#6a4b54]">
+                    <Wine className="size-3.5 text-[#d94e4a]" /> Suggested Pairing
                   </p>
-                  <p className="mt-1 text-[13px] font-medium text-[#f5efe6]">{dishMeta.pairing}</p>
+                  <p className="mt-1 text-[13px] font-medium text-[#1f0812]">{dishMeta.pairing}</p>
                 </div>
-                <div className="rounded-xl border border-white/[0.08] bg-[#120f0d] p-3.5">
-                  <p className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#9a9086]">
-                    <AlertCircle className="size-3.5 text-[#9a9086]" /> Allergens
+                <div className="rounded-xl border border-[#e6cec7] bg-[#fcf6f4] p-3.5">
+                  <p className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#6a4b54]">
+                    <AlertCircle className="size-3.5 text-[#6a4b54]" /> Allergens
                   </p>
-                  <p className="mt-1 text-[13px] font-medium text-[#f5efe6]">{dishMeta.allergens.join(" · ")}</p>
+                  <p className="mt-1 text-[13px] font-medium text-[#1f0812]">{dishMeta.allergens.join(" · ")}</p>
                 </div>
               </div>
             </div>
@@ -653,42 +684,42 @@ export function MenuBrowser({
 
 function QrDishRow({ m, qty, onOpen }: { m: MenuItem; qty: number; onOpen: () => void }) {
   return (
-    <li className="group flex gap-4 rounded-2xl border border-white/[0.08] bg-[#161210] p-4 transition hover:border-white/20 sm:gap-5 sm:p-5">
+    <li className="group flex gap-4 rounded-2xl border border-[#e6cec7] bg-[#f6ebe8] p-4 transition hover:border-[#d8b7ad] sm:gap-5 sm:p-5">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <DietMark diet={m.diet} />
           {m.tags?.includes("chef") && (
-            <span className="text-[11px] font-medium text-[#d4a259]">Chef&apos;s pick</span>
+            <span className="text-[11px] font-semibold text-[#910a21]">Chef&apos;s pick</span>
           )}
           {m.tags?.includes("bestseller") && !m.tags?.includes("chef") && (
-            <span className="text-[11px] font-medium text-[#a69b90]">House favourite</span>
+            <span className="text-[11px] font-semibold text-[#6a4b54]">House favourite</span>
           )}
         </div>
 
         <button onClick={onOpen} className="mt-1.5 block text-left">
-          <h3 className="text-[16px] font-semibold tracking-[-0.01em] text-[#f5efe6] group-hover:text-[#d4a259]">
+          <h3 className="text-[16px] font-semibold tracking-[-0.01em] text-[#1f0812] group-hover:text-[#910a21]">
             {m.name}
           </h3>
         </button>
 
         <p className="mt-1 flex flex-wrap items-baseline gap-x-2.5 text-[14.5px]">
-          <span className="font-semibold text-[#f5efe6] tnum">{inr(m.price)}</span>
-          <span className="text-[12px] text-[#7c7268]">{m.prep} min</span>
+          <span className="font-semibold text-[#910a21] tnum">{inr(m.price)}</span>
+          <span className="text-[12px] text-[#7a535f]">{m.prep} min</span>
         </p>
 
-        <p className="mt-1.5 line-clamp-2 max-w-lg text-[13px] leading-relaxed text-[#8d8277]">{m.description}</p>
+        <p className="mt-1.5 line-clamp-2 max-w-lg text-[13px] leading-relaxed text-[#6a4b54]">{m.description}</p>
       </div>
 
       <div className="relative w-26 shrink-0">
         <button
           onClick={onOpen}
-          className="relative block aspect-square w-full overflow-hidden rounded-xl bg-[#1f1a16]"
+          className="relative block aspect-square w-full overflow-hidden rounded-xl bg-[#f3e2dd]"
           aria-label={`Open ${m.name}`}
         >
           {m.image ? (
             <Image src={m.image} alt={m.name} fill sizes="104px" className="object-cover" />
           ) : (
-            <span className="grid h-full place-items-center bg-[#1c1815] text-xl font-medium text-[#9a9086]">
+            <span className="grid h-full place-items-center bg-[#f3ddd8] text-xl font-medium text-[#6a4b54]">
               {m.name[0]}
             </span>
           )}
@@ -698,8 +729,8 @@ function QrDishRow({ m, qty, onOpen }: { m: MenuItem; qty: number; onOpen: () =>
           className={cn(
             "absolute -bottom-2.5 left-1/2 flex h-8 -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[12px] font-semibold shadow-md transition",
             qty > 0
-              ? "bg-[#f5efe6] text-[#120e0c]"
-              : "border border-white/20 bg-[#161210] text-[#f5efe6] hover:bg-[#f5efe6] hover:text-[#120e0c]",
+              ? "bg-[#e64346] text-white"
+              : "border border-[#d8b7ad] bg-[#fcf6f4] text-[#910a21] hover:border-[#e64346] hover:bg-[#e64346] hover:text-white",
           )}
         >
           {qty > 0 ? `${qty} added` : <><Plus className="size-3.5" /> Add</>}

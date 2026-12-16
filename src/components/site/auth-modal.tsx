@@ -60,14 +60,14 @@ export function AuthModal() {
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 24, opacity: 0, scale: 0.98 }}
             transition={{ type: "spring", damping: 30, stiffness: 340 }}
-            className="relative grid max-h-[94dvh] w-full max-w-[900px] grid-cols-1 overflow-hidden rounded-t-3xl border border-white/[0.1] bg-[#161210] text-[#faf3ea] shadow-2xl sm:rounded-3xl md:grid-cols-[0.85fr_1.15fr]"
+            className="relative grid max-h-[94dvh] w-full max-w-[900px] grid-cols-1 overflow-hidden rounded-t-3xl border border-[#e4cac2] bg-[#f6ebe8] text-[#1f0812] shadow-2xl sm:rounded-3xl md:grid-cols-[0.85fr_1.15fr]"
           >
             <Aside reason={reason} />
-            <div className="thin-scroll relative min-h-0 overflow-y-auto bg-[#161210]">
+            <div className="thin-scroll relative min-h-0 overflow-y-auto bg-[#f6ebe8]">
               <button
                 onClick={close}
                 aria-label="Close"
-                className="absolute right-4 top-4 z-10 grid size-9 place-items-center rounded-full border border-white/[0.12] bg-[#1e1815] text-[#faf3ea] transition hover:bg-[#f5a623] hover:text-[#140e0a]"
+                className="absolute right-4 top-4 z-10 grid size-9 place-items-center rounded-full border border-[#dfc1b8] bg-[#f3ddd8] text-[#1f0812] transition hover:bg-[#e64346] hover:text-white"
               >
                 <X className="size-4" />
               </button>
@@ -84,42 +84,42 @@ function Aside({ reason }: { reason?: string }) {
   return (
     <>
       {/* Mobile strip */}
-      <div className="flex items-center gap-3 border-b border-white/[0.08] bg-[#120d0c] px-5 py-4 pr-16 text-[#faf3ea] md:hidden">
-        <Wordmark className="text-[24px] text-[#faf3ea]" />
-        {reason && <p className="text-[13px] text-[#d6cbc0]">Sign in {reason}.</p>}
+      <div className="flex items-center gap-3 border-b border-[#e6cec7] bg-[#120d0c] px-5 py-4 pr-16 text-[#1f0812] md:hidden">
+        <Wordmark className="text-[24px] text-[#1f0812]" />
+        {reason && <p className="text-[13px] text-[#4c2734]">Sign in {reason}.</p>}
       </div>
       {/* Desktop panel */}
       <div
-        className="relative hidden flex-col border-r border-white/[0.08] bg-[#120d0c] text-[#faf3ea] md:flex"
+        className="relative hidden flex-col border-r border-[#e6cec7] bg-[#120d0c] text-[#1f0812] md:flex"
         style={{
-          backgroundImage: "radial-gradient(80% 60% at 20% 0%, rgba(91,38,153,0.28), transparent 65%)",
+          backgroundImage: "radial-gradient(80% 60% at 20% 0%, rgba(222,55,64,0.28), transparent 65%)",
         }}
       >
         <div className="relative h-56 overflow-hidden">
           <Image src="/img/thalassery-biryani.jpg" alt="" fill sizes="400px" className="object-cover opacity-85" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#120d0c] via-transparent to-transparent" />
-          <span className="absolute left-4 top-4 rounded-full border border-[#f5a623]/30 bg-[#140e0a]/80 px-3 py-1 text-[10.5px] font-bold text-[#f5a623] backdrop-blur-md">
+          <span className="absolute left-4 top-4 rounded-full border border-[#e64346]/30 bg-[#140e0a]/80 px-3 py-1 text-[10.5px] font-bold text-[#910a21] backdrop-blur-md">
             Members dine first
           </span>
         </div>
         <div className="flex flex-1 flex-col p-7">
-          <Wordmark className="text-[38px] text-[#faf3ea]" />
-          {reason && <p className="mt-3 text-[13.5px] font-semibold text-[#f5a623]">Sign in {reason}</p>}
-          <ul className="mt-6 space-y-3.5 text-[14px] text-[#d6cbc0]">
+          <Wordmark className="text-[38px] text-[#1f0812]" />
+          {reason && <p className="mt-3 text-[13.5px] font-semibold text-[#910a21]">Sign in {reason}</p>}
+          <ul className="mt-6 space-y-3.5 text-[14px] text-[#4c2734]">
             {[
               "Order home and follow your rider in real time.",
               "Book tables — we remember your preferred room and allergies.",
               "Earn 5% back as Pearl points on every bill.",
             ].map((t) => (
               <li key={t} className="flex items-start gap-3">
-                <span className="mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-full bg-[#f5a623] text-[#140e0a]">
+                <span className="mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-full bg-[#e64346] text-white">
                   <Check className="size-3" strokeWidth={3} />
                 </span>
                 {t}
               </li>
             ))}
           </ul>
-          <p className="mt-auto pt-8 text-[11.5px] text-[#7c7268]">
+          <p className="mt-auto pt-8 text-[11.5px] text-[#7a535f]">
             Demo mode — no real account is created and no SMS is sent.
           </p>
         </div>
@@ -206,11 +206,11 @@ function Body({ initialMode, onDone }: { initialMode: "signin" | "register"; rea
     return (
       <div className="grid min-h-[420px] place-items-center p-8 text-center">
         <div>
-          <span className="mx-auto grid size-15 place-items-center rounded-2xl bg-[#0f2920] text-[#34d399] shadow-lg">
+          <span className="mx-auto grid size-15 place-items-center rounded-2xl bg-[#dcfce7] text-[#15803d] shadow-lg">
             <Check className="size-7" strokeWidth={3} />
           </span>
-          <p className="mt-5 text-[30px] font-extrabold tracking-[-0.03em] text-[#faf3ea]">You&apos;re in.</p>
-          <p className="mt-1 text-[14.5px] text-[#a69b90]">Taking you back to where you were…</p>
+          <p className="mt-5 text-[30px] font-extrabold tracking-[-0.03em] text-[#1f0812]">You&apos;re in.</p>
+          <p className="mt-1 text-[14.5px] text-[#6a4b54]">Taking you back to where you were…</p>
         </div>
       </div>
     );
@@ -224,15 +224,15 @@ function Body({ initialMode, onDone }: { initialMode: "signin" | "register"; rea
             setStage("form");
             setErr("");
           }}
-          className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#a69b90] hover:text-[#faf3ea]"
+          className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#6a4b54] hover:text-[#1f0812]"
         >
           <ArrowLeft className="size-3.5" /> Change number
         </button>
-        <h2 className="mt-4 text-[30px] font-extrabold tracking-[-0.035em] text-[#faf3ea] sm:text-[36px]">
+        <h2 className="mt-4 text-[30px] font-extrabold tracking-[-0.035em] text-[#1f0812] sm:text-[36px]">
           Check your phone.
         </h2>
-        <p className="mt-2 text-[14.5px] text-[#a69b90]">
-          We sent a 4-digit code to <strong className="text-[#faf3ea]">+91 {phone}</strong> by SMS and WhatsApp.
+        <p className="mt-2 text-[14.5px] text-[#6a4b54]">
+          We sent a 4-digit code to <strong className="text-[#1f0812]">+91 {phone}</strong> by SMS and WhatsApp.
         </p>
         <div className="mt-7 flex gap-3">
           {code.map((d, i) => (
@@ -250,25 +250,25 @@ function Body({ initialMode, onDone }: { initialMode: "signin" | "register"; rea
               inputMode="numeric"
               autoFocus={i === 0}
               aria-label={`Digit ${i + 1}`}
-              className="h-18 w-16 rounded-2xl border border-white/[0.14] bg-[#120e0c] text-center text-[30px] font-extrabold text-[#faf3ea] outline-none transition focus:border-[#f5a623] focus:ring-4 focus:ring-[#f5a623]/20 sm:w-18"
+              className="h-18 w-16 rounded-2xl border border-white/[0.14] bg-[#fcf6f4] text-center text-[30px] font-extrabold text-[#1f0812] outline-none transition focus:border-[#e64346] focus:ring-4 focus:ring-[#e64346]/20 sm:w-18"
             />
           ))}
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px]">
-          <span className="text-[#a69b90]">
+          <span className="text-[#6a4b54]">
             Demo code:{" "}
             <button
-              className="rounded-full border border-[#f5a623]/30 bg-[#291e12] px-2.5 py-0.5 font-mono font-bold text-[#f5a623]"
+              className="rounded-full border border-[#e64346]/30 bg-[#f3ddd8] px-2.5 py-0.5 font-mono font-bold text-[#910a21]"
               onClick={() => setCode(DEMO_CODE.split(""))}
             >
               {DEMO_CODE}
             </button>
           </span>
-          <button className="font-medium text-[#9a8f85] hover:text-[#faf3ea]" onClick={() => toast("Code sent again")}>
+          <button className="font-medium text-[#6a4b54] hover:text-[#1f0812]" onClick={() => toast("Code sent again")}>
             Resend in 0:28
           </button>
         </div>
-        {err && <p className="mt-4 rounded-xl border border-[#f87171]/30 bg-[#2c1414] px-3.5 py-2.5 text-[13px] font-medium text-[#fca5a5]">{err}</p>}
+        {err && <p className="mt-4 rounded-xl border border-[#f87171]/30 bg-[#ffe4e6] px-3.5 py-2.5 text-[13px] font-medium text-[#fca5a5]">{err}</p>}
         <SignButton tone="red" className="mt-7 w-full" onClick={verify} disabled={busy || code.some((c) => !c)}>
           {busy ? <Loader2 className="size-4 animate-spin" /> : mode === "register" ? "Verify & create account" : "Verify & sign in"}
         </SignButton>
@@ -278,7 +278,7 @@ function Body({ initialMode, onDone }: { initialMode: "signin" | "register"; rea
 
   return (
     <form onSubmit={submit} className="p-6 pt-8 sm:p-10" noValidate>
-      <div className="mr-12 grid grid-cols-2 gap-1 rounded-full border border-white/[0.08] bg-[#120e0c] p-1">
+      <div className="mr-12 grid grid-cols-2 gap-1 rounded-full border border-[#e6cec7] bg-[#fcf6f4] p-1">
         {(["signin", "register"] as const).map((m) => (
           <button
             key={m}
@@ -289,7 +289,7 @@ function Body({ initialMode, onDone }: { initialMode: "signin" | "register"; rea
             }}
             className={cn(
               "rounded-full py-2 text-[13px] font-bold transition",
-              mode === m ? "bg-[#f5a623] text-[#140e0a] shadow-sm" : "text-[#a69b90] hover:text-[#faf3ea]",
+              mode === m ? "bg-[#e64346] text-white shadow-sm" : "text-[#6a4b54] hover:text-[#1f0812]",
             )}
           >
             {m === "signin" ? "Sign in" : "Create account"}
@@ -297,17 +297,17 @@ function Body({ initialMode, onDone }: { initialMode: "signin" | "register"; rea
         ))}
       </div>
 
-      <h2 className="mt-7 text-[30px] font-extrabold tracking-[-0.035em] text-[#faf3ea] sm:text-[34px]">
+      <h2 className="mt-7 text-[30px] font-extrabold tracking-[-0.035em] text-[#1f0812] sm:text-[34px]">
         {mode === "signin" ? "Good to see you." : "Pull up a chair."}
       </h2>
-      <p className="mt-1.5 text-[14.5px] text-[#a69b90]">
+      <p className="mt-1.5 text-[14.5px] text-[#6a4b54]">
         {mode === "signin"
           ? "Sign in to order, book tables, and collect Pearl points."
           : "One account for online orders, reservations, and member perks."}
       </p>
 
       {mode === "signin" && (
-        <div className="mt-6 flex gap-5 border-b border-white/[0.08] text-[13.5px]">
+        <div className="mt-6 flex gap-5 border-b border-[#e6cec7] text-[13.5px]">
           {(["phone", "email"] as const).map((m) => (
             <button
               key={m}
@@ -318,7 +318,7 @@ function Body({ initialMode, onDone }: { initialMode: "signin" | "register"; rea
               }}
               className={cn(
                 "-mb-px border-b-2 pb-2.5 font-semibold transition",
-                method === m ? "border-[#f5a623] text-[#faf3ea]" : "border-transparent text-[#9a8f85]",
+                method === m ? "border-[#e64346] text-[#1f0812]" : "border-transparent text-[#6a4b54]",
               )}
             >
               {m === "phone" ? "Mobile number" : "Email & password"}
@@ -336,7 +336,7 @@ function Body({ initialMode, onDone }: { initialMode: "signin" | "register"; rea
         {(mode === "register" || method === "phone") && (
           <Field label="Mobile number">
             <div className="flex">
-              <span className="grid h-12 shrink-0 place-items-center rounded-l-xl border border-r-0 border-white/[0.12] bg-[#1f1916] px-3.5 text-[14.5px] font-semibold text-[#d6cbc0]">
+              <span className="grid h-12 shrink-0 place-items-center rounded-l-xl border border-r-0 border-[#dfc1b8] bg-[#1f1916] px-3.5 text-[14.5px] font-semibold text-[#4c2734]">
                 +91
               </span>
               <input
@@ -361,7 +361,7 @@ function Body({ initialMode, onDone }: { initialMode: "signin" | "register"; rea
               mode === "signin" ? (
                 <button
                   type="button"
-                  className="text-[12px] font-semibold text-[#f5a623] underline"
+                  className="text-[12px] font-semibold text-[#910a21] underline"
                   onClick={() => toast("Reset link sent", { description: email })}
                 >
                   Forgot?
@@ -380,7 +380,7 @@ function Body({ initialMode, onDone }: { initialMode: "signin" | "register"; rea
               <button
                 type="button"
                 onClick={() => setShow((v) => !v)}
-                className="absolute right-0 top-0 grid h-12 w-12 place-items-center text-[#9a8f85] hover:text-[#faf3ea]"
+                className="absolute right-0 top-0 grid h-12 w-12 place-items-center text-[#6a4b54] hover:text-[#1f0812]"
                 aria-label={show ? "Hide password" : "Show password"}
               >
                 {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -389,7 +389,7 @@ function Body({ initialMode, onDone }: { initialMode: "signin" | "register"; rea
           </Field>
         )}
         {mode === "register" && (
-          <label className="flex cursor-pointer items-start gap-3 text-[13px] text-[#a69b90]">
+          <label className="flex cursor-pointer items-start gap-3 text-[13px] text-[#6a4b54]">
             <button
               type="button"
               role="checkbox"
@@ -397,7 +397,7 @@ function Body({ initialMode, onDone }: { initialMode: "signin" | "register"; rea
               onClick={() => setAgree((v) => !v)}
               className={cn(
                 "mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border",
-                agree ? "border-[#f5a623] bg-[#f5a623] text-[#140e0a]" : "border-white/25 bg-[#120e0c]",
+                agree ? "border-[#e64346] bg-[#e64346] text-white" : "border-white/25 bg-[#fcf6f4]",
               )}
             >
               {agree && <Check className="size-3.5" strokeWidth={3} />}
@@ -407,7 +407,7 @@ function Body({ initialMode, onDone }: { initialMode: "signin" | "register"; rea
         )}
       </div>
 
-      {err && <p className="mt-4 rounded-xl border border-[#f87171]/30 bg-[#2c1414] px-3.5 py-2.5 text-[13px] font-medium text-[#fca5a5]">{err}</p>}
+      {err && <p className="mt-4 rounded-xl border border-[#f87171]/30 bg-[#ffe4e6] px-3.5 py-2.5 text-[13px] font-medium text-[#fca5a5]">{err}</p>}
 
       <SignButton tone="red" type="submit" className="mt-7 w-full" disabled={busy}>
         {busy ? (
@@ -421,11 +421,11 @@ function Body({ initialMode, onDone }: { initialMode: "signin" | "register"; rea
         )}
       </SignButton>
 
-      <p className="mt-5 text-center text-[13.5px] text-[#a69b90]">
+      <p className="mt-5 text-center text-[13.5px] text-[#6a4b54]">
         {mode === "signin" ? "New to Demo Restaurant? " : "Already have an account? "}
         <button
           type="button"
-          className="font-bold text-[#faf3ea] underline decoration-[#f5a623] underline-offset-4"
+          className="font-bold text-[#1f0812] underline decoration-[#e64346] underline-offset-4"
           onClick={() => {
             setMode(mode === "signin" ? "register" : "signin");
             setErr("");
@@ -441,7 +441,7 @@ function Body({ initialMode, onDone }: { initialMode: "signin" | "register"; rea
 function Field({ label, aside, children }: { label: string; aside?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div>
-      <span className="mb-1.5 flex items-baseline justify-between text-[12.5px] font-semibold text-[#d6cbc0]">
+      <span className="mb-1.5 flex items-baseline justify-between text-[12.5px] font-semibold text-[#4c2734]">
         {label}
         {aside}
       </span>

@@ -23,12 +23,12 @@ export function Button({ variant = "primary", size = "md", className, ...props }
         size === "md" && "h-10 px-4.5 text-sm",
         size === "lg" && "h-12 px-6 text-[15px]",
         size === "icon" && "size-9",
-        variant === "primary" && "bg-turmeric font-semibold text-[#140e0a] hover:bg-turmeric-2",
+        variant === "primary" && "bg-[#e64346] font-semibold text-white hover:bg-[#de3740]",
         variant === "secondary" && "bg-paper-2 text-ink hover:bg-paper-3",
-        variant === "outline" && "border border-line bg-bone text-ink hover:border-turmeric/50 hover:bg-paper-2",
+        variant === "outline" && "border border-line bg-bone text-ink hover:border-[#e64346]/60 hover:bg-paper-2",
         variant === "ghost" && "text-ink-2 hover:bg-paper-2",
         variant === "accent" && "bg-neela text-white hover:bg-neela-3",
-        variant === "danger" && "bg-chili text-[#140e0a] hover:bg-chili/90",
+        variant === "danger" && "bg-[#dc2626] text-white hover:bg-[#b91c1c]",
         className,
       )}
     />
@@ -43,7 +43,7 @@ const tones = {
   amber: "bg-turmeric-soft text-amber-ink",
   red: "bg-chili-soft text-chili",
   blue: "bg-sky-soft text-sky",
-  ink: "bg-turmeric text-[#140e0a]",
+  ink: "bg-turmeric text-white",
   outline: "border border-line text-ink-3",
 } as const;
 export type Tone = keyof typeof tones;
@@ -79,9 +79,9 @@ export function StatusPill({ status, className }: { status: string; className?: 
 }
 
 export function DietMark({ diet, className }: { diet: Diet; className?: string }) {
-  const color = diet === "veg" ? "border-[#34d399] text-[#34d399]" : diet === "egg" ? "border-[#f5a623] text-[#f5a623]" : "border-[#ef4444] text-[#ef4444]";
+  const color = diet === "veg" ? "border-[#15803d] text-[#15803d]" : diet === "egg" ? "border-[#d97706] text-[#d97706]" : "border-[#dc2626] text-[#dc2626]";
   return (
-    <span title={diet === "veg" ? "Vegetarian" : diet === "egg" ? "Contains egg" : "Non-vegetarian"} className={cn("inline-grid size-3.5 shrink-0 place-items-center rounded-[3px] border-[1.5px] bg-[#161210]", color, className)}>
+    <span title={diet === "veg" ? "Vegetarian" : diet === "egg" ? "Contains egg" : "Non-vegetarian"} className={cn("inline-grid size-3.5 shrink-0 place-items-center rounded-[3px] border-[1.5px] bg-[#fcf6f4]", color, className)}>
       {diet === "nonveg" ? (
         <span className="h-0 w-0 border-x-[3.5px] border-b-[6px] border-x-transparent border-b-current" />
       ) : (
@@ -135,7 +135,7 @@ export function Select({ className, children, ...props }: SelectHTMLAttributes<H
       {...props}
       className={cn(
         "h-10 w-full appearance-none rounded-lg border border-line bg-bone bg-[length:16px] bg-[right_10px_center] bg-no-repeat pl-3 pr-9 text-sm text-ink outline-none focus:border-turmeric",
-        "bg-[url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a69b90' stroke-width='2'><path d='m6 9 6 6 6-6'/></svg>\")]",
+        "bg-[url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23be97a2' stroke-width='2'><path d='m6 9 6 6 6-6'/></svg>\")]",
         className,
       )}
     >
@@ -182,7 +182,7 @@ export function Segmented<T extends string>({
           className={cn(
             "relative shrink-0 whitespace-nowrap rounded-full font-semibold transition-colors",
             size === "sm" ? "px-3 py-1 text-[12.5px]" : "px-3.5 py-1.5 text-[13px]",
-            value === o.value ? "text-[#140e0a]" : "text-ink-3 hover:text-ink",
+            value === o.value ? "text-white" : "text-ink-3 hover:text-ink",
           )}
         >
           {value === o.value && (
@@ -216,7 +216,7 @@ export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { valu
 /* ------------------------------- Display ------------------------------- */
 
 export function Avatar({ name, className, tone = 0 }: { name: string; className?: string; tone?: number }) {
-  const palettes = ["bg-neela text-[#f5a623]", "bg-turmeric-soft text-amber-ink", "bg-leaf-soft text-leaf", "bg-chili-soft text-chili", "bg-sky-soft text-sky", "bg-paper-3 text-ink-2"];
+  const palettes = ["bg-neela text-white", "bg-turmeric-soft text-amber-ink", "bg-leaf-soft text-leaf", "bg-chili-soft text-chili", "bg-sky-soft text-sky", "bg-paper-3 text-ink-2"];
   const idx = (tone || [...name].reduce((s, c) => s + c.charCodeAt(0), 0)) % palettes.length;
   return (
     <span className={cn("inline-grid size-8 shrink-0 place-items-center rounded-full text-[11px] font-semibold tracking-wide", palettes[idx], className)}>
@@ -310,26 +310,26 @@ export function Sheet({
             transition={{ type: "spring", damping: 32, stiffness: 320 }}
             className={cn(
               "absolute flex flex-col overflow-hidden shadow-2xl",
-              dark || site ? "border border-white/10 bg-[#161210] text-[#faf3ea]" : "border border-line bg-bone text-ink",
-              side === "right" && cn("inset-y-0 right-0 w-full", dark || site ? "sm:border-l sm:border-white/10" : "sm:border-l sm:border-line", width),
+              "border border-[#e6cec7] bg-[#fcf6f4] text-[#1f0812]",
+              side === "right" && cn("inset-y-0 right-0 w-full sm:border-l sm:border-[#e6cec7]", width),
               side === "bottom" && cn("inset-x-0 bottom-0 max-h-[92dvh] sm:inset-x-auto sm:left-1/2 sm:w-[min(560px,92vw)] sm:-translate-x-1/2 rounded-t-[22px]"),
               side === "center" && cn("inset-x-3 top-1/2 max-h-[90dvh] -translate-y-1/2 rounded-2xl sm:inset-x-auto sm:left-1/2 sm:w-full sm:-translate-x-1/2", width),
             )}
           >
             {side === "bottom" && !site && <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-current opacity-15" />}
             {(title || subtitle) && (
-              <div className={cn("flex shrink-0 items-start justify-between gap-4 border-b px-5 py-4 sm:px-6", dark || site ? "border-white/10 bg-[#1b1512]/90" : "border-line-2")}>
+              <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[#e6cec7] bg-[#f6ebe8] px-5 py-4 sm:px-6">
                 <div className="min-w-0">
-                  {title && <h3 className={dark || site ? "text-[21px] font-extrabold tracking-[-0.03em] text-[#faf3ea]" : "font-display text-[22px] leading-tight text-ink"}>{title}</h3>}
-                  {subtitle && <p className={cn("mt-0.5 text-[13px]", dark || site ? "text-[#a69b90]" : "text-mute")}>{subtitle}</p>}
+                  {title && <h3 className={dark || site ? "text-[21px] font-extrabold tracking-[-0.03em] text-[#1f0812]" : "font-display text-[22px] leading-tight text-[#1f0812]"}>{title}</h3>}
+                  {subtitle && <p className="mt-0.5 text-[13px] text-[#6a4b54]">{subtitle}</p>}
                 </div>
-                <button onClick={onClose} aria-label="Close" className={cn("-mr-1.5 grid size-9 shrink-0 place-items-center rounded-full transition", dark || site ? "border border-white/10 bg-white/5 text-[#faf3ea] hover:bg-white/15" : "hover:bg-paper-2")}>
+                <button onClick={onClose} aria-label="Close" className="-mr-1.5 grid size-9 shrink-0 place-items-center rounded-full border border-[#e6cec7] bg-[#fcf6f4] text-[#1f0812] transition hover:bg-[#f3ddd8]">
                   <X className="size-4.5" />
                 </button>
               </div>
             )}
             <div className="thin-scroll min-h-0 flex-1 overflow-y-auto">{children}</div>
-            {footer && <div className={cn("safe-bottom shrink-0 border-t px-5 py-4 sm:px-6", dark || site ? "border-white/10 bg-[#14100d]" : "border-line-2")}>{footer}</div>}
+            {footer && <div className="safe-bottom shrink-0 border-t border-[#e6cec7] bg-[#f6ebe8] px-5 py-4 sm:px-6">{footer}</div>}
           </motion.div>
         </div>
       )}

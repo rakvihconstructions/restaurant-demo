@@ -198,7 +198,7 @@ export default function BranchesPage() {
                     type="button"
                     size="sm"
                     variant="outline"
-                    className="bg-[#161210]/95"
+                    className="bg-[#fcf6f4]/95"
                     onClick={() => fileRef.current?.click()}
                   >
                     <Upload className="size-3.5" /> Replace
@@ -217,13 +217,13 @@ export default function BranchesPage() {
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="flex aspect-[16/7] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#2c241e] bg-[#120e0c] p-5 text-center transition hover:border-[#f5a623] hover:bg-[#291e12]/50"
+                className="flex aspect-[16/7] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#532139] bg-[#f6ebe8] p-5 text-center transition hover:border-[#e64346] hover:bg-[#f3ddd8]/50"
               >
-                <span className="grid size-11 place-items-center rounded-xl bg-[#1d1714] text-[#f5a623] shadow-xs">
+                <span className="grid size-11 place-items-center rounded-xl bg-[#fcf6f4] text-[#910a21] shadow-xs">
                   <Upload className="size-5" />
                 </span>
-                <span className="text-[13.5px] font-bold text-[#faf3ea]">Click to upload branch photo</span>
-                <span className="text-[11.5px] text-[#a69b90]">PNG, JPG or WebP up to 4 MB</span>
+                <span className="text-[13.5px] font-bold text-[#1f0812]">Click to upload branch photo</span>
+                <span className="text-[11.5px] text-[#6a4b54]">PNG, JPG or WebP up to 4 MB</span>
               </button>
             )}
           </div>

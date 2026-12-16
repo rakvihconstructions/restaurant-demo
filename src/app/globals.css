@@ -1,66 +1,66 @@
 @import "tailwindcss";
 
 @theme {
-  /* Paper & ink (kept intact for Admin / POS / KDS / Platform) */
-  --color-paper: #f4efe6;
-  --color-paper-2: #ebe4d6;
-  --color-paper-3: #e1d8c6;
-  --color-bone: #faf8f3;
-  --color-ink: #15140f;
-  --color-ink-2: #34312a;
-  --color-ink-3: #5c574c;
-  --color-mute: #8a8374;
-  --color-line: #ddd4c3;
-  --color-line-2: #e9e3d7;
+  /* Paper & ink (Deep Wine Burgundy + Blush Cream system) */
+  --color-paper: #320b1b;
+  --color-paper-2: #40182c;
+  --color-paper-3: #4d1d35;
+  --color-bone: #290b18;
+  --color-ink: #fcf5f3;
+  --color-ink-2: #e6ced4;
+  --color-ink-3: #c4a1ab;
+  --color-mute: #9c7480;
+  --color-line: #58243d;
+  --color-line-2: #43182c;
 
-  /* Neela night (indigo) */
-  --color-neela: #14213d;
-  --color-neela-2: #1d2e52;
-  --color-neela-3: #2c4170;
-  --color-night: #0a101d;
-  --color-night-2: #111a2c;
-  --color-night-3: #1a2539;
+  /* Wine & Crimson Accent (mapped from neela/night tokens) */
+  --color-neela: #b5413e;
+  --color-neela-2: #910a21;
+  --color-neela-3: #c5554c;
+  --color-night: #1d0914;
+  --color-night-2: #240a17;
+  --color-night-3: #2f0d1e;
 
-  /* Spice */
-  --color-turmeric: #d4952a;
-  --color-turmeric-2: #e8b45a;
-  --color-turmeric-soft: #f5e6c6;
-  --color-chili: #b23a26;
-  --color-chili-soft: #f5dfd8;
-  --color-leaf: #2f6b3a;
-  --color-leaf-soft: #e1ecdc;
-  --color-sky: #2d4f8f;
-  --color-sky-soft: #e2e8f3;
-  --color-amber-ink: #8f560b;
+  /* Primary Crimson Coral & Semantic Status */
+  --color-turmeric: #e64346;
+  --color-turmeric-2: #f7675b;
+  --color-turmeric-soft: #491525;
+  --color-chili: #fb7185;
+  --color-chili-soft: #4c1324;
+  --color-leaf: #34d399;
+  --color-leaf-soft: #102b22;
+  --color-sky: #f4a4ad;
+  --color-sky-soft: #43182d;
+  --color-amber-ink: #ff8e83;
 
-  /* Premium Luxury Hospitality & SaaS Palette (Site & Mise) */
-  --color-ivory: #faf8f4;
-  --color-ivory-2: #f3efe6;
-  --color-ivory-3: #e8e0d2;
-  --color-obsidian: #0d0a08;
-  --color-obsidian-2: #161210;
-  --color-obsidian-3: #221b17;
-  --color-gold: #f5a623;
-  --color-gold-light: #ffba42;
-  --color-gold-soft: #2b1f0f;
-  --color-terracotta: #b84229;
-  --color-terracotta-dark: #97321d;
+  /* Coastal Wine & Blush Cream Hospitality Palette (Site & Mise) */
+  --color-ivory: #f6ebe8;
+  --color-ivory-2: #f3e2dd;
+  --color-ivory-3: #e8d2cc;
+  --color-obsidian: #320b1b;
+  --color-obsidian-2: #260916;
+  --color-obsidian-3: #3d1225;
+  --color-gold: #e64346;
+  --color-gold-light: #f7675b;
+  --color-gold-soft: #491525;
+  --color-terracotta: #b5413e;
+  --color-terracotta-dark: #910a21;
   --color-emerald-deep: #123c2f;
-  --color-espresso: #151311;
-  --color-slate-warm: #8d8277;
+  --color-espresso: #200a17;
+  --color-slate-warm: #b58e99;
 
-  /* Legacy site aliases mapped to refined luxury tones */
-  --color-cream: #faf3ea;
-  --color-cream-2: #f3efe6;
-  --color-cream-3: #e6decf;
-  --color-coal: #151311;
-  --color-coal-2: #4a453e;
-  --color-coal-3: #787166;
-  --color-cobalt: #4e1d84;
-  --color-cobalt-deep: #2a0a4f;
-  --color-red: #b84229;
-  --color-haldi: #f5a623;
-  --color-board: #123c2f;
+  /* Legacy site aliases mapped to Coastal Wine & Blush Cream */
+  --color-cream: #f6ebe8;
+  --color-cream-2: #f3e2dd;
+  --color-cream-3: #e8d2cc;
+  --color-coal: #1f0812;
+  --color-coal-2: #4c2734;
+  --color-coal-3: #7d5662;
+  --color-cobalt: #b5413e;
+  --color-cobalt-deep: #40182c;
+  --color-red: #e64346;
+  --color-haldi: #f7675b;
+  --color-board: #290b18;
 
   --font-manrope: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-sign: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -104,16 +104,16 @@
   }
   body {
     overflow-x: clip;
-    background: #0d0a08;
-    color: #faf3ea;
+    background: #320b1b;
+    color: #fcf5f3;
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
   ::selection {
-    background: #f5a623;
-    color: #140e0a;
+    background: #e64346;
+    color: #ffffff;
   }
   button, [role="button"] {
     cursor: pointer;
@@ -122,7 +122,7 @@
     cursor: not-allowed;
   }
   :focus-visible {
-    outline: 2px solid #f5a623;
+    outline: 2px solid #f7675b;
     outline-offset: 2px;
   }
   input, select, textarea {
@@ -196,14 +196,17 @@
 }
 
 /* ------------------------------------------------------------------ */
-/*  Neela Public Site & Mise OS — Dark Coastal Luxury System          */
+/*  Neela Public Site & Mise OS — Coastal Wine & Crimson Coral System */
 /* ------------------------------------------------------------------ */
 @layer components {
   .site,
   .mise {
     font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-    background: #0d0a08;
-    color: #faf3ea;
+    background: #320b1b;
+    background-image:
+      radial-gradient(ellipse 85% 45% at 50% 0%, rgba(74, 21, 44, 0.55), transparent 65%),
+      radial-gradient(ellipse 70% 45% at 100% 100%, rgba(145, 10, 33, 0.22), transparent 60%);
+    color: #fcf5f3;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
@@ -262,14 +265,15 @@
   }
 
   .menu-card {
-    background: #161210;
-    border: 1px solid rgba(255, 245, 230, 0.08);
+    background: #f6ebe8;
+    border: 1px solid #e8d2cc;
+    color: #1f0812;
     border-radius: 24px;
-    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.55), 0 2px 10px -2px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 18px 42px -22px rgba(15, 2, 8, 0.45);
   }
 
   .rule {
-    border-color: rgba(255, 245, 230, 0.1);
+    border-color: rgba(246, 235, 232, 0.14);
   }
 
   .dots {
@@ -283,85 +287,85 @@
   .ticket {
     border-radius: 24px;
     overflow: hidden;
-    box-shadow: 0 28px 64px -24px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 28px 64px -24px rgba(15, 2, 8, 0.65);
   }
 
   .site-input {
     height: 3rem;
     width: 100%;
     border-radius: 12px;
-    background: #120e0c;
-    border: 1px solid rgba(255, 245, 230, 0.12);
+    background: #fff9f7;
+    border: 1px solid #e4cac2;
     padding: 0 1rem;
     font-size: 0.9375rem;
-    color: #faf3ea;
+    color: #1f0812;
     outline: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .site-input::placeholder {
-    color: #7c7268;
+    color: #8a6470;
   }
   .site-input:focus {
-    border-color: #f5a623;
-    box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.14);
+    border-color: #e64346;
+    box-shadow: 0 0 0 4px rgba(230, 67, 70, 0.16);
   }
 }
 
 /* Subtle glass & mesh utilities */
 .hero-mesh-dark {
-  background-color: #120e0c;
+  background-color: #200a17;
   background-image:
-    radial-gradient(ellipse 80% 60% at 85% 0%, rgba(245, 166, 35, 0.12), transparent 60%),
-    radial-gradient(ellipse 60% 50% at 10% 100%, rgba(91, 38, 153, 0.22), transparent 65%);
+    radial-gradient(ellipse 80% 60% at 85% 0%, rgba(230, 67, 70, 0.18), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 10% 100%, rgba(145, 10, 33, 0.28), transparent 65%);
 }
 
 /* ------------------------------------------------------------------ */
-/*  Admin & Platform Theme — Smooth Velvety Espresso + Amber + Plum   */
+/*  Admin & Platform Theme — Deep Wine Sidebar + Warm Blush-Peach Main */
 /* ------------------------------------------------------------------ */
 .admin-theme {
   font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  background: #120e0d;
-  color: #faf3ea;
-  --color-paper: #120e0d;
-  --color-paper-2: #211b19;
-  --color-paper-3: #2b2320;
-  --color-bone: #1a1513;
-  --color-ink: #faf3ea;
-  --color-ink-2: #ded3c7;
-  --color-ink-3: #b0a499;
-  --color-mute: #867b71;
-  --color-line: #302722;
-  --color-line-2: #251e1a;
-  --color-neela: #5b2699;
-  --color-neela-2: #4e1d84;
-  --color-neela-3: #7436bd;
-  --color-night: #0c0908;
-  --color-night-2: #15100f;
-  --color-night-3: #1e1816;
-  --color-cobalt: #5b2699;
-  --color-cobalt-deep: #2a1345;
-  --color-obsidian: #120e0d;
-  --color-obsidian-2: #1a1513;
-  --color-obsidian-3: #241d1a;
-  --color-turmeric: #f5a623;
-  --color-turmeric-2: #ffba42;
-  --color-turmeric-soft: #2e2110;
-  --color-amber-ink: #f5a623;
-  --color-leaf: #34d399;
-  --color-leaf-soft: #102b22;
-  --color-chili: #f87171;
-  --color-chili-soft: #2f1616;
-  --color-sky: #c084fc;
-  --color-sky-soft: #27173b;
+  background: #f3e2dd;
+  color: #1f0812;
+  --color-paper: #f3e2dd;
+  --color-paper-2: #ebd4cd;
+  --color-paper-3: #e2c5bc;
+  --color-bone: #fcf6f4;
+  --color-ink: #1f0812;
+  --color-ink-2: #4c2734;
+  --color-ink-3: #6a4b54;
+  --color-mute: #8a6470;
+  --color-line: #e4cac2;
+  --color-line-2: #ecd7d0;
+  --color-neela: #b5413e;
+  --color-neela-2: #910a21;
+  --color-neela-3: #c5554c;
+  --color-night: #240a16;
+  --color-night-2: #320b1b;
+  --color-night-3: #40182c;
+  --color-cobalt: #b5413e;
+  --color-cobalt-deep: #320b1b;
+  --color-obsidian: #320b1b;
+  --color-obsidian-2: #240a16;
+  --color-obsidian-3: #40182c;
+  --color-turmeric: #e64346;
+  --color-turmeric-2: #de3740;
+  --color-turmeric-soft: #f7dfd9;
+  --color-amber-ink: #910a21;
+  --color-leaf: #15803d;
+  --color-leaf-soft: #dcfce7;
+  --color-chili: #be123c;
+  --color-chili-soft: #ffe4e6;
+  --color-sky: #910a21;
+  --color-sky-soft: #f5dce1;
 }
 
 .admin-theme .card {
-  background: linear-gradient(180deg, rgba(31, 25, 23, 0.94) 0%, rgba(23, 18, 17, 0.97) 100%);
-  border: 1px solid rgba(255, 243, 224, 0.085);
+  background: #fcf6f4;
+  border: 1px solid #e6cec7;
   border-radius: 18px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 245, 230, 0.045),
-    0 16px 38px -18px rgba(0, 0, 0, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 12px 28px -18px rgba(50, 11, 27, 0.16);
 }
 
 .admin-theme .font-display {

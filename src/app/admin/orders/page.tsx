@@ -75,7 +75,7 @@ export default function OrdersPage() {
               <SearchBox value={q} onChange={setQ} placeholder="Order ID, guest, table…" className="sm:w-72" />
               <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:px-0">
                 {channels.map((c) => (
-                  <button key={c} onClick={() => setChannel(c)} className={cn("shrink-0 rounded-full border px-3 py-1.5 text-[12.5px]", channel === c ? "border-[#f5a623] bg-[#f5a623] font-semibold text-[#16100a]" : "border-line bg-bone text-ink-2 hover:bg-paper-2")}>
+                  <button key={c} onClick={() => setChannel(c)} className={cn("shrink-0 rounded-full border px-3 py-1.5 text-[12.5px]", channel === c ? "border-[#e64346] bg-[#e64346] font-semibold text-[#16100a]" : "border-line bg-bone text-ink-2 hover:bg-paper-2")}>
                     {c}
                   </button>
                 ))}

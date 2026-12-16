@@ -51,9 +51,9 @@ export function Shell({
   }, []);
 
   return (
-    <div className="admin-theme min-h-dvh bg-[#120e0d] bg-[radial-gradient(ellipse_90%_55%_at_18%_0%,rgba(91,38,153,0.18),transparent_62%),radial-gradient(ellipse_75%_45%_at_88%_8%,rgba(245,166,35,0.09),transparent_58%),radial-gradient(ellipse_60%_50%_at_50%_100%,rgba(78,29,132,0.10),transparent_65%)] text-[#faf3ea]">
+    <div className="admin-theme min-h-dvh bg-[#f3e2dd] text-[#1f0812]">
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] border-r border-white/[0.08] bg-[#151110]/95 backdrop-blur-xl lg:block">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] border-r border-white/[0.08] bg-[#240a16]/95 backdrop-blur-xl lg:block">
         <Sidebar nav={nav} />
       </aside>
 
@@ -73,7 +73,7 @@ export function Shell({
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", damping: 32, stiffness: 320 }}
-              className="absolute inset-y-0 left-0 w-[86vw] max-w-[290px] border-r border-white/[0.08] bg-[#151110] shadow-2xl"
+              className="absolute inset-y-0 left-0 w-[86vw] max-w-[290px] border-r border-white/[0.08] bg-[#240a16] shadow-2xl"
             >
               <Sidebar nav={nav} onClose={() => setMobileOpen(false)} />
             </motion.aside>
@@ -103,7 +103,7 @@ function Sidebar({ nav, onClose }: { nav: NavGroup[]; onClose?: () => void }) {
   const isActive = (href: string) => (href === "/admin" ? path === href : path.startsWith(href));
 
   return (
-    <div className="flex h-full flex-col bg-[#151110] text-[#faf3ea]">
+    <div className="flex h-full flex-col bg-[#240a16] text-[#fcf5f3]">
       {/* Brand Header */}
       <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-white/[0.06] px-4">
         <Link href="/admin" className="flex min-w-0 flex-col" aria-label={brandName}>
@@ -112,14 +112,14 @@ function Sidebar({ nav, onClose }: { nav: NavGroup[]; onClose?: () => void }) {
             alt={brandName}
             className="h-10 w-auto max-w-[175px] object-contain object-left drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]"
           />
-          <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9a8f85]">
+          <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#b58e99]">
             Admin &amp; POS Console
           </span>
         </Link>
         {onClose && (
           <button
             onClick={onClose}
-            className="grid size-8 place-items-center rounded-lg text-[#9a8f85] hover:bg-white/[0.06] hover:text-[#faf3ea]"
+            className="grid size-8 place-items-center rounded-lg text-[#b58e99] hover:bg-white/[0.06] hover:text-[#fcf5f3]"
             aria-label="Close menu"
           >
             <X className="size-4.5" />
@@ -131,7 +131,7 @@ function Sidebar({ nav, onClose }: { nav: NavGroup[]; onClose?: () => void }) {
       <nav className="thin-scroll flex-1 overflow-y-auto px-3 pb-4">
         {nav.map((g) => (
           <div key={g.label} className="mt-4 first:mt-3">
-            <p className="mb-1.5 px-3 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#7c7268]">
+            <p className="mb-1.5 px-3 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#986f7b]">
               {g.label}
             </p>
             <div className="space-y-0.5">
@@ -144,24 +144,24 @@ function Sidebar({ nav, onClose }: { nav: NavGroup[]; onClose?: () => void }) {
                     className={cn(
                       "group relative flex h-10 items-center gap-3 rounded-xl px-3 text-[13.5px] font-medium transition-colors",
                       active
-                        ? "bg-[#291e12] font-semibold text-[#f5a623] shadow-[inset_0_0_0_1px_rgba(245,166,35,0.22)]"
-                        : "text-[#a69b90] hover:bg-white/[0.05] hover:text-[#faf3ea]",
+                        ? "bg-gradient-to-r from-[#c5554c] to-[#b5413e] font-semibold text-white shadow-[0_8px_20px_-8px_rgba(181,65,62,0.65)]"
+                        : "text-[#be97a2] hover:bg-white/[0.06] hover:text-[#fcf5f3]",
                     )}
                   >
                     <it.icon
                       className={cn(
                         "size-[17px] shrink-0 transition-colors",
-                        active ? "text-[#f5a623]" : "text-[#7c7268] group-hover:text-[#d6cbc0]",
+                        active ? "text-white" : "text-[#986f7b] group-hover:text-[#e4cbd1]",
                       )}
                       strokeWidth={active ? 2.1 : 1.75}
                     />
                     <span className="flex-1 truncate">{it.label}</span>
-                    {it.external && <ArrowUpRight className="size-3.5 text-[#7c7268]" />}
+                    {it.external && <ArrowUpRight className="size-3.5 text-[#986f7b]" />}
                     {it.badge && (
                       <span
                         className={cn(
                           "rounded-full px-2 py-0.5 text-[10.5px] font-bold tnum",
-                          active ? "bg-[#f5a623] text-[#140e0a]" : "bg-[#241536] text-[#d8b4fe]",
+                          active ? "bg-[#e64346] text-white" : "bg-[#43182d] text-[#f6c4c7]",
                         )}
                       >
                         {it.badge}
@@ -180,9 +180,9 @@ function Sidebar({ nav, onClose }: { nav: NavGroup[]; onClose?: () => void }) {
         <Link
           href="/"
           target="_blank"
-          className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-[#f5a623]/30 bg-gradient-to-r from-[#4e1d84] to-[#6a2ca8] text-[12.5px] font-bold text-white shadow-[0_8px_20px_-8px_rgba(91,38,153,0.7)] transition hover:brightness-110"
+          className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-[#e64346]/30 bg-gradient-to-r from-[#ea4849] to-[#de3740] text-[12.5px] font-bold text-white shadow-[0_8px_20px_-8px_rgba(222,55,64,0.7)] transition hover:brightness-110"
         >
-          <ExternalLink className="size-3.5 text-[#f5a623]" /> View {brandName} Website
+          <ExternalLink className="size-3.5 text-white" /> View {brandName} Website
         </Link>
 
         <button
@@ -191,13 +191,13 @@ function Sidebar({ nav, onClose }: { nav: NavGroup[]; onClose?: () => void }) {
             adminSignOut();
             router.push("/admin/login");
           }}
-          className="flex h-9 w-full items-center justify-center gap-2 rounded-xl border border-white/[0.09] bg-[#1a1512] text-[12.5px] font-semibold text-[#a69b90] transition hover:border-[#f87171]/35 hover:bg-[#2c1414] hover:text-[#f87171]"
+          className="flex h-9 w-full items-center justify-center gap-2 rounded-xl border border-white/[0.09] bg-[#40182c] text-[12.5px] font-semibold text-[#be97a2] transition hover:border-[#f87171]/35 hover:bg-[#4c1324] hover:text-[#f87171]"
         >
           <LogOut className="size-3.5" /> Sign out
         </button>
 
         <div className="flex items-center justify-between px-1 pt-0.5">
-          <span className="text-[11.5px] font-medium text-[#7c7268]">Indiranagar HQ</span>
+          <span className="text-[11.5px] font-medium text-[#986f7b]">Indiranagar HQ</span>
           <span className="text-[11.5px] font-semibold text-[#34d399]">● Live</span>
         </div>
       </div>
@@ -222,11 +222,11 @@ function Topbar({
   const unread = notifications.filter((n) => n.unread).length;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#151110]/88 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-[#e6cec7] bg-[#fcf6f4]/92 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-[1480px] items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8">
         <button
           onClick={onMenu}
-          className="-ml-1 grid size-10 place-items-center rounded-xl text-[#d6cbc0] hover:bg-white/[0.06] lg:hidden"
+          className="-ml-1 grid size-10 place-items-center rounded-xl text-[#4c2734] hover:bg-[#f3e2dd] lg:hidden"
           aria-label="Open navigation"
         >
           <Menu className="size-5" />
@@ -235,11 +235,11 @@ function Topbar({
         {/* Search Input Trigger */}
         <button
           onClick={onSearch}
-          className="hidden h-10 w-full max-w-[380px] items-center gap-2.5 rounded-xl border border-white/[0.1] bg-[#1a1512] px-3.5 text-[13.5px] text-[#8d8277] transition hover:border-[#f5a623]/40 hover:text-[#d6cbc0] sm:flex"
+          className="hidden h-10 w-full max-w-[380px] items-center gap-2.5 rounded-xl border border-[#e6cec7] bg-[#f6ebe8] px-3.5 text-[13.5px] text-[#6a4b54] transition hover:border-[#e64346]/60 hover:text-[#1f0812] sm:flex"
         >
-          <Search className="size-4 text-[#8d8277]" />
+          <Search className="size-4 text-[#8a6470]" />
           <span className="flex-1 text-left">Search product, order, customer…</span>
-          <span className="flex items-center gap-0.5 rounded-md border border-white/[0.1] bg-[#120e0c] px-1.5 py-0.5 font-mono text-[10.5px] text-[#a69b90]">
+          <span className="flex items-center gap-0.5 rounded-md border border-[#e6cec7] bg-[#fcf6f4] px-1.5 py-0.5 font-mono text-[10.5px] text-[#6a4b54]">
             <Command className="size-2.5" />K
           </span>
         </button>
@@ -247,7 +247,7 @@ function Topbar({
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <button
             onClick={onSearch}
-            className="grid size-10 place-items-center rounded-xl text-[#d6cbc0] hover:bg-white/[0.06] sm:hidden"
+            className="grid size-10 place-items-center rounded-xl text-[#4c2734] hover:bg-[#f3e2dd] sm:hidden"
             aria-label="Search"
           >
             <Search className="size-4.5" />
@@ -257,17 +257,17 @@ function Topbar({
             <div className="relative">
               <button
                 onClick={() => setBranchOpen((v) => !v)}
-                className="flex h-10 items-center gap-2 rounded-xl border border-white/[0.1] bg-[#1a1512] pl-3 pr-2.5 text-[13px] font-semibold text-[#faf3ea] transition hover:border-[#f5a623]/40"
+                className="flex h-10 items-center gap-2 rounded-xl border border-[#e6cec7] bg-[#f6ebe8] pl-3 pr-2.5 text-[13px] font-semibold text-[#1f0812] transition hover:border-[#e64346]/60"
               >
                 <span className="size-2 rounded-full bg-[#34d399]" />
                 <span className="hidden max-w-32 truncate sm:inline">{branch}</span>
                 <span className="sm:hidden">Branch</span>
-                <ChevronDown className="size-3.5 text-[#8d8277]" />
+                <ChevronDown className="size-3.5 text-[#a67d89]" />
               </button>
               <AnimatePresence>
                 {branchOpen && (
                   <Dropdown onClose={() => setBranchOpen(false)} className="w-60">
-                    <p className="px-3 pb-1 pt-2 text-[10.5px] font-bold uppercase tracking-wider text-[#7c7268]">
+                    <p className="px-3 pb-1 pt-2 text-[10.5px] font-bold uppercase tracking-wider text-[#8a6470]">
                       Switch branch
                     </p>
                     {branches.map((b) => (
@@ -278,12 +278,12 @@ function Topbar({
                           setBranchOpen(false);
                         }}
                         className={cn(
-                          "flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-[13px] transition hover:bg-white/[0.05]",
-                          b === branch ? "bg-[#291e12] font-semibold text-[#f5a623]" : "text-[#d6cbc0]",
+                          "flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-[13px] transition hover:bg-[#f3e2dd]",
+                          b === branch ? "bg-[#f3ddd8] font-semibold text-[#910a21]" : "text-[#4c2734]",
                         )}
                       >
                         {b}
-                        {b === branch && <span className="size-1.5 rounded-full bg-[#f5a623]" />}
+                        {b === branch && <span className="size-1.5 rounded-full bg-[#e64346]" />}
                       </button>
                     ))}
                   </Dropdown>
@@ -296,7 +296,7 @@ function Topbar({
           <div className="relative">
             <button
               onClick={() => setBellOpen((v) => !v)}
-              className="relative grid size-10 place-items-center rounded-xl border border-white/[0.1] bg-[#1a1512] text-[#d6cbc0] transition hover:border-[#f5a623]/40 hover:text-[#faf3ea]"
+              className="relative grid size-10 place-items-center rounded-xl border border-[#e6cec7] bg-[#f6ebe8] text-[#4c2734] transition hover:border-[#e64346]/60 hover:text-[#1f0812]"
               aria-label="Notifications"
             >
               <Bell className="size-[17px]" />
@@ -313,20 +313,20 @@ function Topbar({
                   className="w-[min(380px,calc(100vw-24px))] max-sm:fixed max-sm:inset-x-3 max-sm:top-16 max-sm:w-auto"
                 >
                   <div className="flex items-center justify-between px-3 pb-2 pt-2.5">
-                    <p className="text-[15px] font-bold text-[#faf3ea]">Live activity</p>
-                    <Link href="/admin/notifications" className="text-[12px] font-semibold text-[#f5a623] hover:underline">
+                    <p className="text-[15px] font-bold text-[#1f0812]">Live activity</p>
+                    <Link href="/admin/notifications" className="text-[12px] font-semibold text-[#910a21] hover:underline">
                       View all
                     </Link>
                   </div>
                   <ul className="max-h-[60vh] overflow-y-auto">
                     {notifications.map((n) => (
-                      <li key={n.id} className="flex gap-3 rounded-xl px-3 py-2.5 hover:bg-white/[0.04]">
-                        <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", n.unread ? "bg-[#f5a623]" : "bg-[#4a3f37]")} />
+                      <li key={n.id} className="flex gap-3 rounded-xl px-3 py-2.5 hover:bg-[#f3e2dd]">
+                        <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", n.unread ? "bg-[#e64346]" : "bg-[#d4b6ae]")} />
                         <div className="min-w-0 flex-1">
-                          <p className="text-[13px] font-semibold leading-snug text-[#faf3ea]">{n.title}</p>
-                          <p className="truncate text-[12px] text-[#9a8f85]">{n.body}</p>
+                          <p className="text-[13px] font-semibold leading-snug text-[#1f0812]">{n.title}</p>
+                          <p className="truncate text-[12px] text-[#6a4b54]">{n.body}</p>
                         </div>
-                        <span className="shrink-0 font-mono text-[10.5px] text-[#7c7268]">{n.time}</span>
+                        <span className="shrink-0 font-mono text-[10.5px] text-[#8a6470]">{n.time}</span>
                       </li>
                     ))}
                   </ul>
@@ -335,16 +335,16 @@ function Topbar({
             </AnimatePresence>
           </div>
 
-          <div className="hidden text-right text-[11.5px] leading-tight text-[#9a8f85] xl:block">
-            <p className="font-semibold text-[#faf3ea]">Nov 26, 2026</p>
+          <div className="hidden text-right text-[11.5px] leading-tight text-[#6a4b54] xl:block">
+            <p className="font-semibold text-[#1f0812]">Nov 26, 2026</p>
             <p>Dinner Service</p>
           </div>
 
-          <div className="flex items-center gap-2.5 border-l border-white/[0.08] pl-3">
-            <Avatar name={user.name} tone={0} className="size-9 bg-gradient-to-br from-[#5b2699] to-[#431875] text-[#f5a623] ring-1 ring-[#f5a623]/30" />
+          <div className="flex items-center gap-2.5 border-l border-[#e6cec7] pl-3">
+            <Avatar name={user.name} tone={0} className="size-9 bg-gradient-to-br from-[#ea4849] to-[#b5413e] text-white ring-1 ring-[#e6cec7]" />
             <div className="hidden leading-tight xl:block">
-              <p className="text-[13px] font-bold text-[#faf3ea]">{user.name}</p>
-              <p className="text-[11px] font-medium text-[#9a8f85]">{user.role}</p>
+              <p className="text-[13px] font-bold text-[#1f0812]">{user.name}</p>
+              <p className="text-[11px] font-medium text-[#6a4b54]">{user.role}</p>
             </div>
           </div>
         </div>
@@ -369,7 +369,7 @@ function Dropdown({ children, onClose, className }: { children: ReactNode; onClo
       transition={{ duration: 0.16 }}
       onClick={(e) => e.stopPropagation()}
       className={cn(
-        "absolute right-0 top-12 z-50 origin-top-right rounded-2xl border border-white/[0.1] bg-[#191411] p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]",
+        "absolute right-0 top-12 z-50 origin-top-right rounded-2xl border border-[#e6cec7] bg-[#fcf6f4] p-1.5 shadow-[0_24px_60px_-20px_rgba(50,11,27,0.28)]",
         className,
       )}
     >
@@ -413,10 +413,10 @@ function PaletteBody({ onClose, nav }: { onClose: () => void; nav: NavGroup[] })
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: -6, scale: 0.98 }}
         transition={{ type: "spring", damping: 30, stiffness: 400 }}
-        className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-white/[0.12] bg-[#161210] shadow-2xl"
+        className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-[#e6cec7] bg-[#fcf6f4] shadow-2xl"
       >
-        <div className="flex items-center gap-3 border-b border-white/[0.08] px-4">
-          <Search className="size-4.5 text-[#8d8277]" />
+        <div className="flex items-center gap-3 border-b border-[#e6cec7] px-4">
+          <Search className="size-4.5 text-[#a67d89]" />
           <input
             autoFocus
             value={q}
@@ -437,9 +437,9 @@ function PaletteBody({ onClose, nav }: { onClose: () => void; nav: NavGroup[] })
               if (e.key === "Escape") onClose();
             }}
             placeholder="Jump to a module…"
-            className="h-14 flex-1 bg-transparent text-[15px] text-[#faf3ea] outline-none placeholder:text-[#7c7268]"
+            className="h-14 flex-1 bg-transparent text-[15px] text-[#1f0812] outline-none placeholder:text-[#8a6470]"
           />
-          <kbd className="rounded-md border border-white/[0.1] bg-[#120e0c] px-1.5 py-0.5 font-mono text-[10.5px] text-[#a69b90]">
+          <kbd className="rounded-md border border-[#e6cec7] bg-[#f6ebe8] px-1.5 py-0.5 font-mono text-[10.5px] text-[#6a4b54]">
             esc
           </kbd>
         </div>
@@ -451,18 +451,18 @@ function PaletteBody({ onClose, nav }: { onClose: () => void; nav: NavGroup[] })
                 onClick={() => go(it.href)}
                 className={cn(
                   "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition",
-                  i === idx ? "bg-[#291e12] font-semibold text-[#f5a623]" : "text-[#d6cbc0]",
+                  i === idx ? "bg-[#f3ddd8] font-semibold text-[#910a21]" : "text-[#4c2734]",
                 )}
               >
-                <it.icon className={cn("size-4", i === idx ? "text-[#f5a623]" : "text-[#7c7268]")} />
+                <it.icon className={cn("size-4", i === idx ? "text-[#f7675b]" : "text-[#986f7b]")} />
                 <span className="flex-1 text-[14px]">{it.label}</span>
-                <span className={cn("text-[11.5px]", i === idx ? "text-[#f5a623]/75" : "text-[#7c7268]")}>
+                <span className={cn("text-[11.5px]", i === idx ? "text-[#f7675b]/75" : "text-[#986f7b]")}>
                   {it.group}
                 </span>
               </button>
             </li>
           ))}
-          {!items.length && <li className="px-3 py-8 text-center text-sm text-[#7c7268]">No module matches &ldquo;{q}&rdquo;.</li>}
+          {!items.length && <li className="px-3 py-8 text-center text-sm text-[#986f7b]">No module matches &ldquo;{q}&rdquo;.</li>}
         </ul>
       </motion.div>
     </div>

@@ -45,7 +45,7 @@ export default function RolesPage() {
         <div className="xl:col-span-4">
           <div className="hidden space-y-1.5 xl:block">
             {roles.map((r) => (
-              <button key={r.name} onClick={() => pick(r.name)} className={cn("w-full rounded-xl border p-4 text-left transition", role === r.name ? "border-[#f5a623]/60 bg-[#291e12]/60" : "border-transparent hover:bg-[#1d1714]")}>
+              <button key={r.name} onClick={() => pick(r.name)} className={cn("w-full rounded-xl border p-4 text-left transition", role === r.name ? "border-[#e64346]/60 bg-[#f3ddd8]/60" : "border-transparent hover:bg-[#fcf6f4]")}>
                 <div className="flex items-center justify-between"><p className="text-[14px] font-medium">{r.name}</p><span className="font-mono text-[11.5px] text-mute">{r.users} users</span></div>
                 <p className="mt-1 text-[12.5px] text-mute">{r.desc}</p>
               </button>
@@ -75,7 +75,7 @@ export default function RolesPage() {
                             <button
                               aria-label={`${m} ${a}`}
                               onClick={() => setGrid((g) => ({ ...g, [m]: { ...g[m], [a]: !on } }))}
-                              className={cn("mx-auto grid size-7 place-items-center rounded-md border transition", on ? "border-[#f5a623] bg-[#f5a623] text-[#16100a]" : "border-line bg-[#120e0c] text-transparent hover:border-ink-3")}
+                              className={cn("mx-auto grid size-7 place-items-center rounded-md border transition", on ? "border-[#e64346] bg-[#e64346] text-[#16100a]" : "border-line bg-[#f6ebe8] text-transparent hover:border-ink-3")}
                             >
                               <Check className="size-3.5" />
                             </button>
@@ -92,7 +92,7 @@ export default function RolesPage() {
             <Panel title="Branch access">
               <div className="space-y-2 text-[13.5px]">
                 {["Indiranagar", "Sea Deck, Kovalam", "Bandra West", "Jubilee Hills"].map((b, i) => (
-                  <label key={b} className="flex items-center justify-between rounded-lg border border-line-2 px-3 py-2.5"><span>{b}</span><input type="checkbox" defaultChecked={i === 0 || role === "Restaurant Admin"} className="size-4 accent-[#f5a623]" /></label>
+                  <label key={b} className="flex items-center justify-between rounded-lg border border-line-2 px-3 py-2.5"><span>{b}</span><input type="checkbox" defaultChecked={i === 0 || role === "Restaurant Admin"} className="size-4 accent-[#e64346]" /></label>
                 ))}
               </div>
             </Panel>

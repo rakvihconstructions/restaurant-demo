@@ -51,7 +51,7 @@ export default function MenuAdmin() {
           <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:px-0">
               {[{ id: "all", name: "All" }, ...categories].map((c) => (
-                <button key={c.id} onClick={() => setCat(c.id)} className={cn("shrink-0 rounded-full border px-3 py-1.5 text-[12.5px]", cat === c.id ? "border-[#f5a623] bg-[#f5a623] font-semibold text-[#16100a]" : "border-line bg-bone text-ink-2 hover:bg-paper-2")}>
+                <button key={c.id} onClick={() => setCat(c.id)} className={cn("shrink-0 rounded-full border px-3 py-1.5 text-[12.5px]", cat === c.id ? "border-[#e64346] bg-[#e64346] font-semibold text-[#16100a]" : "border-line bg-bone text-ink-2 hover:bg-paper-2")}>
                   {c.name}
                   <span className="ml-1.5 font-mono text-[10.5px] opacity-60">{c.id === "all" ? items.length : items.filter((i) => i.category === c.id).length}</span>
                 </button>
@@ -192,7 +192,7 @@ function ItemEditor({ item, onClose }: { item: MenuItem | null; onClose: () => v
             <div className="flex flex-wrap gap-2">
               {["Bestseller", "Featured", "Chef's pick", "Spicy", "New", "Seasonal", "Jain option"].map((t) => {
                 const on = item.tags?.some((x) => t.toLowerCase().startsWith(x));
-                return <span key={t} className={cn("rounded-full border px-3 py-1.5 text-[12.5px]", on ? "border-[#f5a623] bg-[#f5a623] font-semibold text-[#16100a]" : "border-line bg-bone text-ink-2")}>{t}</span>;
+                return <span key={t} className={cn("rounded-full border px-3 py-1.5 text-[12.5px]", on ? "border-[#e64346] bg-[#e64346] font-semibold text-[#16100a]" : "border-line bg-bone text-ink-2")}>{t}</span>;
               })}
             </div>
           </div>

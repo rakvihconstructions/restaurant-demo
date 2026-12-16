@@ -97,18 +97,18 @@ export default function WebsitePage() {
               className="hidden"
             />
             <div className="flex flex-wrap items-center gap-4">
-              <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-[#2c241e] bg-[#120e0c] p-1.5">
+              <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-[#532139] bg-[#f6ebe8] p-1.5">
                 {logoUrl ? (
                   <img src={logoUrl} alt={content.name} className="size-full object-contain" />
                 ) : (
-                  <span className="text-[22px] font-extrabold text-[#f5a623]">{content.name[0]}</span>
+                  <span className="text-[22px] font-extrabold text-[#910a21]">{content.name[0]}</span>
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[13.5px] font-bold text-[#faf3ea]">
+                <p className="text-[13.5px] font-bold text-[#1f0812]">
                   {logoUrl ? "Custom logo active" : "Upload your restaurant logo"}
                 </p>
-                <p className="mt-0.5 text-[12px] text-[#a69b90]">PNG, SVG, JPG or WebP up to 2 MB.</p>
+                <p className="mt-0.5 text-[12px] text-[#6a4b54]">PNG, SVG, JPG or WebP up to 2 MB.</p>
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   <Button size="sm" variant="outline" className="rounded-xl" onClick={() => logoRef.current?.click()}>
                     <Upload className="size-3.5" /> {logoUrl ? "Replace logo" : "Upload logo"}
@@ -117,7 +117,7 @@ export default function WebsitePage() {
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="rounded-xl text-[#f87171] hover:bg-[#2c1414]"
+                      className="rounded-xl text-[#be123c] hover:bg-[#ffe4e6]"
                       onClick={() => {
                         setTenantLogo("neela", null);
                         toast("Logo removed");
@@ -165,14 +165,14 @@ export default function WebsitePage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {/* Desktop Banner Card */}
-              <div className="rounded-2xl border border-[#2c241e] bg-[#120e0c] p-3.5">
+              <div className="rounded-2xl border border-[#532139] bg-[#f6ebe8] p-3.5">
                 <div className="mb-2.5 flex items-center justify-between">
-                  <span className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#faf3ea]">
-                    <Monitor className="size-4 text-[#f5a623]" /> Desktop Banner
+                  <span className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#1f0812]">
+                    <Monitor className="size-4 text-[#910a21]" /> Desktop Banner
                   </span>
-                  <span className="font-mono text-[10.5px] text-[#a69b90]">16:9 wide</span>
+                  <span className="font-mono text-[10.5px] text-[#6a4b54]">16:9 wide</span>
                 </div>
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#2c241e] bg-[#161210]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#532139] bg-[#fcf6f4]">
                   {content.desktopBannerImage ? (
                     <img src={content.desktopBannerImage} alt="Desktop banner" className="size-full object-cover" />
                   ) : (
@@ -183,7 +183,7 @@ export default function WebsitePage() {
                   <Button
                     size="sm"
                     variant="outline"
-                    className="flex-1 rounded-xl bg-[#1d1714]"
+                    className="flex-1 rounded-xl bg-[#fcf6f4]"
                     onClick={() => desktopBannerRef.current?.click()}
                   >
                     <Upload className="size-3.5" /> {content.desktopBannerImage ? "Replace" : "Upload"}
@@ -192,7 +192,7 @@ export default function WebsitePage() {
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="rounded-xl text-[#f87171] hover:bg-[#2c1414]"
+                      className="rounded-xl text-[#be123c] hover:bg-[#ffe4e6]"
                       onClick={() => {
                         updateSiteContent({ desktopBannerImage: null });
                         toast("Desktop banner reset to default");
@@ -205,14 +205,14 @@ export default function WebsitePage() {
               </div>
 
               {/* Mobile Banner Card */}
-              <div className="rounded-2xl border border-[#2c241e] bg-[#120e0c] p-3.5">
+              <div className="rounded-2xl border border-[#532139] bg-[#f6ebe8] p-3.5">
                 <div className="mb-2.5 flex items-center justify-between">
-                  <span className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#faf3ea]">
-                    <Smartphone className="size-4 text-[#f5a623]" /> Mobile Banner
+                  <span className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#1f0812]">
+                    <Smartphone className="size-4 text-[#910a21]" /> Mobile Banner
                   </span>
-                  <span className="font-mono text-[10.5px] text-[#a69b90]">4:3 mobile</span>
+                  <span className="font-mono text-[10.5px] text-[#6a4b54]">4:3 mobile</span>
                 </div>
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#2c241e] bg-[#161210]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#532139] bg-[#fcf6f4]">
                   {content.mobileBannerImage ? (
                     <img src={content.mobileBannerImage} alt="Mobile banner" className="size-full object-cover" />
                   ) : (
@@ -223,7 +223,7 @@ export default function WebsitePage() {
                   <Button
                     size="sm"
                     variant="outline"
-                    className="flex-1 rounded-xl bg-[#1d1714]"
+                    className="flex-1 rounded-xl bg-[#fcf6f4]"
                     onClick={() => mobileBannerRef.current?.click()}
                   >
                     <Upload className="size-3.5" /> {content.mobileBannerImage ? "Replace" : "Upload"}
@@ -232,7 +232,7 @@ export default function WebsitePage() {
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="rounded-xl text-[#f87171] hover:bg-[#2c1414]"
+                      className="rounded-xl text-[#be123c] hover:bg-[#ffe4e6]"
                       onClick={() => {
                         updateSiteContent({ mobileBannerImage: null });
                         toast("Mobile banner reset to default");
@@ -330,8 +330,8 @@ export default function WebsitePage() {
               <Row l="Website live" d="demorestaurant.in" on={live} set={setLive} />
               <Row l="Online table bookings" d="Instant reservation confirmation" on={reservations} set={setReservations} />
               <div className="flex items-center justify-between pt-3">
-                <span className="flex items-center gap-2 font-mono text-[13px] text-[#d6cbc0]">
-                  <Globe className="size-4 text-[#7c7268]" />
+                <span className="flex items-center gap-2 font-mono text-[13px] text-[#4c2734]">
+                  <Globe className="size-4 text-[#8a6470]" />
                   demorestaurant.in
                 </span>
                 <Badge tone="green" dot>SSL active</Badge>
@@ -344,7 +344,7 @@ export default function WebsitePage() {
         <div className="xl:col-span-6">
           <div className="sticky top-24">
             <div className="mb-3 flex items-center justify-between">
-              <p className="eyebrow text-[#a69b90]">
+              <p className="eyebrow text-[#6a4b54]">
                 Live Preview · {device === "desktop" ? "Desktop Banner" : "Mobile Banner"}
               </p>
               <Segmented
@@ -360,45 +360,45 @@ export default function WebsitePage() {
 
             <div
               className={cn(
-                "mx-auto overflow-hidden rounded-3xl border border-[#2c241e] bg-[#0d0a08] shadow-xl transition-all duration-500",
+                "mx-auto overflow-hidden rounded-3xl border border-[#532139] bg-[#f3e2dd] shadow-xl transition-all duration-500",
                 device === "mobile" ? "max-w-[340px]" : "max-w-full",
               )}
             >
               <div className="flex items-center gap-1.5 border-b border-[#221b17] bg-[#130f0d] px-3 py-2">
                 <span className="size-2.5 rounded-full bg-[#f87171]/80" />
-                <span className="size-2.5 rounded-full bg-[#f5a623]/80" />
+                <span className="size-2.5 rounded-full bg-[#e64346]/80" />
                 <span className="size-2.5 rounded-full bg-[#34d399]/80" />
-                <span className="ml-3 flex-1 rounded bg-white/5 px-2 py-0.5 font-mono text-[10.5px] text-[#a69b90]">
+                <span className="ml-3 flex-1 rounded bg-white/5 px-2 py-0.5 font-mono text-[10.5px] text-[#6a4b54]">
                   demorestaurant.in
                 </span>
               </div>
 
-              <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#120e0b] px-4 py-3">
+              <div className="flex items-center justify-between border-b border-[#e6cec7] bg-[#f3e2dd] px-4 py-3">
                 <div className="flex items-center gap-2">
                   {logoUrl && <img src={logoUrl} alt={content.name} className="size-6 rounded-md object-contain" />}
-                  <span className="text-[13.5px] font-extrabold uppercase tracking-[-0.02em] text-[#f5a623]">
+                  <span className="text-[13.5px] font-extrabold uppercase tracking-[-0.02em] text-[#910a21]">
                     {content.name}
                   </span>
                 </div>
-                <span className="rounded-full border border-[#f5a623]/35 bg-gradient-to-r from-[#4e1d84] to-[#6a2ca8] px-3 py-1 text-[10.5px] font-bold text-[#faf3ea]">
+                <span className="rounded-full border border-[#e64346]/35 bg-gradient-to-r from-[#ea4849] to-[#de3740] px-3 py-1 text-[10.5px] font-bold text-[#1f0812]">
                   Explore Menu
                 </span>
               </div>
 
               <div className="p-4">
-                <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#231238] via-[#1c1322] to-[#120d0a] p-5 text-[#faf3ea]">
+                <div className="relative overflow-hidden rounded-2xl border border-[#e6cec7] bg-gradient-to-br from-[#231238] via-[#1c1322] to-[#200a17] p-5 text-[#1f0812]">
                   <div className={cn("grid items-center gap-4", device === "mobile" ? "grid-cols-1" : "grid-cols-12")}>
                     <div className={device === "mobile" ? "" : "col-span-6"}>
                       <p className="whitespace-pre-line text-[17px] font-extrabold uppercase leading-tight">
                         {content.headline}
                       </p>
-                      <p className="mt-1 font-display text-[19px] italic text-[#f5a623]">{content.accent}</p>
-                      <p className="mt-1.5 line-clamp-2 text-[11px] text-[#d6cbc0]">{content.subtitle}</p>
-                      <span className="mt-3 inline-flex rounded-full bg-gradient-to-r from-[#f5a623] to-[#f7941d] px-3.5 py-1 text-[10.5px] font-extrabold text-[#16100a]">
+                      <p className="mt-1 font-display text-[19px] italic text-[#910a21]">{content.accent}</p>
+                      <p className="mt-1.5 line-clamp-2 text-[11px] text-[#4c2734]">{content.subtitle}</p>
+                      <span className="mt-3 inline-flex rounded-full bg-gradient-to-r from-[#ea4849] to-[#de3740] px-3.5 py-1 text-[10.5px] font-extrabold text-[#16100a]">
                         Explore Menu →
                       </span>
                     </div>
-                    <div className={cn("relative overflow-hidden rounded-xl border border-white/10", device === "mobile" ? "aspect-[16/10]" : "col-span-6 aspect-[16/10]")}>
+                    <div className={cn("relative overflow-hidden rounded-xl border border-[#e6cec7]", device === "mobile" ? "aspect-[16/10]" : "col-span-6 aspect-[16/10]")}>
                       {previewBanner.startsWith("data:") ? (
                         <img src={previewBanner} alt="Banner preview" className="size-full object-cover" />
                       ) : (
@@ -408,8 +408,8 @@ export default function WebsitePage() {
                   </div>
                 </div>
 
-                <div className="mt-4 rounded-xl border border-[#2c241e] bg-[#161210] p-3 text-[11px] text-[#a69b90]">
-                  <p className="font-bold text-[#faf3ea]">{content.address}</p>
+                <div className="mt-4 rounded-xl border border-[#532139] bg-[#fcf6f4] p-3 text-[11px] text-[#6a4b54]">
+                  <p className="font-bold text-[#1f0812]">{content.address}</p>
                   <p className="mt-0.5">{content.hours} · {content.phone}</p>
                 </div>
               </div>
@@ -429,8 +429,8 @@ function Row({ l, d, on, set }: { l: string; d: string; on: boolean; set: (v: bo
   return (
     <div className="flex items-center justify-between gap-4 py-3">
       <div>
-        <p className="text-[13.5px] font-semibold text-[#faf3ea]">{l}</p>
-        <p className="text-[12px] text-[#a69b90]">{d}</p>
+        <p className="text-[13.5px] font-semibold text-[#1f0812]">{l}</p>
+        <p className="text-[12px] text-[#6a4b54]">{d}</p>
       </div>
       <Switch checked={on} onChange={set} label={l} />
     </div>

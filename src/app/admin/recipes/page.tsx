@@ -24,7 +24,7 @@ export default function RecipesPage() {
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
         <div className="space-y-2 xl:col-span-3">
           {recipes.map((x, i) => (
-            <button key={x.item.id} onClick={() => setSel(i)} className={cn("flex w-full items-center gap-3 rounded-xl border p-2.5 text-left transition", sel === i ? "border-[#f5a623]/60 bg-[#291e12]/60" : "border-transparent hover:bg-[#1d1714]")}>
+            <button key={x.item.id} onClick={() => setSel(i)} className={cn("flex w-full items-center gap-3 rounded-xl border p-2.5 text-left transition", sel === i ? "border-[#e64346]/60 bg-[#f3ddd8]/60" : "border-transparent hover:bg-[#fcf6f4]")}>
               <span className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-paper-2">{x.item.image && <Image src={x.item.image} alt="" fill sizes="48px" className="object-cover" />}</span>
               <span className="min-w-0">
                 <span className="block truncate text-[13.5px] font-medium">{x.item.name}</span>

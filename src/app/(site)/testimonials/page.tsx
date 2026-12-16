@@ -51,38 +51,40 @@ const PRESS_QUOTES = [
 
 export default function TestimonialsPage() {
   return (
-    <div className="mx-auto max-w-[1380px] px-4 pb-4 pt-3 sm:px-8 sm:pt-4">
-      {/* Dark Plum & Amber Hero */}
-      <header className="relative overflow-hidden rounded-[28px] border border-white/[0.09] bg-gradient-to-br from-[#23162b] via-[#1c1320] to-[#261913] text-[#faf3ea] shadow-[0_24px_56px_-20px_rgba(0,0,0,0.75)]">
+    <div className="mx-auto max-w-[1380px] px-4 pb-8 pt-3 sm:px-8 sm:pt-4">
+      {/* Deep Wine Editorial Hero */}
+      <header className="relative overflow-hidden rounded-[28px] border border-white/12 bg-gradient-to-br from-[#240a16] via-[#320b1b] to-[#3e111d] text-[#fcf5f3] shadow-[0_24px_56px_-20px_rgba(0,0,0,0.8)]">
         <Image
           src="/img/interior-warm.jpg"
           alt="Demo Restaurant dining room"
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-22"
+          className="object-cover opacity-25"
         />
-        <div className="relative grid grid-cols-1 items-center gap-6 p-5 sm:p-8 lg:grid-cols-12 lg:px-12 lg:py-9">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#200a17]/92 via-[#2b0c1a]/82 to-[#200a17]/55" />
+
+        <div className="relative grid grid-cols-1 items-center gap-6 p-5 sm:p-8 lg:grid-cols-12 lg:px-12 lg:py-10">
           <div className="lg:col-span-7">
-            <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#f5a623]">
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#ff8e83]">
               <Sparkles className="size-3.5" /> Testimonials &amp; Stories
             </p>
-            <h1 className="mt-3 text-[34px] font-extrabold leading-[1.04] tracking-[-0.04em] text-[#faf3ea] sm:text-[54px]">
+            <h1 className="mt-3 text-[34px] font-extrabold leading-[1.04] tracking-[-0.04em] text-[#fcf5f3] sm:text-[54px]">
               Evenings people still talk about.
             </h1>
-            <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[#b8afa6]">
+            <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[#e4cbd1]">
               Stories from anniversaries, Sunday verandah lunches, private dining celebrations, and culinary critics across India.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/menu"
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-r from-[#f5a623] to-[#f7941d] px-6 text-[13.5px] font-extrabold text-[#140e0a] shadow-[0_10px_24px_-8px_rgba(245,166,35,0.6)] transition hover:brightness-105"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-r from-[#ea4849] to-[#de3740] px-6 text-[13.5px] font-extrabold text-white shadow-[0_10px_24px_-8px_rgba(230,67,70,0.6)] transition hover:brightness-105"
               >
                 <Sparkles className="size-4" /> Explore Menu
               </Link>
               <Link
                 href="/reviews"
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 text-[13.5px] font-bold text-[#faf3ea] backdrop-blur-md transition hover:border-[#f5a623]/40 hover:bg-white/[0.12]"
+                className="inline-flex h-11 items-center gap-2 rounded-full border border-white/25 bg-[#200a17]/60 px-5 text-[13.5px] font-bold text-[#fcf5f3] backdrop-blur-md transition hover:border-[#ff8e83]/60 hover:text-[#ff8e83]"
               >
                 Read All Guest Reviews <ArrowRight className="size-4" />
               </Link>
@@ -96,9 +98,9 @@ export default function TestimonialsPage() {
               ["320+", "Private events hosted"],
               ["3", "National dining awards"],
             ].map(([val, label]) => (
-              <div key={label} className="rounded-2xl border border-white/10 bg-[#120e0c]/70 p-4 backdrop-blur-md">
-                <p className="text-[28px] font-extrabold leading-none text-[#f5a623] sm:text-[32px]">{val}</p>
-                <p className="mt-1.5 text-[12px] font-semibold text-[#c4b9ae]">{label}</p>
+              <div key={label} className="rounded-2xl border border-[#e8d2cc] bg-[#f6ebe8] p-4 shadow-[0_14px_30px_-16px_rgba(0,0,0,0.65)]">
+                <p className="text-[28px] font-extrabold leading-none text-[#910a21] sm:text-[32px]">{val}</p>
+                <p className="mt-1.5 text-[12px] font-semibold text-[#6a4b54]">{label}</p>
               </div>
             ))}
           </div>
@@ -106,15 +108,15 @@ export default function TestimonialsPage() {
       </header>
 
       {/* Featured Guest Stories */}
-      <section className="mt-5 space-y-4 sm:mt-6">
+      <section className="mt-8 space-y-5 sm:mt-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#f5a623]">Guest Stories</p>
-            <h2 className="mt-1 text-[26px] font-extrabold tracking-[-0.03em] text-[#faf3ea] sm:text-[32px]">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#ff8e83]">Guest Stories</p>
+            <h2 className="mt-1 text-[26px] font-extrabold tracking-[-0.03em] text-[#fcf5f3] sm:text-[32px]">
               From Our Table to Yours
             </h2>
           </div>
-          <Link href="/reviews#write-review" className="text-[13.5px] font-bold text-[#f5a623] hover:underline">
+          <Link href="/reviews#write-review" className="text-[13.5px] font-bold text-[#ff8e83] transition hover:text-[#fcf5f3]">
             Share your own review →
           </Link>
         </div>
@@ -123,27 +125,27 @@ export default function TestimonialsPage() {
           {FEATURED_STORIES.map((s) => (
             <article
               key={s.name}
-              className="flex flex-col overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#161210] shadow-[0_14px_38px_-20px_rgba(0,0,0,0.75)]"
+              className="flex flex-col overflow-hidden rounded-[26px] border border-[#e8d2cc] bg-[#f6ebe8] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.8)]"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#200a17]">
                 <Image src={s.image} alt={s.name} fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover" />
-                <span className="absolute left-4 top-4 rounded-full border border-[#f5a623]/30 bg-[#16100d]/85 px-3 py-1 text-[11px] font-bold text-[#f5a623] backdrop-blur-md">
+                <span className="absolute left-4 top-4 rounded-full border border-[#ff8e83]/40 bg-[#200a17]/85 px-3 py-1 text-[11px] font-bold text-[#ff8e83] backdrop-blur-md">
                   {s.highlight}
                 </span>
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <Quote className="size-7 text-[#f5a623]/30" />
-                <p className="mt-3 flex-1 text-[15px] leading-relaxed text-[#d6cbc0]">
+                <Quote className="size-7 text-[#d94e4a]/35" />
+                <p className="mt-3 flex-1 text-[15px] leading-relaxed text-[#4c2734]">
                   &ldquo;{s.quote}&rdquo;
                 </p>
-                <div className="mt-5 flex items-center justify-between border-t border-white/[0.08] pt-4">
+                <div className="mt-5 flex items-center justify-between border-t border-[#e6cec7] pt-4">
                   <div>
-                    <p className="text-[14.5px] font-extrabold text-[#faf3ea]">{s.name}</p>
-                    <p className="text-[12px] text-[#9a8f85]">{s.occasion}</p>
+                    <p className="text-[14.5px] font-extrabold text-[#1f0812]">{s.name}</p>
+                    <p className="text-[12px] text-[#6a4b54]">{s.occasion}</p>
                   </div>
                   <div className="flex items-center gap-0.5">
                     {[1, 2, 3, 4, 5].map((n) => (
-                      <Star key={n} className="size-3.5 fill-[#f5a623] text-[#f5a623]" />
+                      <Star key={n} className="size-3.5 fill-[#ea4849] text-[#ea4849]" />
                     ))}
                   </div>
                 </div>
@@ -154,22 +156,22 @@ export default function TestimonialsPage() {
       </section>
 
       {/* Press & Critic Praise */}
-      <section className="mt-6 rounded-[28px] border border-white/[0.09] bg-gradient-to-r from-[#23152e] via-[#1c1321] to-[#261912] p-5 sm:p-7">
-        <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#f5a623]">
+      <section className="mt-8 rounded-[28px] border border-white/10 bg-gradient-to-r from-[#290b18] via-[#3c1124] to-[#2b0c1a] p-5 shadow-[0_24px_56px_-24px_rgba(0,0,0,0.8)] sm:mt-10 sm:p-8">
+        <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#ff8e83]">
           <Award className="size-4" /> Press &amp; Culinary Praise
         </div>
-        <h2 className="mt-1.5 text-[24px] font-extrabold tracking-[-0.03em] text-[#faf3ea] sm:text-[30px]">
+        <h2 className="mt-1.5 text-[24px] font-extrabold tracking-[-0.03em] text-[#fcf5f3] sm:text-[30px]">
           What Critics Say About Demo Restaurant
         </h2>
 
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
           {PRESS_QUOTES.map((p) => (
-            <div key={p.outlet} className="rounded-[22px] border border-white/[0.08] bg-[#161210]/90 p-6">
-              <span className="inline-flex rounded-full border border-[#f5a623]/30 bg-[#2b1f0f] px-3 py-0.5 text-[11px] font-extrabold text-[#f5a623]">
+            <div key={p.outlet} className="rounded-[22px] border border-[#e8d2cc] bg-[#f6ebe8] p-6">
+              <span className="inline-flex rounded-full border border-[#e64346]/30 bg-[#f3ddd8] px-3 py-0.5 text-[11px] font-extrabold text-[#910a21]">
                 {p.badge}
               </span>
-              <p className="mt-3.5 text-[14.5px] leading-relaxed text-[#d6cbc0]">&ldquo;{p.quote}&rdquo;</p>
-              <p className="mt-4 text-[13px] font-extrabold text-[#c084fc]">— {p.outlet}</p>
+              <p className="mt-3.5 text-[14.5px] leading-relaxed text-[#4c2734]">&ldquo;{p.quote}&rdquo;</p>
+              <p className="mt-4 text-[13px] font-extrabold text-[#910a21]">— {p.outlet}</p>
             </div>
           ))}
         </div>
